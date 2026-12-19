@@ -18,7 +18,7 @@ Caddy serves the new files at once; nothing needs restarting.
 ## First time on the server
 
 ```bash
-git clone https://github.com/sanath-upadhya/personal-website /opt/personal-website
+sudo git clone https://github.com/sanath-upadhya/personal-website /opt/personal-website
 ```
 
 No login is needed, since the repo is public. Point `sanathupadhya.com` and `www.sanathupadhya.com` at the VPS in DNS (an A record, DNS only, like `poker`), then deploy the Hold'em release that has the Caddy change.
