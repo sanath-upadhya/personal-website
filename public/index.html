@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanath Upadhya</title>
+<meta name="description" content="Sanath Upadhya, software engineer in New York. Backend systems that move data in real time, plus a multiplayer poker game and a browser strategy game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sea:#0a2540;--deep:#071a2e;--sky:#8fd3ff;--pink:#ff5c8a;--ink:#ffffff;--soft:#b9cde0;--line:#1f4366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{margin:0;font-weight:300;line-height:1.05}
+p{margin:0 0 1em}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:5;background:var(--sea);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.mark{font-weight:600;text-decoration:none;font-size:18px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:8px;font-size:16px}
+nav a:hover{color:var(--ink);background:var(--line)}
+
+/* shared axis: label column + content column */
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.lab{font-size:16px;color:var(--sky);font-weight:600;padding-top:10px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px)}
+.hero .row{align-items:center}
+.hero h1{font-size:clamp(48px,8.4vw,112px);letter-spacing:-.02em}
+.lede{font-size:clamp(19px,2vw,23px);color:var(--soft);max-width:34ch;margin:22px 0 30px;line-height:1.45}
+.lede b{color:var(--ink);font-weight:400}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px}
+.btn.solid{background:var(--pink);color:var(--deep)}
+.btn.solid:hover{background:#ff7aa0}
+.btn.ghost{border:1.5px solid var(--sky);color:var(--sky)}
+.btn.ghost:hover{background:var(--sky);color:var(--sea)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.stream{width:100%;height:auto;display:block}
+.stream text{font:600 13px "Hanken Grotesk",sans-serif;fill:var(--sky)}
+.stream .t2{fill:var(--soft);font-weight:400}
+
+/* apps strip (sky field) */
+.apps{background:var(--sky);color:var(--sea);padding:clamp(48px,7vw,88px) 0}
+.apps .lab{color:var(--sea)}
+.apps h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px;max-width:20ch}
+.appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.app{background:var(--sea);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.app.soon{background:var(--deep)}
+.app .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.app h3{font-size:clamp(28px,3vw,36px);font-weight:400}
+.pill{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.pill.live{background:var(--pink);color:var(--deep)}
+.pill.later{border:1.5px solid var(--soft);color:var(--soft)}
+.app p{color:var(--soft);margin:0}
+.app ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:16px}
+.app li{margin:.2em 0}
+.app .art{border-radius:12px;overflow:hidden;background:var(--deep)}
+.app.soon .art{background:#0d2d4d}
+.app .art svg{display:block;width:100%;height:auto}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.links .btn.ghost{border-color:var(--sky);color:var(--sky)}
+.btn.off{border:1.5px dashed var(--soft);color:var(--soft);cursor:default}
+
+/* work */
+.work{padding:clamp(56px,8vw,104px) 0}
+.work h2{font-size:clamp(32px,4.4vw,52px);max-width:22ch;margin-bottom:12px}
+.role{color:var(--soft);margin-bottom:34px;max-width:62ch}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border-top:1px solid var(--line)}
+.win{padding:22px 24px 26px 0;border-bottom:1px solid var(--line)}
+.win h3{font-size:21px;font-weight:600;margin-bottom:8px;line-height:1.25}
+.win p{color:var(--soft);font-size:16px;margin:0}
+.big{font-size:clamp(56px,7vw,84px);color:var(--pink);font-weight:300;line-height:1;display:block;margin-bottom:6px}
+
+/* timeline */
+.path{padding:clamp(48px,7vw,88px) 0;background:var(--deep)}
+.path h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px}
+.axis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;align-items:center}
+.axis .who{padding:12px 0}
+.axis .who b{display:block;font-weight:600;font-size:18px}
+.axis .who span{color:var(--soft);font-size:15px}
+.track{position:relative;height:14px;background:var(--line);border-radius:7px}
+.track i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--sky)}
+.track i.now{background:var(--pink)}
+.track i.edu{background:transparent;border:2px solid var(--sky)}
+.years{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;grid-column:2}
+.key{display:flex;gap:20px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:18px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:10px;border-radius:5px;background:var(--sky);display:inline-block}
+.key i.now{background:var(--pink)}
+.key i.edu{background:transparent;border:2px solid var(--sky)}
+@media(max-width:640px){.axis{grid-template-columns:minmax(0,1fr)}.axis .who{padding:14px 0 4px}.years{grid-column:1}}
+
+/* more */
+.more{padding:clamp(48px,7vw,88px) 0}
+.more h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 32px;margin-bottom:48px}
+.plist h3{font-size:19px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.plist p{color:var(--soft);font-size:16px;margin:0}
+.plist small{color:var(--sky);font-size:14px}
+.skills{display:grid;gap:14px}
+.skills div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.skills b{font-weight:600;color:var(--sky)}
+.skills span{color:var(--soft)}
+@media(max-width:560px){.skills div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+footer{background:var(--pink);color:var(--deep);padding:clamp(40px,6vw,64px) 0}
+footer h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:20px}
+footer .cta .btn{background:var(--deep);color:var(--ink)}
+footer .cta .btn:hover{background:var(--sea)}
+footer small{display:block;margin-top:28px;font-size:14px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Sanath Upadhya</a>
+    <nav aria-label="Sections">
+      <a href="#apps">Apps</a>
+      <a href="#work">Work</a>
+      <a href="#path">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap herogrid">
+      <div>
+        <h1>Sanath<br>Upadhya</h1>
+        <p class="lede">Software engineer in New York. I build <b>backend systems that move data in real time</b>, from order booking at Goldman Sachs to the poker tables on my own server.</p>
+        <div class="cta">
+          <a class="btn solid" href="#apps">See my apps</a>
+          <a class="btn ghost" href="https://github.com/sanath-upadhya">GitHub</a>
+        </div>
+      </div>
+      <svg class="stream" viewBox="0 0 560 420" role="img" aria-label="Three streams of data flowing left to right: orders booked, change streams into Kafka, and live poker tables">
+        <defs>
+          <path id="l1" d="M0 110 C 90 60, 180 160, 280 110 S 470 60, 560 110"/>
+          <path id="l2" d="M0 215 C 100 165, 190 265, 280 215 S 460 165, 560 215"/>
+          <path id="l3" d="M0 320 C 80 270, 200 370, 280 320 S 480 270, 560 320"/>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <use href="#l1" stroke="#1f4366" stroke-width="22"/>
+          <use href="#l2" stroke="#1f4366" stroke-width="22"/>
+          <use href="#l3" stroke="#1f4366" stroke-width="22"/>
+          <use href="#l1" stroke="#8fd3ff" stroke-width="2"/>
+          <use href="#l2" stroke="#8fd3ff" stroke-width="2"/>
+          <use href="#l3" stroke="#8fd3ff" stroke-width="2"/>
+        </g>
+        <g id="dots"></g>
+        <text x="8" y="72">Orders booked</text>
+        <text class="t2" x="8" y="90">ACID events, live to every user</text>
+        <text x="8" y="177">Change streams to Kafka</text>
+        <text class="t2" x="8" y="195">one feed for the whole firm</text>
+        <text x="8" y="282">Hold'em tables</text>
+        <text class="t2" x="8" y="300">WebSockets, two servers, crash replay</text>
+        <g transform="translate(468 388)">
+          <circle r="16" fill="none" stroke="#ff5c8a" stroke-width="2"/>
+          <circle r="6" fill="#ff5c8a"/>
+        </g>
+        <text class="t2" x="372" y="393">delivered</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="apps" id="apps">
+    <div class="wrap row">
+      <div class="lab">Apps</div>
+      <div>
+        <h2>Two things I built after hours</h2>
+        <div class="appgrid">
+          <article class="app">
+            <div class="art" aria-hidden="true">
+              <svg viewBox="0 0 400 170">
+                <ellipse cx="200" cy="96" rx="180" ry="64" fill="#0e3b2c" stroke="#8fd3ff" stroke-width="2"/>
+                <g transform="translate(130 70) rotate(-8)"><rect width="52" height="72" rx="6" fill="#fff"/><text x="9" y="26" font-size="22" font-weight="700" fill="#0a2540" font-family="Hanken Grotesk">A</text><text x="10" y="50" font-size="22" fill="#ff5c8a">&#9829;</text></g>
+                <g transform="translate(176 66) rotate(6)"><rect width="52" height="72" rx="6" fill="#fff"/><text x="9" y="26" font-size="22" font-weight="700" fill="#0a2540" font-family="Hanken Grotesk">K</text><text x="10" y="50" font-size="22" fill="#0a2540">&#9824;</text></g>
+                <g fill="none" stroke-width="5"><circle cx="270" cy="118" r="16" stroke="#ff5c8a"/><circle cx="296" cy="110" r="16" stroke="#8fd3ff"/><circle cx="104" cy="120" r="16" stroke="#fff"/></g>
+              </svg>
+            </div>
+            <div class="head"><h3>Texas Hold'em Poker</h3><span class="pill live">Live</span></div>
+            <p>Multiplayer no-limit Hold'em in the browser with play chips. Public and private tables, practice bots, friends, chat and a leaderboard.</p>
+            <ul>
+              <li>Java 21 and Spring Boot, PostgreSQL, React and TypeScript, live play over WebSockets</li>
+              <li>Tables run across two servers, and a crashed server's hands are replayed from a command log</li>
+              <li>Practice bots tuned nightly, plus a neural-network bot trained with PyTorch self-play</li>
+            </ul>
+            <div class="links">
+              <a class="btn solid" href="https://poker.sanathupadhya.com">Play now</a>
+              <a class="btn ghost" href="https://github.com/sanath-upadhya/texas-hold-em-poker">Source on GitHub</a>
+            </div>
+          </article>
+
+          <article class="app soon">
+            <div class="art" aria-hidden="true">
+              <svg viewBox="0 0 400 170">
+                <path d="M0 132 Q 50 116 100 132 T 200 132 T 300 132 T 400 132 V170 H0Z" fill="#164a74"/>
+                <path d="M0 146 Q 50 130 100 146 T 200 146 T 300 146 T 400 146 V170 H0Z" fill="#1e5d8f"/>
+                <path d="M170 132 L200 34 L230 132Z" fill="#8fd3ff"/>
+                <path d="M60 104 C 120 78, 160 96, 200 84 S 280 70, 340 100" fill="none" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/>
+                <path d="M60 104 C 120 118, 160 104, 200 112 S 290 124, 340 100" fill="none" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+                <circle cx="342" cy="99" r="9" fill="#ff5c8a"/>
+                <circle cx="56" cy="104" r="4" fill="#ff5c8a"/>
+              </svg>
+            </div>
+            <div class="head"><h3>Churn of Ages</h3><span class="pill later">Coming soon</span></div>
+            <p>A strategy game for the desktop browser based on the Samudra Manthan, the churning of the ocean. Build a deva camp, take shifts on the rope and raid the asura camp to pull ahead.</p>
+            <ul>
+              <li>Phaser 3 map in a tilted 2.5D view</li>
+              <li>Art inspired by Pattachitra painting</li>
+              <li>Single player first, multiplayer later</li>
+            </ul>
+            <div class="links">
+              <span class="btn off" aria-disabled="true">Play soon at churn.sanathupadhya.com</span>
+              <a class="btn ghost" href="https://github.com/sanath-upadhya/churn-of-ages">Source on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap row">
+      <div class="lab">Work</div>
+      <div>
+        <h2>Order management for alternative investments</h2>
+        <p class="role">Associate, Software Engineering at Goldman Sachs since July 2024, on the Alternate Capital Management engineering team. Mostly Java and MongoDB on the backend, with TypeScript on the front end.</p>
+        <div class="wins" id="wins"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="path" id="path">
+    <div class="wrap row">
+      <div class="lab">Experience</div>
+      <div>
+        <h2>From storage and networking to finance</h2>
+        <div class="axis" id="axis"></div>
+        <div class="key">
+          <span><i class="now"></i>Current role</span>
+          <span><i></i>Earlier roles</span>
+          <span><i class="edu"></i>Degrees</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap row">
+      <div class="lab">More</div>
+      <div>
+        <h2>Earlier projects</h2>
+        <div class="plist" id="plist"></div>
+        <h2>Tools I use</h2>
+        <div class="skills" id="skills"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab" style="color:inherit">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+      </div>
+      <small>sanathupadhya.com, New York</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const wins = [
+    {t:"Live order updates",d:"A live query server that pushes every new and moving order to all users over WebSockets, as it happens."},
+    {t:"Event design",d:"Designed how each event in the system is split into chunks that each keep their ACID guarantees."},
+    {t:"Firm-wide data feed",d:"A near real-time pipeline on MongoDB change streams and Kafka that publishes order data to a central repository other teams build on."},
+    {t:"Monitoring and alerting",d:"Metrics into Prometheus, Grafana dashboards and PagerDuty alerts, so the right people hear about a problem first."},
+    {t:"Client data, locked down",d:"Role-based access and full audit logging on a system that holds sensitive client information."}
+  ];
+  document.getElementById('wins').innerHTML = wins.map(w =>
+    `<div class="win">${w.n?`<span class="big">${w.n}</span>`:''}<h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
+
+  const A = 2014, B = 2027;
+  const roles = [
+    {o:"Goldman Sachs",r:"Associate, Software Engineering",s:2024.5,e:2027,c:"now"},
+    {o:"UMass Amherst",r:"MS, Computer Science and Engineering",s:2022.6,e:2024.4,c:"edu"},
+    {o:"UMass Amherst",r:"Research Assistant, code generation with LLMs",s:2023.45,e:2023.65},
+    {o:"Krishitantra",r:"Product Manager, satellite soil-nutrient app",s:2021.35,e:2022.05},
+    {o:"ONGC",r:"Marketing Officer, gas trading platforms",s:2019.6,e:2021.3},
+    {o:"IIM Bangalore",r:"MBA, Information Technology",s:2017.5,e:2019.2,c:"edu"},
+    {o:"Cisco",r:"Software Engineer II, Precision Time Protocol on Nexus",s:2016.35,e:2017.4},
+    {o:"NetApp",r:"Member of Technical Staff, ONTAP transition tools",s:2014.6,e:2016.4}
+  ];
+  const pct = y => ((y - A) / (B - A) * 100).toFixed(2);
+  document.getElementById('axis').innerHTML = roles.map(x =>
+    `<div class="who"><b>${x.o}</b><span>${x.r}</span></div>
+     <div class="track"><i class="${x.c||''}" style="left:${pct(x.s)}%;width:${(pct(x.e)-pct(x.s)).toFixed(2)}%"></i></div>`).join('')
+    + `<div class="years" aria-hidden="true"><span>2014</span><span>2018</span><span>2022</span><span>Now</span></div>`;
+
+  const projects = [
+    {t:"Headline generation with pseudo-relevance feedback",y:"2024",d:"Trained Flan-T5-Large on the LaMP dataset to write personalized headlines."},
+    {t:"Predator and prey with neural networks",y:"2023",d:"Simulated generations of predators and prey that evolve through natural selection."},
+    {t:"Python bytecode optimizer",y:"2023",d:"Uses syntax trees to remove dead code and lift loop invariants out of loops."},
+    {t:"Double Ratchet in JavaScript",y:"2022",d:"The end-to-end encryption algorithm behind Signal, including out-of-order messages."}
+  ];
+  document.getElementById('plist').innerHTML = projects.map(p =>
+    `<div><small>${p.y}</small><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
+
+  const skills = [
+    ["Languages","Java, Python, TypeScript, JavaScript, C, C++, SQL"],
+    ["Backend and data","Spring Boot, MongoDB, PostgreSQL, Kafka, WebSockets, Valkey"],
+    ["Front end","React, TypeScript, Tailwind CSS"],
+    ["Operations","Docker, Prometheus, Grafana, PagerDuty, Linux, AWS"],
+    ["Machine learning","PyTorch, TensorFlow, NumPy, ONNX"]
+  ];
+  document.getElementById('skills').innerHTML = skills.map(s =>
+    `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+  // moving packets along the three streams
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const g = document.getElementById('dots');
+  const ns = 'http://www.w3.org/2000/svg';
+  const lanes = ['#l1','#l2','#l3'];
+  lanes.forEach((id, li) => {
+    const path = document.querySelector(id);
+    const len = path.getTotalLength();
+    for (let k = 0; k < 3; k++) {
+      const c = document.createElementNS(ns, 'circle');
+      c.setAttribute('r', k === 0 ? 7 : 5);
+      c.setAttribute('fill', k === 0 ? '#ff5c8a' : '#ffffff');
+      g.appendChild(c);
+      const speed = 0.00006 + li * 0.000012;
+      const off = (k / 3 + li * 0.17) % 1;
+      const place = t => {
+        const p = path.getPointAtLength(((t * speed + off) % 1) * len);
+        c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
+      };
+      place(0);
+      if (!still) {
+        const tick = t => { place(t); requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
