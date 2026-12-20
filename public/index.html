@@ -56,7 +56,6 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .apps h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px;max-width:20ch}
 .appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .app{background:var(--sea);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px}
-.app.soon{background:var(--deep)}
 .app .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .app h3{font-size:clamp(28px,3vw,36px);font-weight:400}
 .pill{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
@@ -66,11 +65,9 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .app ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:16px}
 .app li{margin:.2em 0}
 .app .art{border-radius:12px;overflow:hidden;background:var(--deep)}
-.app.soon .art{background:#0d2d4d}
 .app .art svg{display:block;width:100%;height:auto}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .links .btn.ghost{border-color:var(--sky);color:var(--sky)}
-.btn.off{border:1.5px dashed var(--soft);color:var(--soft);cursor:default}
 
 /* work */
 .work{padding:clamp(56px,8vw,104px) 0}
@@ -206,7 +203,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
             </div>
           </article>
 
-          <article class="app soon">
+          <article class="app">
             <div class="art" aria-hidden="true">
               <svg viewBox="0 0 400 170">
                 <path d="M0 132 Q 50 116 100 132 T 200 132 T 300 132 T 400 132 V170 H0Z" fill="#164a74"/>
@@ -218,7 +215,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
                 <circle cx="56" cy="104" r="4" fill="#ff5c8a"/>
               </svg>
             </div>
-            <div class="head"><h3>Churn of Ages</h3><span class="pill later">Coming soon</span></div>
+            <div class="head"><h3>Churn of Ages</h3><span class="pill live">Live</span></div>
             <p>A strategy game for the desktop browser based on the Samudra Manthan, the churning of the ocean. Build a deva camp, take shifts on the rope and raid the asura camp to pull ahead.</p>
             <ul>
               <li>Phaser 3 map in a tilted 2.5D view</li>
@@ -226,7 +223,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
               <li>Single player first, multiplayer later</li>
             </ul>
             <div class="links">
-              <span class="btn off" aria-disabled="true">Play soon at churn.sanathupadhya.com</span>
+              <a class="btn solid" href="https://churn.sanathupadhya.com">Play now</a>
               <a class="btn ghost" href="https://github.com/sanath-upadhya/churn-of-ages">Source on GitHub</a>
             </div>
           </article>
