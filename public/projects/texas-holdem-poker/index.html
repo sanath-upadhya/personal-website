@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Hold'em Poker: how I built it | Sanath Upadhya</title>
+<meta name="description" content="How Sanath Upadhya built a multiplayer Texas Hold'em game: tables shared across two servers with crash replay, self-tuning bots, a neural-network bot trained by self-play, and published libraries.">
+<link rel="canonical" href="https://sanathupadhya.com/projects/texas-holdem-poker/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/projects/texas-holdem-poker/">
+<meta property="og:title" content="Texas Hold'em Poker: how I built it">
+<meta property="og:description" content="Tables shared across two servers with crash replay, self-tuning bots, a neural-network bot trained by self-play, and published libraries.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Texas Hold'em Poker",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web browser",
+  "url": "https://poker.sanathupadhya.com",
+  "codeRepository": "https://github.com/sanath-upadhya/texas-hold-em-poker",
+  "mainEntityOfPage": "https://sanathupadhya.com/projects/texas-holdem-poker/",
+  "author": {"@type": "Person", "@id": "https://sanathupadhya.com/#person", "name": "Sanath Upadhya", "url": "https://sanathupadhya.com/"}
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/" aria-current="page">Hold'em</a>
+      <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Project</div>
+      <div>
+        <a class="crumb" href="/#apps">&larr; All apps</a>
+        <h1>Texas Hold'em Poker <span class="pill">Live</span></h1>
+        <p class="lede">Multiplayer no-limit Hold'em in the browser, played with play chips. I built it from an empty repository and run it on my own server.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://poker.sanathupadhya.com">Play now</a>
+          <a class="btn ghost" href="https://github.com/sanath-upadhya/texas-hold-em-poker">Source on GitHub</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Started</dt><dd>December 2026</dd></div>
+          <div><dt>Merged pull requests</dt><dd>135 and counting</dd></div>
+          <div><dt>Languages</dt><dd>Java, TypeScript, Python</dd></div>
+          <div><dt>Runs on</dt><dd>One VPS, Docker Compose</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">What it is</div>
+      <div class="body">
+        <h2>A full poker site, not just a table</h2>
+        <p>Players sign up with an emailed code and get play chips. The lobby has <b>public tables by stake level</b>, each with a Normal or Turbo clock, and opens more tables as they fill. Hosts can open <b>private tables</b> and invite friends by link or username.</p>
+        <p>There are <b>practice tables against bots</b> at three difficulties, with a coach that suggests a move on your turn and grades it afterwards. Around the game sit hand history with replays, a leaderboard, friends with online status, table chat, guided tours for new players, an analytics dashboard and an admin console.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sky">
+    <div class="wrap row">
+      <div class="lab">How it fits together</div>
+      <div>
+        <h2>Two servers share the tables</h2>
+        <div class="diagram" tabindex="0">
+          <svg viewBox="0 0 720 300" role="img" aria-label="The browser connects to nginx, which sends requests to two identical backends. Both backends keep table leases and the command log in Postgres, and pass actions and table updates to each other through Valkey.">
+            <g fill="none" stroke="#8fd3ff" stroke-width="2">
+              <path d="M130 150 H190"/>
+              <path d="M290 150 C 320 150, 320 78, 350 78"/><path d="M290 150 C 320 150, 320 222, 350 222"/>
+              <path d="M490 78 H540"/><path d="M490 222 H540"/>
+              <path d="M490 78 C 515 78, 515 222, 540 222" stroke="#1f4366"/>
+              <path d="M490 222 C 515 222, 515 78, 540 78" stroke="#1f4366"/>
+            </g>
+            <rect x="10" y="124" width="120" height="52" rx="10" fill="none" stroke="#8fd3ff" stroke-width="1.5"/>
+            <text x="70" y="155" text-anchor="middle">Browser</text>
+            <text class="sm" x="70" y="200" text-anchor="middle">React app</text>
+            <rect x="190" y="124" width="100" height="52" rx="10" fill="none" stroke="#8fd3ff" stroke-width="1.5"/>
+            <text x="240" y="155" text-anchor="middle">nginx</text>
+            <text class="sm" x="240" y="200" text-anchor="middle">HTTP and WebSocket</text>
+            <rect x="350" y="52" width="140" height="52" rx="26" fill="#ff5c8a"/>
+            <text class="dk" x="420" y="83" text-anchor="middle">backend-1</text>
+            <rect x="350" y="196" width="140" height="52" rx="26" fill="#ff5c8a"/>
+            <text class="dk" x="420" y="227" text-anchor="middle">backend-2</text>
+            <text class="sm" x="420" y="142" text-anchor="middle">each table runs on</text>
+            <text class="sm" x="420" y="160" text-anchor="middle">one thread, on one of them</text>
+            <rect x="540" y="52" width="170" height="52" rx="10" fill="#ffffff"/>
+            <text class="dk" x="625" y="83" text-anchor="middle">Postgres</text>
+            <text class="sm" x="625" y="124" text-anchor="middle">leases and command log</text>
+            <rect x="540" y="196" width="170" height="52" rx="10" fill="#ffffff"/>
+            <text class="dk" x="625" y="227" text-anchor="middle">Valkey</text>
+            <text class="sm" x="625" y="268" text-anchor="middle">actions and table updates</text>
+          </svg>
+        </div>
+        <p class="cap">Any backend can take a player's connection. The one that owns the table deals the hand, and the other passes the player's actions to it and their updates back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">The hard parts</div>
+      <div>
+        <h2>What took the most thought</h2>
+        <ol class="parts">
+          <li><div>
+            <h3>One table, two servers</h3>
+            <p>Any server can take a player's connection, but a hand has to be dealt in one place, in one order. Each table runs on a single thread on one server, which holds a lease row in Postgres with an epoch number. The owner renews it every 3 seconds, and <b>every write checks the epoch</b>, so a server that has lost a table can never write to it again.</p>
+            <p>The other server forwards a player's actions to the owner over Valkey and passes updates back already cut per player, so nobody ever receives another player's hole cards. Every 30 seconds a busy server hands its quietest tables to the other, each once its current hand ends.</p>
+          </div></li>
+          <li><div>
+            <h3>Surviving a crash in the middle of a hand</h3>
+            <p>Every action is written to a command log before anyone sees its result. If a server dies, the other takes over its leases after about 10 seconds and <b>replays the running hand from the log</b>, so the hand carries on.</p>
+            <p>This works because the poker rules are a pure function: table state and a command go in, the new state and events come out, with no clock or database of their own. A replay gives exactly the same hand.</p>
+          </div></li>
+          <li><div>
+            <h3>Bots that tune themselves every night</h3>
+            <p>Easy bots follow hand-strength rules. Medium and Hard estimate their chance of winning by Monte Carlo and weigh it against the pot odds, and Hard also reads which hands an opponent is likely to hold from how they've bet.</p>
+            <p>Every night one server tries 16 small changes to each difficulty's numbers, plays each over 5,000 duplicate deals against a model of how real players play, and <b>keeps a change only if it moves that difficulty toward its goal</b>: people should beat Easy, break even with Medium and lose to Hard. Admins can see each version and roll back.</p>
+          </div></li>
+          <li><div>
+            <h3>A neural-network bot trained by self-play</h3>
+            <p>A small network first learns by copying recorded hands, then by PPO self-play against its earlier versions and the real Hard bots. Training runs in Python, so I keep a Python copy of the rules and <b>check it event by event against recordings of the Java engine</b>. The Hard bots aren't rewritten in Python; training talks to the real ones in a Java process.</p>
+            <p>A model is only published if it wins at least 10 big blinds per 100 hands against Hard over 200,000 duplicate hands, both heads-up and six-handed. The second training run passed with +97.5 heads-up and +130.3 six-handed. The game runs the model in Java through ONNX Runtime.</p>
+          </div></li>
+          <li><div>
+            <h3>Running it like a real service</h3>
+            <p>Secrets live in OpenBao, not in files. Every container's logs and metrics go to Grafana, with alerts by email and Telegram and an outside uptime check. The database is <b>backed up every night, encrypted and copied off the server</b>, and the restore has been tested. A version tag builds the images, and a deploy runs from the admin page.</p>
+          </div></li>
+          <li><div>
+            <h3>Pieces another app can reuse</h3>
+            <p>I split sign-in, chat, friends, the poker rules and the UI kit out of the game, one small step at a time, without changing how it plays. They're published under the MIT license: <b>seven Java libraries on Maven Central and five React packages on npm</b>. My second game, <a href="/projects/churn-of-ages/">Churn of Ages</a>, signs players in with the same auth module as a dependency rather than a copy.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">The stack</div>
+      <div>
+        <div class="stack">
+          <div><b>Backend</b><span>Java 21, Spring Boot 4.1 (Web MVC, WebSocket, Security, Data JPA), Maven modules</span></div>
+          <div><b>Data</b><span>PostgreSQL 16 with Flyway migrations, Valkey pub/sub between the servers</span></div>
+          <div><b>Front end</b><span>React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, Zustand</span></div>
+          <div><b>Bots</b><span>Monte Carlo equity in Java; PyTorch for training, exported to ONNX and run with ONNX Runtime for Java</span></div>
+          <div><b>Operations</b><span>Docker Compose, Caddy for HTTPS, OpenBao, Grafana, Loki, Alloy, VictoriaMetrics, GitHub Actions, email through Brevo</span></div>
+        </div>
+        <p class="note" style="margin-top:36px">I built it with Claude Code as a coding partner, and it shows as co-author on many of the commits.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab" style="color:inherit">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/">Home</a>
+      </div>
+      <small>sanathupadhya.com, New York</small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

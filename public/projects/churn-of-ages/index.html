@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn of Ages: how I built it | Sanath Upadhya</title>
+<meta name="description" content="How Sanath Upadhya built Churn of Ages, a browser strategy game about the Samudra Manthan: server-decided raids, timers with no game loop, a rival that plays by the same rules, seven chapters and six art styles.">
+<link rel="canonical" href="https://sanathupadhya.com/projects/churn-of-ages/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/projects/churn-of-ages/">
+<meta property="og:title" content="Churn of Ages: how I built it">
+<meta property="og:description" content="A browser strategy game about the Samudra Manthan: server-decided raids, timers with no game loop, a rival that plays by the same rules, seven chapters and six art styles.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Churn of Ages",
+  "genre": "Strategy",
+  "gamePlatform": "Web browser",
+  "url": "https://churn.sanathupadhya.com",
+  "mainEntityOfPage": "https://sanathupadhya.com/projects/churn-of-ages/",
+  "author": {"@type": "Person", "@id": "https://sanathupadhya.com/#person", "name": "Sanath Upadhya", "url": "https://sanathupadhya.com/"}
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/">Hold'em</a>
+      <a href="/projects/churn-of-ages/" aria-current="page">Churn of Ages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Project</div>
+      <div>
+        <a class="crumb" href="/#apps">&larr; All apps</a>
+        <h1>Churn of Ages <span class="pill">Live</span></h1>
+        <p class="lede">A strategy game for the desktop browser about the Samudra Manthan. The devas and the asuras churn the cosmic ocean together, then fight over the treasures that rise from it.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://churn.sanathupadhya.com">Play now</a>
+          <a class="btn ghost" href="https://github.com/sanath-upadhya/churn-of-ages">Source on GitHub</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>December 18 to 22, 2026</dd></div>
+          <div><dt>Merged pull requests</dt><dd>About 90</dd></div>
+          <div><dt>Chapters</dt><dd>7</dd></div>
+          <div><dt>Art styles</dt><dd>6</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">What it is</div>
+      <div class="body">
+        <h2>Build, pull the rope, raid</h2>
+        <p>You run a <b>deva base camp</b> on a tilted 2.5D map: place and upgrade buildings, grow grain and timber, and train troops. Workers at your rope post move a <b>churn meter shared with a computer-run asura rival</b>, who has a camp of its own and plays on the same clock.</p>
+        <p>Treasures rise at set points on the meter, from Kamadhenu, the wish-granting cow, to the amrita itself. The side that pulled harder gets the first window to raid for each one, and each treasure ends a chapter with its own twist: Halahala, the poison, spreads over both camps until it is contained, Airavata's raid brings walls and siege machines, and the finale is a 60-minute fight over the pot of amrita.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sky">
+    <div class="wrap row">
+      <div class="lab">How it fits together</div>
+      <div>
+        <h2>One set of rules decides everything</h2>
+        <div class="diagram" tabindex="0">
+          <svg viewBox="0 0 720 300" role="img" aria-label="The game state, a command and the current time go into the rules, which return the new state and events. The same rules serve player commands, the asura rival, raid replays and settling the camp on every read.">
+            <g fill="none" stroke="#8fd3ff" stroke-width="2">
+              <path d="M170 50 C 220 50, 220 120, 270 120"/>
+              <path d="M170 120 H270"/>
+              <path d="M170 190 C 220 190, 220 120, 270 120"/>
+              <path d="M450 120 C 500 120, 500 78, 550 78"/>
+              <path d="M450 120 C 500 120, 500 162, 550 162"/>
+            </g>
+            <g fill="none" stroke="#8fd3ff" stroke-width="1.5">
+              <rect x="10" y="26" width="160" height="48" rx="10"/>
+              <rect x="10" y="96" width="160" height="48" rx="10"/>
+              <rect x="10" y="166" width="160" height="48" rx="10"/>
+            </g>
+            <text x="90" y="55" text-anchor="middle">State</text>
+            <text x="90" y="125" text-anchor="middle">A command</text>
+            <text x="90" y="195" text-anchor="middle">Now</text>
+            <rect x="270" y="76" width="180" height="88" rx="44" fill="#ff5c8a"/>
+            <text class="dk" x="360" y="116" text-anchor="middle">The rules</text>
+            <text class="dk" x="360" y="136" text-anchor="middle" style="font-weight:400;font-size:12px">plain Java, no framework</text>
+            <rect x="550" y="54" width="160" height="48" rx="10" fill="#ffffff"/>
+            <text class="dk" x="630" y="83" text-anchor="middle">New state</text>
+            <rect x="550" y="138" width="160" height="48" rx="10" fill="#ffffff"/>
+            <text class="dk" x="630" y="167" text-anchor="middle">Events</text>
+            <line x1="10" y1="244" x2="710" y2="244" stroke="#1f4366" stroke-width="2"/>
+            <text class="sm" x="10" y="272">Used for:</text>
+            <text class="sm" x="96" y="272">your commands</text>
+            <text class="sm" x="226" y="272">the asura rival</text>
+            <text class="sm" x="360" y="272">raid replays</text>
+            <text class="sm" x="478" y="272">settling your camp on every read</text>
+          </svg>
+        </div>
+        <p class="cap">The rules take the game state, a command and the time, and return the new state and what happened. Because they never read a clock or a database, the same code runs your moves, the rival's moves and every replay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">The hard parts</div>
+      <div>
+        <h2>What took the most thought</h2>
+        <ol class="parts">
+          <li><div>
+            <h3>Timers with no game loop</h3>
+            <p>Builds, troop training, rope shifts and resources all run on clocks, but <b>nothing ticks on the server</b>. Each building stores when it finishes, and each resource stores an amount, a rate and when it was last settled. On every read and every command the server settles the camp: it applies everything that finished, in order, at the rates in force between them.</p>
+            <p>So a field that finished an hour ago has produced exactly one hour of grain, whether the player looked once or a hundred times.</p>
+          </div></li>
+          <li><div>
+            <h3>Raids the server decides</h3>
+            <p>The browser never decides an outcome. A raid stores its random seed, both armies as they were at the start and every input with the battle tick it landed on, and <b>the server replays them to get the battle at any moment</b>. A reload or a second tab sees the same fight, and a running raid finishes on time even with no tab open or after a server restart.</p>
+            <p>The server pushes a frame every 200 milliseconds over STOMP on WebSockets. If the socket drops, the browser switches back to polling until it reconnects.</p>
+          </div></li>
+          <li><div>
+            <h3>A rival that plays by the same rules</h3>
+            <p>The asura rival builds, trains, pulls the rope and raids through the very same rule functions as the player, so <b>it can't cheat</b>, and a move the rules refuse is simply skipped. Its choices come from a stored seed, so tests can pin it down exactly.</p>
+            <p>When a player comes back after a long time away, the rival's missed turns are played in order, capped and spread across the gap, so the player doesn't return to an impossible camp.</p>
+          </div></li>
+          <li><div>
+            <h3>Seven chapters on one engine</h3>
+            <p>I built chapter one end to end first, then <b>turned its rules into a chapter engine</b> that each later chapter plugs into. Raid windows, holding a treasure and the rival's counter-raids carry over, and each chapter adds its own buildings and twists: a stable and riders, a spreading poison, walls and siege machines, ore and a forge, a watchtower that warns of raids, and a finale with its own countdown and endings.</p>
+          </div></li>
+          <li><div>
+            <h3>Six art styles without touching the map code</h3>
+            <p>Every building, troop and effect is an SVG drawn by a Python script that uses <b>the map's own tile maths</b> (56 by 28 pixel tiles), so each drawing lines up with its footprint. The first style is inspired by Pattachitra painting.</p>
+            <p>Warli, Gond, Mysore painting, a comic book style and Thangka each keep the same file names, sizes and anchors in a folder of their own, so the map code never changes. Anything a style doesn't have falls back to Pattachitra, and a test fails if a style marked ready is missing a drawing. Players pick their style from the menu.</p>
+          </div></li>
+          <li><div>
+            <h3>Sharing sign-in and a server with the poker app</h3>
+            <p>Sign-in is the auth module I published from <a href="/projects/texas-holdem-poker/">my poker app</a>, added as a Maven Central and npm dependency rather than copied. The game keeps itself in MongoDB, and the accounts live in PostgreSQL.</p>
+            <p>It runs as its own Docker Compose project beside the poker app on one 8 GB server, with its own databases, deploys and encrypted nightly backups. I trimmed both apps' memory limits from real use so they fit together.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">The stack</div>
+      <div>
+        <div class="stack">
+          <div><b>Game rules</b><span>Plain Java with no framework or database, unit tested</span></div>
+          <div><b>Server</b><span>Java 21, Spring Boot 4, MongoDB with optimistic locking, STOMP over WebSockets</span></div>
+          <div><b>Front end</b><span>React, TypeScript, Vite, and Phaser 3 for the 2.5D map</span></div>
+          <div><b>Sign-in</b><span>My auth module from the poker app, PostgreSQL for accounts</span></div>
+          <div><b>Art</b><span>SVG drawn by Python scripts, in six styles</span></div>
+          <div><b>Operations</b><span>Docker Compose, Caddy, GitHub Actions, encrypted backups to Backblaze B2, email through Brevo</span></div>
+        </div>
+        <p class="note" style="margin-top:36px">I built it with Claude Code as a coding partner, and it shows as co-author on many of the commits.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab" style="color:inherit">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/">Home</a>
+      </div>
+      <small>sanathupadhya.com, New York</small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
