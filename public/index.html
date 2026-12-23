@@ -27,14 +27,15 @@
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/hanken-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* a stand-in sized like Hanken Grotesk, so text doesn't jump when the font arrives */
+@font-face{font-family:"Hanken Grotesk Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:98.8%;ascent-override:101.2%;descent-override:30.7%;line-gap-override:0%}
 :root{color-scheme:dark;--sea:#0a2540;--deep:#071a2e;--sky:#8fd3ff;--pink:#ff5c8a;--ink:#ffffff;--soft:#b9cde0;--line:#1f4366}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.6 "Hanken Grotesk","Hanken Grotesk Fallback",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
@@ -48,6 +49,9 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:8px;font-size:16px}
 nav a:hover{color:var(--ink);background:var(--line)}
+/* on phones the menu wraps onto a second line, so the bar scrolls away instead of covering the page */
+@media(max-width:640px){header.top{position:static}header.top .wrap{padding-top:8px;padding-bottom:6px;row-gap:0}nav{margin-left:-12px}html{scroll-padding-top:12px}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* shared axis: label column + content column */
 .row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
@@ -69,7 +73,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
 .stream{width:100%;height:auto;display:block}
-.stream text{font:600 13px "Hanken Grotesk",sans-serif;fill:var(--sky)}
+.stream text{font:600 13px "Hanken Grotesk","Hanken Grotesk Fallback",sans-serif;fill:var(--sky)}
 .stream .t2{fill:var(--soft);font-weight:400}
 
 /* apps strip (sky field) */
@@ -172,7 +176,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
         <div class="cta">
           <a class="btn solid" href="#apps">See my apps</a>
           <a class="btn ghost" href="https://github.com/sanath-upadhya">GitHub</a>
-          <a class="btn ghost" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a class="btn ghost" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
         </div>
       </div>
       <svg class="stream" viewBox="0 0 560 420" role="img" aria-label="Three streams of data flowing left to right: orders booked, change streams into Kafka, and live poker tables">
@@ -355,7 +359,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
         <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
         <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
-        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
       <small>sanathupadhya.com, New York</small>
     </div>
@@ -386,9 +390,10 @@ footer small{display:block;margin-top:28px;font-size:14px}
     {o:"NetApp",r:"Member of Technical Staff, ONTAP transition tools",s:2014.6,e:2016.4}
   ];
   const pct = y => ((y - A) / (B - A) * 100).toFixed(2);
+  const yrs = x => { const a = Math.floor(x.s), b = x.c === 'now' ? 'now' : Math.floor(x.e); return a === b ? `${a}` : `${a} to ${b}`; };
   document.getElementById('axis').innerHTML = roles.map(x =>
-    `<div class="who"><b>${x.o}</b><span>${x.r}</span></div>
-     <div class="track"><i class="${x.c||''}" style="left:${pct(x.s)}%;width:${(pct(x.e)-pct(x.s)).toFixed(2)}%"></i></div>`).join('')
+    `<div class="who"><b>${x.o}</b><span>${x.r}</span><span class="sr">, ${yrs(x)}</span></div>
+     <div class="track" aria-hidden="true"><i class="${x.c||''}" style="left:${pct(x.s)}%;width:${(pct(x.e)-pct(x.s)).toFixed(2)}%"></i></div>`).join('')
     + `<div class="years" aria-hidden="true"><span>2014</span><span>2018</span><span>2022</span><span>Now</span></div>`;
 
   const projects = [
@@ -411,30 +416,38 @@ footer small{display:block;margin-top:28px;font-size:14px}
     `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
   // moving packets along the three streams
+  // Set up after the first frame (so reading the path lengths doesn't force an extra layout),
+  // and only animate while the picture is on screen.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const g = document.getElementById('dots');
   const ns = 'http://www.w3.org/2000/svg';
-  const lanes = ['#l1','#l2','#l3'];
-  lanes.forEach((id, li) => {
-    const path = document.querySelector(id);
-    const len = path.getTotalLength();
-    for (let k = 0; k < 3; k++) {
-      const c = document.createElementNS(ns, 'circle');
-      c.setAttribute('r', k === 0 ? 7 : 5);
-      c.setAttribute('fill', k === 0 ? '#ff5c8a' : '#ffffff');
-      g.appendChild(c);
-      const speed = 0.00006 + li * 0.000012;
-      const off = (k / 3 + li * 0.17) % 1;
-      const place = t => {
-        const p = path.getPointAtLength(((t * speed + off) % 1) * len);
-        c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
-      };
-      place(0);
-      if (!still) {
-        const tick = t => { place(t); requestAnimationFrame(tick); };
-        requestAnimationFrame(tick);
+  requestAnimationFrame(() => {
+    const movers = [];
+    ['#l1','#l2','#l3'].forEach((id, li) => {
+      const path = document.querySelector(id);
+      const len = path.getTotalLength();
+      for (let k = 0; k < 3; k++) {
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('r', k === 0 ? 7 : 5);
+        c.setAttribute('fill', k === 0 ? '#ff5c8a' : '#ffffff');
+        g.appendChild(c);
+        const speed = 0.00006 + li * 0.000012;
+        const off = (k / 3 + li * 0.17) % 1;
+        const place = t => {
+          const p = path.getPointAtLength(((t * speed + off) % 1) * len);
+          c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
+        };
+        place(0);
+        movers.push(place);
       }
-    }
+    });
+    if (still) return;
+    let frame = 0;
+    const tick = t => { movers.forEach(m => m(t)); frame = requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(frame);
+      if (e.isIntersecting) frame = requestAnimationFrame(tick);
+    }).observe(document.querySelector('.stream'));
   });
 }
 </script>
