@@ -23,6 +23,10 @@ sudo git clone https://github.com/sanath-upadhya/personal-website /opt/personal-
 
 No login is needed, since the repo is public. Point `sanathupadhya.com` and `www.sanathupadhya.com` at the VPS in DNS (an A record, DNS only, like `poker`), then deploy the Hold'em release that has the Caddy change.
 
+## Font
+
+The page uses Hanken Grotesk, served from `public/fonts/` (the Latin subset, under the SIL Open Font License in `public/fonts/OFL.txt`) rather than from Google Fonts, so the page has no outside requests to wait on.
+
 ## Link preview card
 
 When the site's link is shared on LinkedIn, X, Slack and the like, they show the title, summary and `public/og-image.png` from the Open Graph and Twitter card tags in `public/index.html`. The image is made by `design/build-og-image.py` (needs `pip install cairosvg` and the Hanken Grotesk font):
