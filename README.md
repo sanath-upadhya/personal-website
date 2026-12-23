@@ -32,3 +32,11 @@ python3 design/build-og-image.py /tmp/og && cp /tmp/og/og-image.png public/
 ```
 
 LinkedIn keeps an old preview for a while. To refresh it, paste the address into LinkedIn's Post Inspector.
+
+## Resume
+
+The Resume (PDF) buttons open `public/sanath-upadhya-resume.pdf`. To change it, edit the text in `design/build-resume.py` and rebuild (needs `pip install python-docx`, LibreOffice and the Carlito font), then check it is still one page:
+
+```bash
+python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resume.pdf public/
+```
