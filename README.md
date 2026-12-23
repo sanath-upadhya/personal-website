@@ -22,3 +22,13 @@ sudo git clone https://github.com/sanath-upadhya/personal-website /opt/personal-
 ```
 
 No login is needed, since the repo is public. Point `sanathupadhya.com` and `www.sanathupadhya.com` at the VPS in DNS (an A record, DNS only, like `poker`), then deploy the Hold'em release that has the Caddy change.
+
+## Link preview card
+
+When the site's link is shared on LinkedIn, X, Slack and the like, they show the title, summary and `public/og-image.png` from the Open Graph and Twitter card tags in `public/index.html`. The image is made by `design/build-og-image.py` (needs `pip install cairosvg` and the Hanken Grotesk font):
+
+```bash
+python3 design/build-og-image.py /tmp/og && cp /tmp/og/og-image.png public/
+```
+
+LinkedIn keeps an old preview for a while. To refresh it, paste the address into LinkedIn's Post Inspector.
