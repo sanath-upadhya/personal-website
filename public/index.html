@@ -89,6 +89,13 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .app .art{border-radius:12px;overflow:hidden;background:var(--deep)}
 .app .art svg{display:block;width:100%;height:auto}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.pill.local{border:1.5px solid var(--sky);color:var(--sky)}
+.app.wide{grid-column:1/-1}
+.agents{list-style:none;padding:0!important;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px}
+.agents li{margin:0!important;padding:14px 0;border-top:1px solid var(--line)}
+.agents a{display:inline-block;color:var(--ink);font-weight:600;font-size:17px;text-decoration:none;margin-bottom:2px}
+.agents a:hover{color:var(--sky);text-decoration:underline}
+.agents span{display:block;color:var(--soft);font-size:15px;line-height:1.5}
 
 /* work */
 .work{padding:clamp(56px,8vw,104px) 0}
@@ -202,7 +209,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
     <div class="wrap row">
       <div class="lab">Apps</div>
       <div>
-        <h2>Two things I built after hours</h2>
+        <h2>Three things I built after hours</h2>
         <div class="appgrid">
           <article class="app">
             <div class="art" aria-hidden="true">
@@ -248,6 +255,51 @@ footer small{display:block;margin-top:28px;font-size:14px}
             <div class="links">
               <a class="btn solid" href="https://churn.sanathupadhya.com">Play now</a>
               <a class="btn ghost" href="https://github.com/sanath-upadhya/churn-of-ages">Source on GitHub</a>
+            </div>
+          </article>
+
+          <article class="app wide">
+            <div class="art" aria-hidden="true">
+              <svg viewBox="0 0 800 150">
+                <g fill="none" stroke="#1f4366" stroke-width="2">
+                  <path d="M150 75 C 210 75, 220 27, 290 27"/><path d="M150 75 C 210 75, 220 59, 290 59"/>
+                  <path d="M150 75 C 210 75, 220 91, 290 91"/><path d="M150 75 C 210 75, 220 123, 290 123"/>
+                  <path d="M402 27 C 470 27, 470 75, 520 75"/><path d="M402 59 C 470 59, 470 75, 520 75"/>
+                  <path d="M402 91 C 470 91, 470 75, 520 75"/><path d="M402 123 C 470 123, 470 75, 520 75"/>
+                  <path d="M610 75 H 660" stroke="#ff5c8a"/>
+                </g>
+                <g font-family="Hanken Grotesk" font-size="13">
+                  <rect x="36" y="55" width="114" height="40" rx="8" fill="none" stroke="#8fd3ff" stroke-width="1.5"/>
+                  <text x="52" y="80" fill="#8fd3ff" font-weight="600">pull request</text>
+                  <g fill="#0a2540" stroke="#8fd3ff" stroke-width="1.5">
+                    <rect x="290" y="14" width="112" height="26" rx="13"/><rect x="290" y="46" width="112" height="26" rx="13"/>
+                    <rect x="290" y="78" width="112" height="26" rx="13"/><rect x="290" y="110" width="112" height="26" rx="13"/>
+                  </g>
+                  <g fill="#b9cde0" font-size="12">
+                    <text x="312" y="31">security</text><text x="312" y="63">performance</text>
+                    <text x="312" y="95">tests</text><text x="312" y="127">correctness</text>
+                  </g>
+                  <circle cx="565" cy="75" r="45" fill="#ff5c8a"/>
+                  <text x="565" y="80" text-anchor="middle" fill="#071a2e" font-weight="700">lead agent</text>
+                  <rect x="660" y="55" width="104" height="40" rx="8" fill="#ffffff"/>
+                  <text x="684" y="80" fill="#0a2540" font-weight="700">verdict</text>
+                </g>
+              </svg>
+            </div>
+            <div class="head"><h3>AI Agents</h3><span class="pill local">Runs locally</span></div>
+            <p>Eight AI agents I'm building in Java, one folder each. Seven of them run on a model on my own Mac through Ollama, so nothing is sent to a cloud model.</p>
+            <ul class="agents">
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/pr-reviewer">PR reviewer</a><span>Reviews a GitHub pull request and lists likely bugs and risky spots, each with a file and line.</span></li>
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/pr-review-swarm">PR review swarm</a><span>Security, performance, test coverage and correctness agents review a PR, and a lead agent merges what they found into one verdict.</span></li>
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/model-eval">Model eval</a><span>Runs the same test PRs through several local models and scores their reviews on bugs caught, false alarms and speed.</span></li>
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/test-writer">Test writer</a><span>Writes JUnit tests for a Java class, runs them and fixes them until they pass, without weakening a test.</span></li>
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/dependency-upgrader">Dependency upgrader</a><span>Moves a Maven project to a new library version, then builds and fixes what breaks, round by round.</span></li>
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/codebase-qa">Codebase Q&amp;A</a><span>Answers questions about a codebase with file and line references it has checked.</span></li>
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/incident-triage">Incident triage</a><span>Reads server logs after an alert and writes a likely root cause, the log lines behind it and fix steps.</span></li>
+              <li><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/mongo-mcp-server">MongoDB MCP server</a><span>Gives AI apps like Claude Desktop and Claude Code safe, read-only tools for a MongoDB database.</span></li>
+            </ul>
+            <div class="links">
+              <a class="btn solid" href="https://github.com/sanath-upadhya/ai-agents">Source on GitHub</a>
             </div>
           </article>
         </div>
