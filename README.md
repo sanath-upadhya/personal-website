@@ -44,3 +44,9 @@ The Resume (PDF) buttons open `public/sanath-upadhya-resume.pdf`. To change it, 
 ```bash
 python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resume.pdf public/
 ```
+
+## Search engines
+
+- `public/robots.txt` lets every search engine crawl the site and points them to `public/sitemap.xml`, which lists the one page.
+- `public/index.html` has the page title, description and canonical address, plus JSON-LD (the `application/ld+json` block) that tells Google who the page is about and links your LinkedIn, GitHub and X. If any of those links or your job title change, update them there too.
+- To see how Google reads the site, use Google Search Console (add the site, submit `https://sanathupadhya.com/sitemap.xml`) and Google's Rich Results Test for the JSON-LD.
