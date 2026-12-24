@@ -1,0 +1,10 @@
+// Starts the hidden extras (/extras/main.js) once the page has finished loading, so they never
+// slow the page down. Every page loads this with <script src="/extras/extras.js" defer></script>.
+(() => {
+  const go = () => {
+    const s = document.createElement('script');
+    s.src = '/extras/main.js';
+    document.body.append(s);
+  };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+})();
