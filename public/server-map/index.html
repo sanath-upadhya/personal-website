@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server map | Sanath Upadhya</title>
+<meta name="description" content="A map of the one server behind sanathupadhya.com, Texas Hold'em Poker and Churn of Ages: the web server in front, all 21 Docker containers, and how they connect.">
+<link rel="canonical" href="https://sanathupadhya.com/server-map/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/server-map/">
+<meta property="og:title" content="Server map | Sanath Upadhya">
+<meta property="og:description" content="One server, three sites, 21 Docker containers. Tap any box to see what it does and what it connects to.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The map's boxes and paths are drawn by how.js from its list; the page's own text is here.
+     It names no ports, addresses or settings on purpose. -->
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/server-map/how.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/">Hold'em</a>
+      <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="/server-map/" aria-current="page">Server map</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Server map</div>
+      <div>
+        <h1>Server map</h1>
+        <p class="lede">One rented server runs this site and both of my apps. Every app runs in Docker containers behind a single web server, and this map shows each one. Tap any box to see what it does and what it talks to.</p>
+        <dl class="facts">
+          <div><dt>Server</dt><dd>1</dd></div>
+          <div><dt>Sites on it</dt><dd>3</dd></div>
+          <div><dt>Containers</dt><dd>21</dd></div>
+          <div><dt>Site goes live</dt><dd>~1 min after a merge</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap">
+      <h2 class="sr">The map</h2>
+      <div class="tours" role="group" aria-label="Follow a path">
+        <button class="btn ghost" type="button" data-tour="poker" aria-pressed="false">Play a hand of poker</button>
+        <button class="btn ghost" type="button" data-tour="raid" aria-pressed="false">Raid the asura camp</button>
+        <button class="btn ghost" type="button" data-tour="contact" aria-pressed="false">Send me a message</button>
+        <button class="btn ghost" type="button" data-tour="merge" aria-pressed="false">Merge a change to this site</button>
+        <button class="btn ghost" type="button" data-tour="alert" aria-pressed="false">An app goes down</button>
+      </div>
+      <p class="hint">Follow a path above, or tap a box to light up what it connects to.</p>
+
+      <noscript><p class="hint">The boxes below are drawn with JavaScript, which is turned off. The sections further down still explain how the server fits together.</p></noscript>
+      <div class="map" id="map">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+        <div class="band">
+          <h3>Outside the server</h3>
+          <p class="sub">Services the server uses but doesn't run.</p>
+          <div class="chips" id="g-out"></div>
+        </div>
+
+        <div class="band edge">
+          <h3>The front door</h3>
+          <p class="sub">The only part of the server that the internet can reach.</p>
+          <div class="chips" id="g-edge"></div>
+        </div>
+
+        <div class="grid3">
+          <div class="band">
+            <h3>sanathupadhya.com</h3>
+            <p class="sub">This site: plain files, plus one small container.</p>
+            <div id="g-site"></div>
+          </div>
+          <div class="band">
+            <h3>Texas Hold'em Poker</h3>
+            <p class="sub">poker.sanathupadhya.com · 8 containers</p>
+            <div id="g-poker"></div>
+          </div>
+          <div class="band">
+            <h3>Churn of Ages</h3>
+            <p class="sub">churn.sanathupadhya.com · 5 containers</p>
+            <div id="g-churn"></div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="band">
+            <h3>Logs, metrics and alerts</h3>
+            <p class="sub">Shipped with Hold'em, watching every container on the server · 6 containers</p>
+            <div class="chips" id="g-watch"></div>
+          </div>
+          <div class="band">
+            <h3>On the server, outside Docker</h3>
+            <p class="sub">Two small timers that deploy new versions.</p>
+            <div class="chips" id="g-host"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span><i></i>Docker container</span>
+        <span><i class="h"></i>Files or a timer on the server</span>
+        <span><i class="o"></i>Outside service</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">Shipping a change</div>
+      <div>
+        <h2>From a merge to the live site</h2>
+        <ul class="flow">
+          <li><b>This site and Caddy</b><span>I merge a pull request. Within about a minute a timer on the server sees the new commit on GitHub, pulls it and, for Caddy, checks the new settings before reloading. A setting Caddy can't load never goes live.</span></li>
+          <li><b>Hold'em and Churn of Ages</b><span>I publish a release on GitHub. GitHub Actions builds the container images, and the server swaps them in. For Hold'em I press Deploy in its admin page, and a timer on the server picks up the request.</span></li>
+          <li><b>Every pull request</b><span>Tests and checks run on GitHub before I can merge: the apps' test suites, Caddy's settings and broken links on this site.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">Left out</div>
+      <div class="body">
+        <p class="note">This map leaves out ports, addresses, versions and settings on purpose. It shows how the parts fit together, not how to reach them. GitHub never holds a key to the server: the server only ever reads from GitHub.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab" style="color:inherit">Contact</div>
+    <div>
+      <h2>Questions about the setup?</h2>
+      <p>Every repository here is public on GitHub, so you can read the real files behind this map.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/sanath-upadhya/server-edge">server-edge</a>
+        <a class="btn" href="https://github.com/sanath-upadhya/texas-hold-em-poker">Texas Hold'em Poker</a>
+        <a class="btn" href="https://github.com/sanath-upadhya/churn-of-ages">Churn of Ages</a>
+        <a class="btn" href="/">Home</a>
+      </div>
+      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a> · <a href="/status/">Status</a></small>
+    </div>
+  </div>
+</footer>
+
+<div class="panel" id="panel" role="region" aria-label="Details" aria-live="polite" tabindex="-1">
+  <button class="x" type="button" id="close" aria-label="Close">×</button>
+  <div id="pbody"></div>
+</div>
+
+<script src="/server-map/how.js"></script>
+<script src="/cmdk.js" defer></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* The map on the "How it's built" page. Every box is one entry in N below: g is its group
+/* The map on the Server map page. Every box is one entry in N below: g is its group
  (the band it sits in), t its row inside an app's band, to the boxes it connects to. TOURS are the
  "Follow a path" buttons. Nothing here names a port, address or setting, on purpose: keep it that way.
  When a container is added to or removed from an app's compose file, change N and the counts in index.html. */
