@@ -20,6 +20,7 @@
     ['Pages', "How I built Texas Hold'em Poker", '/projects/texas-holdem-poker/', 'holdem write-up poker'],
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],
     ['Pages', 'Accessibility', '/accessibility/', 'a11y screen reader'],
+    ['Pages', 'Status', '/status/', 'up down uptime health live'],
     ['Apps', "Play Texas Hold'em Poker", 'https://poker.sanathupadhya.com', 'holdem cards app'],
     ['Apps', 'Play Churn of Ages', 'https://churn.sanathupadhya.com', 'game strategy app'],
     ['Pages', 'Resume', '/resume/', 'cv'],

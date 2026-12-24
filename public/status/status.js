@@ -1,0 +1,57 @@
+// Fills in the /status/ page with answers from the shared checker (/status/check.js).
+(() => {
+  const rows = [...document.querySelectorAll('.services li[data-check]')];
+  const button = document.getElementById('again');
+  const checked = document.getElementById('checked');
+  const summary = document.getElementById('summary');
+  const announce = document.getElementById('announce');
+  const words = {checking: 'Checking…', up: 'Up', down: 'Down', unknown: "Couldn't check"};
+  let busy = false, timer = null;
+
+  const show = (row, state) => {
+    row.dataset.state = state;
+    row.querySelector('.word').textContent = words[state];
+  };
+
+  const sentence = states => {
+    const down = rows.filter((r, i) => states[i] === 'down').map(r => r.querySelector('a').textContent);
+    const unknown = states.filter(s => s === 'unknown').length;
+    if (down.length) return `${down.join(' and ')} ${down.length > 1 ? 'are' : 'is'} down.`;
+    if (unknown === rows.length) return "Couldn't check just now. Your connection may be offline.";
+    if (unknown) return `Everything that answered is up, and ${unknown} couldn't be checked.`;
+    return 'Everything is up.';
+  };
+
+  const run = spoken => {
+    if (busy) return;
+    busy = true;
+    button.setAttribute('aria-disabled', 'true');
+    rows.forEach(r => { if (!r.dataset.state || r.dataset.state === 'unknown') show(r, 'checking'); });
+    Promise.all(rows.map(r =>
+      (r.dataset.check === 'self' ? siteStatus.self() : siteStatus.app(r.dataset.check))
+        .then(s => { const state = s || 'unknown'; show(r, state); return state; })
+    )).then(states => {
+      const now = new Date();
+      checked.dateTime = now.toISOString();
+      checked.textContent = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit', second: '2-digit'});
+      summary.textContent = sentence(states);
+      // Only a check the visitor asked for is read out, so a screen reader isn't interrupted
+      // every minute.
+      if (spoken) announce.textContent = `${summary.textContent} Checked at ${checked.textContent}.`;
+      busy = false;
+      button.removeAttribute('aria-disabled');
+    });
+  };
+
+  const schedule = () => {
+    clearInterval(timer);
+    timer = document.hidden ? null : setInterval(() => run(false), 60000);
+  };
+
+  button.hidden = false;
+  button.addEventListener('click', () => run(true));
+  // Check again on coming back to the tab, and only every minute while it's on screen.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) run(false); schedule(); });
+  run(false);
+  schedule();
+})();
