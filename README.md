@@ -49,6 +49,12 @@ python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resu
 
 The web page is written by hand, so make the same text change in `public/resume/index.html` too.
 
+## Just the highlights
+
+The small "Just the highlights" link under the buttons at the top of the home page opens `public/highlights/index.html` (served as `/highlights/`, also in the Cmd+K menu): a calm summary for recruiters that fits on one laptop screen, with the role, experience, education, resume buttons, four lines on Goldman Sachs work, the three apps, the stack and earlier roles. Nothing on it moves. The facts come from the home page and `/resume/`, so when one of those changes, change this page too. Like the resume page, it has no phone number or email.
+
+Opening it starts a quiet visit (`public/highlights/highlights.js`, sessionStorage key `quiet`): until the visitor presses "See the full site" or closes the tab, every page leaves out the hidden extras and the calendar touches (`extras/extras.js` returns early), the terminal's corner button and footer link (`terminal.js`; the backtick key still opens it, as the source note promises), and the Jump to button (`cmdk.js`; Cmd+K still works). The not-found page's raid and the status page's fire drill are part of those pages, so they stay. Nothing is sent anywhere.
+
 ## Search engines
 
 - `public/robots.txt` lets every search engine crawl the site and points them to `public/sitemap.xml`, which lists the home page, the resume page and the project pages. Add a new page there too.

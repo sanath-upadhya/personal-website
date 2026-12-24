@@ -318,6 +318,10 @@
 
   window.visualViewport?.addEventListener('resize', fit);
 
+  // In a quiet visit (started by /highlights/) there's no corner button or footer link; the ` key
+  // (which the source note tells readers about) and the jump menu's "Open the terminal" still work.
+  let quiet = false;
+  try { quiet = sessionStorage.getItem('quiet') === '1'; } catch (e) { /* ignore */ }
   const typing = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   document.addEventListener('keydown', (e) => {
     if ((e.key === '`' || e.key === '~') && !e.metaKey && !e.ctrlKey && !e.altKey && !typing(e.target)) {
@@ -335,7 +339,7 @@
     b.addEventListener('click', open);
     document.body.append(b);
   };
-  css.addEventListener('load', () => {
+  if (!quiet) css.addEventListener('load', () => {
     addButton();
     // the footer's Terminal link stays hidden until there's a terminal to open
     document.querySelectorAll('[data-terminal]').forEach((n) => {
