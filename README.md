@@ -89,7 +89,9 @@ The Hold'em and Churn of Ages cards show Live or Down from a check the page make
 
 `public/status/index.html` (served as `/status/`, linked from the footers' small print) shows Up, Down or Couldn't check for Hold'em, Churn of Ages and this site, with the time of the last check. The visitor's browser checks when the page opens, every minute while the tab is on screen, and on "Check again". It uses the same checker as the card dots, `public/status/check.js`: the apps through `/status/poker` and `/status/churn`, and the site itself with a fresh request for `/robots.txt`. "Couldn't check" (no clear answer in 8 seconds) is never shown as Down, since it's usually the visitor's own connection.
 
-`/status/poker` and `/status/churn` are Caddy routes in `server-edge`, not files, so don't add files with those names here. To add an app, add its route in `caddy/sites/personal-site.caddy` there, then a row here and a `data-status` on its card.
+Under the live checks, **Last 90 days** shows a bar per day (UTC) for each app: pink when every check that day passed, amber when some failed, a short stub when there's no record. Pointing at or tapping a bar shows that day's figures, each chart has a text summary for screen readers, and "Daily figures" opens a table of every day. The numbers come from `/status/uptime.json`, which the server writes every hour from its own checks of each app (every 30 seconds), so nothing comes from visitors (`scripts/uptime-history.sh` and its README section "Uptime history" in `server-edge`). `public/status/history.js` draws it and `history.css` styles it. Before the server's first count the file isn't there, and the page says the bars will fill in soon.
+
+`/status/poker`, `/status/churn` and `/status/uptime.json` are Caddy routes in `server-edge`, not files, so don't add files with those names here. To add an app, add its route in `caddy/sites/personal-site.caddy` there, then a row here and a `data-status` on its card.
 
 ## Link check
 

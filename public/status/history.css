@@ -1,0 +1,34 @@
+/* The status page's "Last 90 days" bars (/status/history.js). On top of /projects/project.css. */
+.hist{display:grid;gap:28px}
+.happ h3{font-size:clamp(20px,2.2vw,24px);font-weight:400;line-height:1.2}
+.hhead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-bottom:10px}
+.hpct{margin:0;color:var(--soft);font-size:15px;min-height:1.6em}
+.hpct b{color:var(--ink);font-weight:600}
+/* 90 bars, oldest on the left. The height is set from the start, so nothing moves when the
+   numbers arrive. A day with no record is a short stub, so it reads as "nothing" in shape as well
+   as colour; a day with data is a full bar, pink when every check passed, amber when some failed. */
+.bars{display:grid;grid-template-columns:repeat(90,minmax(0,1fr));gap:2px;height:36px;align-items:end;touch-action:pan-y}
+.bars i{display:block;height:30%;border-radius:2px;background:#4a76a0}
+.bars i.ok,.bars i.dip{height:100%}
+.bars i.ok{background:var(--pink)}
+.bars i.dip{background:#ffc857}
+.bars i.on{outline:2px solid var(--ink);outline-offset:1px}
+.bars.wait i{opacity:.35}
+.hscale{display:flex;justify-content:space-between;margin-top:6px;color:var(--soft);font-size:14px}
+.hread{margin:0;min-height:3.2em;color:var(--ink);font-size:16px}
+.hkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--soft);font-size:15px}
+.hkey li{display:flex;align-items:center;gap:8px}
+.hkey i{display:inline-block;width:8px;height:16px;border-radius:2px;background:#4a76a0}
+.hkey i.none{height:6px;align-self:flex-end;margin-bottom:4px}
+.hkey i.ok{background:var(--pink)}
+.hkey i.dip{background:#ffc857}
+.hdays summary{cursor:pointer;font-weight:600;color:var(--ink);width:max-content;max-width:100%}
+.hdays summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.hdays .tw{overflow-x:auto;margin-top:12px}
+.hdays table{border-collapse:collapse;font-size:15px;min-width:100%}
+.hdays th,.hdays td{text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.hdays th{color:var(--sky);font-weight:600}
+.hdays td{color:var(--soft)}
+.hist .fine{margin:0;color:var(--soft);font-size:15px;max-width:68ch}
+/* On a phone the counts go under the percentage, so the table fits without scrolling sideways. */
+@media(max-width:520px){.bars{gap:1px;height:32px}.hdays td,.hdays tbody th{white-space:normal;vertical-align:top}.hdays td .n{display:block;font-size:13px}}
