@@ -114,13 +114,16 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .apps h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px;max-width:20ch}
 .appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
 .app{background:var(--sea);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px;container-type:inline-size}
-.app .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.app .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .app h3{font-size:clamp(28px,3vw,36px);font-weight:400}
+/* the two app cards: the title shrinks just enough to keep its status pill on the same line
+   ("Texas Hold'em Poker" is about 9.3 times its font size wide; 90px is the pill, the gap and a little spare) */
+.app:not(.wide) h3{font-size:clamp(20px,calc((100cqi - 90px) / 9.3),clamp(28px,3vw,36px))}
 .pill{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
 .pill.live{background:var(--pink);color:var(--deep)}
 /* app status: a dot that the script below fills in from /status/<app>. Space for the dot and for
    the longer word is kept from the start, so nothing moves when the answer comes back. */
-.pill.live{display:inline-flex;align-items:center;gap:7px;justify-content:center;min-width:5.6em;border:1.5px solid var(--pink)}
+.pill.live{display:inline-flex;align-items:center;gap:5px;justify-content:center;min-width:5.2em;padding:4px 9px;border:1.5px solid var(--pink)}
 .pill .dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor;visibility:hidden}
 .pill[data-state] .dot{visibility:visible}
 .pill[data-state=checking] .dot{opacity:.35}
