@@ -1,0 +1,28 @@
+name: Contact sender
+
+# The site itself has no build; only the contact form's sender (contact-sender/) has code to test.
+on:
+  pull_request:
+    paths: ["contact-sender/**", ".github/workflows/contact-sender.yml"]
+  push:
+    branches: [main]
+    paths: ["contact-sender/**", ".github/workflows/contact-sender.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contact-sender
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Tests
+        run: mvn -B verify
+      - name: Container builds
+        # The same build the server runs; its tests run again inside it.
+        run: docker build -t contact-sender:ci .

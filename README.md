@@ -1,6 +1,6 @@
 # sanathupadhya.com
 
-My personal website: static pages, no build step.
+My personal website: static pages, no build step. The one piece of code that runs on the server is the contact form's sender, in `contact-sender/`.
 
 - `public/` is everything the site serves. Edit `public/index.html` and open it in a browser to check it.
 - It's served by the Caddy on the VPS (`caddy/sites/personal-site.caddy` in my `server-edge` repo, checked out at `/opt/server-edge`), which reads this folder from `/opt/personal-website/public`.
@@ -113,3 +113,9 @@ GitHub pauses scheduled workflows in a repo that has had no commits for 60 days;
 ## Jump menu (Cmd+K)
 
 `public/cmdk.js` opens a search box with Cmd+K on a Mac or Ctrl+K elsewhere, and jumps to the home page's sections (including What I build with and Lately on GitHub), the project, resume and accessibility pages, the apps, the resume PDF and my profiles. A small "Jump to" button in the bottom corner opens it too; it's hidden on phones and touch screens. Every page loads it with `<script src="/cmdk.js" defer></script>` before `</body>`, and it adds `public/cmdk.css` itself. To add a place to the menu, add a line to `ITEMS` at the top of `cmdk.js`; add the script tag to any new page.
+
+## Contact form
+
+The Say hello section has a form (name, email, message) that posts to `/api/contact`. Caddy forwards that to the small sender in `contact-sender/`, which checks it, keeps spam out (a hidden box bots fill in, a timer, per-visitor and daily limits) and emails it to me through Brevo, with the visitor's address as Reply-To. With the page's script, the answer shows next to the Send button; without it, the browser lands on `public/contact/sent/` or `public/contact/not-sent/` (both `noindex`, not in the sitemap).
+
+Merging publishes the form itself, but the sender is a container that needs a one-time setup on the server, and a rebuild when its folder changes: see `contact-sender/README.md`. Until it runs, the form says it couldn't send and points to LinkedIn.
