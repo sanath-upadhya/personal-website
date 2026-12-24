@@ -94,6 +94,9 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px)}
 .hero .row{align-items:center}
 .hero h1{font-size:clamp(48px,8.4vw,112px);letter-spacing:-.02em}
+/* the quick view for recruiters: a one-screen summary with every extra off (/highlights/) */
+.quick{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;margin-top:18px;border:1px solid var(--line);border-radius:999px;color:var(--sky);font-size:15px;font-weight:600;text-decoration:none}
+.quick:hover{border-color:var(--sky);color:var(--ink)}
 .lede{font-size:clamp(19px,2vw,23px);color:var(--soft);max-width:34ch;margin:22px 0 30px;line-height:1.45}
 .lede b{color:var(--ink);font-weight:400}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -272,6 +275,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
           <a class="btn ghost" href="https://github.com/sanath-upadhya">GitHub</a>
           <a class="btn ghost" href="/resume/">Resume</a>
         </div>
+        <a class="quick" href="/highlights/">Just the highlights <span aria-hidden="true">&rarr;</span></a>
       </div>
       <svg class="stream" viewBox="0 0 560 420" role="img" aria-label="Three streams of data flowing left to right: orders booked, change streams into Kafka, and live poker tables">
         <defs>

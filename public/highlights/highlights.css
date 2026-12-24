@@ -1,0 +1,28 @@
+/* The quick view for recruiters (/highlights/): the whole story on one screen, on top of
+   /projects/project.css. Nothing here moves, so there's nothing to turn off for reduced motion. */
+.hl{padding:clamp(24px,3.4vw,40px) 0 clamp(40px,5vw,64px)}
+.hl-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.hl-grid{grid-template-columns:minmax(0,1fr)}}
+.hl-kicker{color:var(--sky);font-weight:600;font-size:16px;margin:0 0 10px}
+.hl h1{font-size:clamp(40px,5.2vw,68px);letter-spacing:-.02em}
+.hl-lede{font-size:clamp(18px,1.6vw,20px);color:var(--soft);margin:14px 0 20px;line-height:1.5;max-width:44ch}
+.hl-lede b{color:var(--ink);font-weight:500}
+.hl-facts{margin:0 0 24px;padding:0;border-top:1px solid var(--line)}
+.hl-facts div{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.hl-facts dt{color:var(--sky);font-weight:600;font-size:15px;padding-top:1px}
+.hl-facts dd{margin:0;font-size:16px;line-height:1.5}
+.hl-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 0;font-size:16px}
+.hl-links a,.hl-go a{color:var(--sky);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.hl-links a:hover,.hl-go a:hover{color:var(--ink)}
+.hl-side{display:grid;gap:18px}
+.hl-block h2{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin:0 0 10px;line-height:1.3}
+.hl-list{margin:0;padding-left:1.1em;color:var(--soft);font-size:16px;line-height:1.5}
+.hl-list li{margin:0 0 4px}
+.hl-list li::marker{color:var(--pink)}
+.hl-apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.hl-apps{grid-template-columns:minmax(0,1fr)}}
+.hl-apps li{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}
+.hl-apps h3{font-size:18px;font-weight:600;line-height:1.25;margin:0 0 6px}
+.hl-apps p{color:var(--soft);font-size:15px;line-height:1.5;margin:0}
+.hl-go{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto!important;padding-top:10px;font-size:15px}
+.hl-stack{color:var(--soft);font-size:16px;line-height:1.5;margin:0 0 6px}

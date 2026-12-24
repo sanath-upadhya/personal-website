@@ -1,6 +1,8 @@
 // Starts the hidden extras (/extras/main.js) once the page has finished loading, so they never
 // slow the page down. Every page loads this with <script src="/extras/extras.js" defer></script>.
 (() => {
+  // A quiet visit, started by the quick view for recruiters (/highlights/), leaves all of it out.
+  try { if (sessionStorage.getItem('quiet') === '1') return; } catch (e) { /* ignore */ }
   const go = () => {
     const s = document.createElement('script');
     s.src = '/extras/main.js';
