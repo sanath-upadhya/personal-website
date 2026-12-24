@@ -1,5 +1,61 @@
 {
   "user": "sanath-upadhya",
   "profile": "https://github.com/sanath-upadhya",
-  "repos": []
+  "repos": [
+    {
+      "name": "personal-website",
+      "url": "https://github.com/sanath-upadhya/personal-website",
+      "description": "Personal website for sanathupadhya.com",
+      "language": "HTML",
+      "commit": {
+        "message": "Show my latest public GitHub work on the home page",
+        "url": "https://github.com/sanath-upadhya/personal-website/commit/fd6f63cc84f18b025cf301c5f3772be5417cdaaa",
+        "date": "2026-12-24T06:48:48Z"
+      }
+    },
+    {
+      "name": "server-edge",
+      "url": "https://github.com/sanath-upadhya/server-edge",
+      "description": "Caddy (HTTPS) for every site on the VPS",
+      "language": "Shell",
+      "commit": {
+        "message": "Add browser protections for Hold'em and Churn of Ages",
+        "url": "https://github.com/sanath-upadhya/server-edge/commit/e34860b847ecd59ec178fc97ee51ae3acbb6614e",
+        "date": "2026-12-24T06:34:02Z"
+      }
+    },
+    {
+      "name": "churn-of-ages",
+      "url": "https://github.com/sanath-upadhya/churn-of-ages",
+      "description": "A Desktop Strategy game, inspired from Samudra Manthana",
+      "language": "Java",
+      "commit": {
+        "message": "Caddy's site file moves to the server-edge repo",
+        "url": "https://github.com/sanath-upadhya/churn-of-ages/commit/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd",
+        "date": "2026-12-24T05:42:22Z"
+      }
+    },
+    {
+      "name": "texas-hold-em-poker",
+      "url": "https://github.com/sanath-upadhya/texas-hold-em-poker",
+      "description": "The repo which has the code to do a Texas hold em poker game",
+      "language": "Java",
+      "commit": {
+        "message": "Move Caddy to its own repo (server-edge)",
+        "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/bcf95f8fc1feba498100126f9c2afb1b965a42eb",
+        "date": "2026-12-24T05:42:09Z"
+      }
+    },
+    {
+      "name": "ai-agents",
+      "url": "https://github.com/sanath-upadhya/ai-agents",
+      "description": "AI agents I'm building, starting with a local PR reviewer",
+      "language": "Java",
+      "commit": {
+        "message": "Add model-eval: score local models' PR reviews against planted bugs",
+        "url": "https://github.com/sanath-upadhya/ai-agents/commit/6838fd008b344073799ecbd1cfbc9adc6e881609",
+        "date": "2026-12-23T04:45:19Z"
+      }
+    }
+  ]
 }
