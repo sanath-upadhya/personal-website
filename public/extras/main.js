@@ -43,6 +43,7 @@
     ['tenet', "What's happened, happened.", 'Tenet, 2020', 'the Churn of Ages write-up', 'Read how Churn of Ages raids work.', '/projects/churn-of-ages/'],
     ['knight', 'A silent guardian, a watchful protector.', 'The Dark Knight, 2008', 'the server map', 'Open the Grafana box on the server map.', '/server-map/'],
     ['gandalf', 'You shall not pass.', 'The Lord of the Rings, 2001', 'the not-found page', 'Hold the camp on a page that doesn’t exist.'],
+    ['onering', 'One server to run them all', 'The Lord of the Rings, 2001', 'the server map card', 'Look under the apps on the home page.', '/#apps'],
   ];
   const ACH = [
     ['map', 'Found the server map', 'Opened the map of how the site runs'],
