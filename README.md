@@ -122,9 +122,9 @@ Merging publishes the form itself, but the sender is a container that needs a on
 
 ## Demo clips
 
-The Hold'em and Churn of Ages cards each show a short, muted, looping clip in `public/clips/`: a VP9 `.webm`, an H.264 `.mp4` for browsers without VP9, and a `.webp` still that shows first. They were recorded from local copies of the two games with a test player, never the live sites. A clip loads only when its card comes near the screen, pauses off screen, has a Pause button, and stays on the still picture for visitors who have reduced motion turned on until they press Play.
+The Hold'em and Churn of Ages cards each show a short, muted, looping clip (Hold'em: the Coach being switched on at a practice table, then a private table with chat; Churn of Ages: a raid on the asura camp) in `public/clips/`: a VP9 `.webm`, an H.264 `.mp4` for browsers without VP9, and a `.webp` still that shows first. They were recorded from local copies of the two games with a test player, never the live sites. A clip loads only when its card comes near the screen, pauses off screen, has a Pause button, and stays on the still picture for visitors who have reduced motion turned on until they press Play.
 
-To replace one, keep it 800 x 450, silent and small (each is under 300 KB), for example:
+To replace one, keep it 16:9 (960 x 540 or 800 x 450), silent and small (each is under 300 KB), for example:
 
 ```bash
 ffmpeg -i recording.mp4 -an -vf "scale=800:450,fps=24" -c:v libvpx-vp9 -b:v 0 -crf 44 -row-mt 1 public/clips/holdem-hand.webm
