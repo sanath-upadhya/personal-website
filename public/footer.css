@@ -1,0 +1,50 @@
+/* The footer on every page but /status/ (which keeps its own), and the "Send me a message" box
+   inside it. Every page links this file; /contact/box.js makes the box work.
+   .github/workflows/footers.yml checks that every page has the same footer. */
+footer{background:var(--pink);color:var(--deep);padding:clamp(40px,6vw,64px) 0}
+footer h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:20px}
+footer .cta .btn{background:var(--deep);color:var(--ink)}
+footer .cta .btn:hover,footer .cta .btn:focus-visible{background:var(--sea)}
+footer a:focus-visible{outline-color:var(--deep)}
+footer small{display:block;margin-top:28px;font-size:14px}
+footer .lab{color:var(--deep)}
+
+/* contact: a white "Send me a message" button in the footer opens the form in a box (a <dialog>).
+   Without the script the button is a plain link to /contact/, a page with the same form. */
+footer .hello{margin:0 0 22px;max-width:46ch}
+footer .cta .btn.write{background:#fff;color:var(--deep);gap:10px}
+footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ffe3eb}
+.contact-box{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:24px;padding:0;background:var(--sea);color:var(--ink);box-shadow:0 24px 60px rgba(7,26,46,.45)}
+.contact-box::backdrop{background:rgba(7,26,46,.62)}
+.contact-box .cb-in{padding:clamp(22px,4vw,34px)}
+.contact-box .cb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.contact-box h2{font-size:clamp(28px,5vw,34px);font-weight:300;line-height:1.1;margin:0}
+.contact-box h2:focus{outline:none}
+.contact-box .cb-x{flex:none;width:44px;height:44px;border:0;border-radius:999px;background:var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.contact-box .contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact-box .contact .full{grid-column:1/-1}
+@media(max-width:520px){.contact-box .contact{grid-template-columns:minmax(0,1fr)}}
+.contact-box .contact label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--soft)}
+.contact-box .contact input,.contact-box .contact textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--deep);background:#fff;border:2px solid transparent;border-radius:12px;padding:11px 14px;min-height:48px}
+.contact-box .contact textarea{min-height:140px;resize:vertical;line-height:1.5}
+.contact-box :focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:12px}
+.contact-box .contact [aria-invalid=true]{border:3px solid var(--pink);padding:10px 13px}
+.contact-box .contact .err{display:block;font-size:15px;font-weight:600;margin-top:6px;color:#ff8fae}
+.contact-box .contact .err:empty{display:none}
+.contact-box .contact .err::before{content:"! ";font-weight:800}
+.contact-box .cb-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contact-box .cb-send,.contact-box .cb-ghost{min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.contact-box .cb-send{border:0;background:var(--pink);color:var(--deep)}
+.contact-box .cb-send:hover{background:#ff7aa0}
+.contact-box .cb-send[disabled]{cursor:progress;opacity:.8}
+.contact-box .cb-ghost{border:1.5px solid var(--sky);background:none;color:var(--sky);font-weight:600}
+.contact-box .cb-ghost:hover{background:var(--sky);color:var(--sea)}
+.contact-box .contact .formstatus{margin:0;font-weight:600;font-size:16px}
+.contact-box .contact .formstatus:empty{display:none}
+.contact-box .contact .fine{margin:0;font-size:14px;color:var(--soft)}
+.contact-box .cb-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 0 4px}
+.contact-box .cb-done p{margin:0;color:var(--soft);max-width:36ch}
+.contact-box .cb-done .count{font-size:14px;color:var(--sky)}
+.contact-box .cb-tick{width:72px;height:72px;border-radius:999px;background:var(--pink);color:var(--deep);display:grid;place-items:center}
+.contact-box [hidden]{display:none}
+.contact-box .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
