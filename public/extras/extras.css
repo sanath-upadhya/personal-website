@@ -99,6 +99,13 @@ footer .eggs button:focus-visible{outline:3px solid var(--deep,#071a2e);outline-
 .x-credits span{display:block;font-size:15px;color:var(--soft,#b9cde0);margin-top:2px}
 .x-credits span a{color:var(--sky,#8fd3ff)}
 .x-end{margin-top:28px;color:var(--soft,#b9cde0);font-size:15px}
+/* 7. Svarbhanu: the button on the shelf, in the unlock pop-up and after the credits */
+.x-boss{margin:14px 0 0;font-size:15px;color:var(--soft,#b9cde0)}
+.x-boss button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#ffc857;color:var(--deep,#071a2e);cursor:pointer;margin-right:6px}
+.x-go{font:inherit;font-weight:700;background:none;border:0;padding:0;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.x-credits span .x-go{color:var(--sky,#8fd3ff)}
+.x-boss button:focus-visible,.x-go:focus-visible{outline:3px solid var(--pink,#ff5c8a);outline-offset:2px}
+.x-post{margin-top:0}
 /* the home page sizes every svg in a card's .art to its width; these keep their own sizes */
 .app .art .x-churn>svg{width:100%;height:100%}
 .app .art .x-meter svg{width:24px;height:24px}
