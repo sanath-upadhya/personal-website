@@ -119,3 +119,15 @@ GitHub pauses scheduled workflows in a repo that has had no commits for 60 days;
 The Say hello section has a form (name, email, message) that posts to `/api/contact`. Caddy forwards that to the small sender in `contact-sender/`, which checks it, keeps spam out (a hidden box bots fill in, a timer, per-visitor and daily limits) and emails it to me through Brevo, with the visitor's address as Reply-To. With the page's script, the answer shows next to the Send button; without it, the browser lands on `public/contact/sent/` or `public/contact/not-sent/` (both `noindex`, not in the sitemap).
 
 Merging publishes the form itself, but the sender is a container that needs a one-time setup on the server, and a rebuild when its folder changes: see `contact-sender/README.md`. Until it runs, the form says it couldn't send and points to LinkedIn.
+
+## Demo clips
+
+The Hold'em and Churn of Ages cards each show a short, muted, looping clip in `public/clips/`: a VP9 `.webm`, an H.264 `.mp4` for browsers without VP9, and a `.webp` still that shows first. They were recorded from local copies of the two games with a test player, never the live sites. A clip loads only when its card comes near the screen, pauses off screen, has a Pause button, and stays on the still picture for visitors who have reduced motion turned on until they press Play.
+
+To replace one, keep it 800 x 450, silent and small (each is under 300 KB), for example:
+
+```bash
+ffmpeg -i recording.mp4 -an -vf "scale=800:450,fps=24" -c:v libvpx-vp9 -b:v 0 -crf 44 -row-mt 1 public/clips/holdem-hand.webm
+ffmpeg -i recording.mp4 -an -vf "scale=800:450,fps=24" -c:v libx264 -preset veryslow -crf 27 -pix_fmt yuv420p -movflags +faststart public/clips/holdem-hand.mp4
+ffmpeg -ss 10 -i recording.mp4 -frames:v 1 -vf scale=800:450 -c:v libwebp -quality 75 public/clips/holdem-hand.webp
+```
