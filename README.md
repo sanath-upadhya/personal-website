@@ -71,6 +71,23 @@ Each app has a write-up page at `public/projects/<name>/index.html` (served as `
 
 The Hold'em and Churn of Ages cards show Live or Down from a check the page makes when it loads. It asks this site's own server, `/status/poker` and `/status/churn`, which Caddy answers by asking each app's health check (`caddy/sites/personal-site.caddy` in `server-edge`). The answer is only `{"status":"up"}` or `{"status":"down"}`, so the page learns nothing else about the servers and needs no change to its content policy. If there's no answer within 8 seconds, or any other answer, the card stays as plain "Live" with no dot, as before the check existed.
 
+## Link check
+
+Every pull request runs a link check (`.github/workflows/links.yml`, using [lychee](https://lychee.cli.rs/) with the settings in `lychee.toml`). It has two parts, and the check fails if either finds a broken link:
+
+- **Links inside the site:** every page, file and `#anchor` that the pages, `sitemap.xml` and `robots.txt` point to must exist in `public/`. Links written as `https://sanathupadhya.com/...` are checked against `public/` too, so a page added in the same pull request counts.
+- **Links to other sites:** GitHub, the apps and the rest, with three tries each. LinkedIn and X are skipped because they turn away automated checks, so check those by hand if the profile addresses change.
+
+It also runs on `main` after a merge and every Monday, since another site's page can disappear without any change here; GitHub emails you when a scheduled run fails. Run it by hand from the Actions tab (Links, then Run workflow). The run's summary page lists each broken link and the page it's on.
+
+To run it on your own computer (with lychee installed):
+
+```bash
+lychee --config lychee.toml --offline --root-dir "$PWD/public" \
+  --remap "^https://sanathupadhya\.com/(.*)\$ file://$PWD/public/\$1" \
+  'public/**/*.html' public/sitemap.xml public/robots.txt
+```
+
 ## Jump menu (Cmd+K)
 
 `public/cmdk.js` opens a search box with Cmd+K on a Mac or Ctrl+K elsewhere, and jumps to the home page's sections, the project, resume and accessibility pages, the apps, the resume PDF and my profiles. A small "Jump to" button in the bottom corner opens it too; it's hidden on phones and touch screens. Every page loads it with `<script src="/cmdk.js" defer></script>` before `</body>`, and it adds `public/cmdk.css` itself. To add a place to the menu, add a line to `ITEMS` at the top of `cmdk.js`; add the script tag to any new page.
