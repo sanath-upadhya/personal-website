@@ -1,0 +1,18 @@
+/* The form on /contact/, the page the home page's "Send me a message" link goes to when the box
+   can't open. Same look as the box on the home page (public/index.html, .contact-box). */
+.panel{max-width:760px;margin-top:28px;padding:clamp(20px,4vw,32px);border-radius:24px;background:var(--deep)}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact .full{grid-column:1/-1}
+@media(max-width:520px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--soft)}
+.contact input,.contact textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--deep);background:#fff;border:2px solid transparent;border-radius:12px;padding:11px 14px;min-height:48px}
+.contact textarea{min-height:160px;resize:vertical;line-height:1.5}
+.contact :focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:12px}
+.cb-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cb-send,.cb-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.cb-send{border:0;background:var(--pink);color:var(--deep)}
+.cb-send:hover{background:#ff7aa0}
+.cb-ghost{border:1.5px solid var(--sky);background:none;color:var(--sky);font-weight:600}
+.cb-ghost:hover{background:var(--sky);color:var(--sea)}
+.contact .fine{margin:0;font-size:14px;color:var(--soft)}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}

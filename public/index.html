@@ -218,27 +218,45 @@ footer .cta .btn:hover,footer .cta .btn:focus-visible{background:var(--sea)}
 footer a:focus-visible{outline-color:var(--deep)}
 footer small{display:block;margin-top:28px;font-size:14px}
 
-/* contact form (in the pink footer): white boxes with dark borders, errors in words, not colour alone */
-.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:0 0 32px}
+/* contact: a white "Send me a message" button in the footer opens the form in a box (a <dialog>).
+   Without the script the button is a plain link to /contact/, a page with the same form. */
+footer .hello{margin:0 0 22px;max-width:46ch}
+footer .cta .btn.write{background:#fff;color:var(--deep);gap:10px}
+footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ffe3eb}
+.contact-box{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:24px;padding:0;background:var(--sea);color:var(--ink);box-shadow:0 24px 60px rgba(7,26,46,.45)}
+.contact-box::backdrop{background:rgba(7,26,46,.62)}
+.cb-in{padding:clamp(22px,4vw,34px)}
+.cb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.contact-box h2{font-size:clamp(28px,5vw,34px);font-weight:300;line-height:1.1;margin:0}
+.contact-box h2:focus{outline:none}
+.cb-x{flex:none;width:44px;height:44px;border:0;border-radius:999px;background:var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .contact .full{grid-column:1/-1}
-@media(max-width:560px){.contact{grid-template-columns:minmax(0,1fr)}}
-.contact label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
-.contact input,.contact textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--deep);background:#fff;border:2px solid var(--deep);border-radius:12px;padding:11px 14px;min-height:48px}
-.contact textarea{min-height:150px;resize:vertical;line-height:1.5}
-.contact input:focus-visible,.contact textarea:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
-.contact [aria-invalid=true]{border-width:3px;padding:10px 13px}
-.contact .err{display:block;font-size:15px;font-weight:600;margin-top:6px}
+@media(max-width:520px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--soft)}
+.contact input,.contact textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--deep);background:#fff;border:2px solid transparent;border-radius:12px;padding:11px 14px;min-height:48px}
+.contact textarea{min-height:140px;resize:vertical;line-height:1.5}
+.contact-box :focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:12px}
+.contact [aria-invalid=true]{border:3px solid var(--pink);padding:10px 13px}
+.contact .err{display:block;font-size:15px;font-weight:600;margin-top:6px;color:#ff8fae}
 .contact .err:empty{display:none}
 .contact .err::before{content:"! ";font-weight:800}
-.contact .send{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap}
-.contact button{border:0;cursor:pointer;font-family:inherit;background:var(--deep);color:var(--ink)}
-.contact button:hover,.contact button:focus-visible{background:var(--sea)}
-.contact button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
-.contact button[disabled]{cursor:progress;opacity:.8}
+.cb-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cb-send,.cb-ghost{min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.cb-send{border:0;background:var(--pink);color:var(--deep)}
+.cb-send:hover{background:#ff7aa0}
+.cb-send[disabled]{cursor:progress;opacity:.8}
+.cb-ghost{border:1.5px solid var(--sky);background:none;color:var(--sky);font-weight:600}
+.cb-ghost:hover{background:var(--sky);color:var(--sea)}
 .contact .formstatus{margin:0;font-weight:600;font-size:16px}
-.contact .fine{margin:0;font-size:14px}
+.contact .formstatus:empty{display:none}
+.contact .fine{margin:0;font-size:14px;color:var(--soft)}
+.cb-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 0 4px}
+.cb-done p{margin:0;color:var(--soft);max-width:36ch}
+.cb-done .count{font-size:14px;color:var(--sky)}
+.cb-tick{width:72px;height:72px;border-radius:999px;background:var(--pink);color:var(--deep);display:grid;place-items:center}
+.contact-box [hidden]{display:none}
 .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
-footer .elsewhere{margin:0 0 12px;font-weight:600}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -518,45 +536,63 @@ footer .elsewhere{margin:0 0 12px;font-weight:600}
     <div class="lab" style="color:inherit">Contact</div>
     <div>
       <h2>Say hello</h2>
-      <!-- The form posts to /api/contact, which Caddy forwards to the small sender in contact-sender/
-           (it emails me through Brevo). With the script below, the answer shows here; without it,
-           the browser goes to /contact/sent/ or /contact/not-sent/. -->
-      <form class="contact" id="contact-form" action="/api/contact" method="post">
-        <div>
-          <label for="cf-name">Name</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cf-name-err">
-          <span class="err" id="cf-name-err"></span>
-        </div>
-        <div>
-          <label for="cf-email">Email</label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-err">
-          <span class="err" id="cf-email-err"></span>
-        </div>
-        <div class="full">
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cf-message-err"></textarea>
-          <span class="err" id="cf-message-err"></span>
-        </div>
-        <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
-        <div class="hp" aria-hidden="true">
-          <label for="cf-website">Leave this empty</label>
-          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <input type="hidden" name="elapsed" value="">
-        <div class="full send">
-          <button class="btn" type="submit">Send message</button>
-          <p class="formstatus" role="status" aria-live="polite"></p>
-        </div>
-        <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
-      </form>
-      <p class="elsewhere">Or find me here</p>
+      <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
       <div class="cta">
+        <a class="btn write" id="contact-open" href="/contact/" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me a message</a>
         <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
         <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
         <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
       <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a> · <a href="/status/">Status</a></small>
+
+      <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
+           in contact-sender/ (it emails me through Brevo); the script below sends it without leaving
+           the page. Without the script, the button above opens /contact/ instead. -->
+      <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
+        <div class="cb-in">
+          <form class="contact" id="contact-form" action="/api/contact" method="post">
+            <div class="cb-top full">
+              <h2 id="cb-title">Send me a message</h2>
+              <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div>
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cf-name-err">
+              <span class="err" id="cf-name-err"></span>
+            </div>
+            <div>
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-err">
+              <span class="err" id="cf-email-err"></span>
+            </div>
+            <div class="full">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cf-message-err"></textarea>
+              <span class="err" id="cf-message-err"></span>
+            </div>
+            <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website">Leave this empty</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="elapsed" value="">
+            <div class="full cb-acts">
+              <button class="cb-send" type="submit">Send message</button>
+              <button class="cb-ghost" type="button" data-close>Cancel</button>
+            </div>
+            <p class="full formstatus" role="status" aria-live="polite"></p>
+            <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
+          </form>
+          <div class="cb-done" id="contact-done" hidden>
+            <div class="cb-tick"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="cb-done-title" tabindex="-1">Message sent</h2>
+            <p>Thanks, your message is on its way. I'll reply by email.</p>
+            <p class="count" id="contact-count">This closes in 3 seconds</p>
+            <button class="cb-ghost" type="button" data-close>Close now</button>
+          </div>
+        </div>
+      </dialog>
     </div>
   </div>
 </footer>
@@ -650,28 +686,65 @@ footer .elsewhere{margin:0 0 12px;font-weight:600}
       document.getElementById('github').hidden = false;
     });
 
-  // The contact form: sends without leaving the page and shows the answer next to the button.
-  // Field problems from the sender go under each field (and are read out, through aria-describedby).
+  // The contact box: "Send me a message" opens the form in a <dialog>. It sends without leaving the
+  // page; field problems from the sender go under each field (read out through aria-describedby).
+  // Once a message is sent the box says so and closes itself after 3 seconds. Without the script
+  // (or without <dialog> support) the button stays a link to the /contact/ page.
+  const box = document.getElementById('contact-box');
   const form = document.getElementById('contact-form');
-  if (form && window.fetch && window.URLSearchParams) {
-    const loaded = performance.now();
-    const button = form.querySelector('button');
+  const opener = document.getElementById('contact-open');
+  if (box && box.showModal && form && opener && window.fetch && window.URLSearchParams) {
+    const button = form.querySelector('.cb-send');
     const status = form.querySelector('.formstatus');
+    const done = document.getElementById('contact-done');
+    const count = document.getElementById('contact-count');
     const fields = ['name', 'email', 'message'];
     const said = {
       'slow-down': "You've sent a few messages in a short time. Please try again in a few minutes.",
       'busy': "The form has reached its limit for today. Please try again tomorrow, or reach me on LinkedIn.",
       'too-large': "That message is too long to send. Please shorten it."
     };
+    let opened = 0, closer = 0;
     const clear = () => fields.forEach(f => {
       form.elements[f].removeAttribute('aria-invalid');
       document.getElementById('cf-' + f + '-err').textContent = '';
     });
+    const reset = () => {
+      clearInterval(closer);
+      clear();
+      status.textContent = '';
+      button.disabled = false;
+      button.textContent = 'Send message';
+      form.hidden = false;
+      done.hidden = true;
+    };
+    opener.addEventListener('click', e => {
+      e.preventDefault();
+      reset();
+      opened = performance.now();
+      box.showModal();
+      form.elements.name.focus();
+    });
+    box.addEventListener('click', e => { if (e.target.closest('[data-close]')) box.close(); });
+    box.addEventListener('close', () => { clearInterval(closer); opener.focus(); });
+    const finish = () => {
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+      document.getElementById('cb-done-title').focus();
+      let left = 3;
+      count.textContent = 'This closes in 3 seconds';
+      closer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) box.close();
+        else count.textContent = 'This closes in ' + left + (left === 1 ? ' second' : ' seconds');
+      }, 1000);
+    };
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (button.disabled) return;
       clear();
-      form.elements.elapsed.value = Math.round(performance.now() - loaded);
+      form.elements.elapsed.value = Math.round(performance.now() - opened);
       button.disabled = true;
       button.textContent = 'Sending\u2026';
       status.textContent = '';
@@ -685,9 +758,9 @@ footer .elsewhere{margin:0 0 12px;font-weight:600}
           clearTimeout(timer);
           button.disabled = false;
           button.textContent = 'Send message';
+          if (!box.open) return;
           if (a.status === 'sent') {
-            form.reset();
-            status.textContent = "Thanks, your message is on its way. I'll reply by email.";
+            finish();
           } else if (a.status === 'invalid' && a.errors) {
             let first = null;
             fields.forEach(f => {
