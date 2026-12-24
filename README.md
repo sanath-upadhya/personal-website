@@ -58,3 +58,7 @@ Each app has a write-up page at `public/projects/<name>/index.html` (served as `
 ## Not-found page
 
 `public/404.html` is what visitors see at an address that isn't on the site (a typo, an old link). Caddy serves it with a real 404 status (`handle_errors` in `caddy/sites/personal-site.caddy` in `server-edge`). It's marked `noindex` and stays out of `public/sitemap.xml`. It can show at any depth, like `/projects/typo/`, so its links and files use absolute paths (`/…`).
+
+## Live dots on the app cards
+
+The Hold'em and Churn of Ages cards show Live or Down from a check the page makes when it loads. It asks this site's own server, `/status/poker` and `/status/churn`, which Caddy answers by asking each app's health check (`caddy/sites/personal-site.caddy` in `server-edge`). The answer is only `{"status":"up"}` or `{"status":"down"}`, so the page learns nothing else about the servers and needs no change to its content policy. If there's no answer within 8 seconds, or any other answer, the card stays as plain "Live" with no dot, as before the check existed.
