@@ -1,0 +1,25 @@
+/* The /status/ page, on top of /projects/project.css. */
+[hidden]{display:none!important}
+footer .lab{color:inherit}
+.summary{font-size:clamp(19px,2vw,23px);margin:0;max-width:46ch}
+.services{list-style:none;margin:0;padding:0}
+.services li{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--line)}
+.services li:last-child{border-bottom:1px solid var(--line)}
+.name{display:grid;gap:2px}
+.name a{font-size:clamp(22px,2.4vw,27px);text-decoration:none;line-height:1.2}
+.name a:hover{text-decoration:underline}
+.name span{color:var(--soft);font-size:15px}
+/* Same look as the Live pill on the home page's cards. Width is kept from the start, so nothing
+   moves when an answer comes back; the word, not only the colour, says the state. */
+.state{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:10.5em;font-size:15px;font-weight:600;padding:6px 14px;border-radius:999px;white-space:nowrap;border:1.5px solid var(--soft);color:var(--soft)}
+.state .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px currentColor}
+[data-state=checking] .dot{opacity:.4}
+[data-state=up] .state{background:var(--pink);border-color:var(--pink);color:var(--deep)}
+[data-state=up] .dot{background:currentColor;box-shadow:none}
+[data-state=unknown] .dot{border-radius:2px}
+.again{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:24px}
+.again p{margin:0;color:var(--soft);font-size:16px}
+button.btn{font:inherit;font-weight:600;font-size:16px;background:none;cursor:pointer}
+button.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button.btn[aria-disabled=true]{opacity:.6;cursor:progress}
+@media(max-width:520px){.services li{flex-direction:column;align-items:flex-start}}

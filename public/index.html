@@ -410,11 +410,12 @@ footer small{display:block;margin-top:28px;font-size:14px}
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
         <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
-      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a></small>
+      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a> · <a href="/status/">Status</a></small>
     </div>
   </div>
 </footer>
 
+<script src="/status/check.js"></script>
 <script>
 {
   const wins = [
@@ -464,24 +465,16 @@ footer small{display:block;margin-top:28px;font-size:14px}
   document.getElementById('skills').innerHTML = skills.map(s =>
     `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
-  // Live or Down on the app cards. The site's own server asks each app's health check and answers
-  // only {"status":"up"} or {"status":"down"} (caddy/sites/personal-site.caddy in server-edge).
-  // Any other answer, or none within 8 seconds, leaves the card as it was before the check.
+  // Live or Down on the app cards, from the shared checker in /status/check.js (also used by the
+  // /status/ page). No clear answer within 8 seconds leaves the card as it was before the check.
   document.querySelectorAll('.pill[data-status]').forEach(pill => {
     pill.dataset.state = 'checking';
-    const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 8000);
-    fetch(pill.dataset.status, {cache: 'no-store', signal: stop.signal})
-      .then(r => r.ok ? r.json() : null)
-      .catch(() => null)
-      .then(a => {
-        clearTimeout(timer);
-        const up = a && a.status === 'up', down = a && a.status === 'down';
-        if (!up && !down) { delete pill.dataset.state; return; }
-        pill.dataset.state = up ? 'up' : 'down';
-        pill.classList.toggle('down', down);
-        pill.querySelector('.word').textContent = up ? 'Live' : 'Down';
-      });
+    siteStatus.app(pill.dataset.status).then(state => {
+      if (!state) { delete pill.dataset.state; return; }
+      pill.dataset.state = state;
+      pill.classList.toggle('down', state === 'down');
+      pill.querySelector('.word').textContent = state === 'up' ? 'Live' : 'Down';
+    });
   });
 
   // moving packets along the three streams

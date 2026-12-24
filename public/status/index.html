@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status | Sanath Upadhya</title>
+<meta name="description" content="Whether Texas Hold'em Poker, Churn of Ages and sanathupadhya.com are up right now, checked live from your browser.">
+<link rel="canonical" href="https://sanathupadhya.com/status/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/status/">
+<meta property="og:title" content="Status | Sanath Upadhya">
+<meta property="og:description" content="Whether Texas Hold'em Poker, Churn of Ages and this site are up right now.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Up or down for each app, checked from the visitor's browser when the page opens, every
+     minute while it's on screen, and on "Check again". The checks come from /status/check.js,
+     the same checker as the Live dots on the home page. /status/poker and /status/churn are
+     Caddy routes, not files (server-edge), so keep this page's own files to other names. -->
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/status/status.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/">Hold'em</a>
+      <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Status</div>
+      <div>
+        <h1>Status</h1>
+        <p class="lede">Whether my apps and this site are up right now. Your browser checks each one when this page opens, and again every minute while it's open.</p>
+        <p class="summary" id="summary">Not checked yet.</p>
+        <noscript><p class="summary">These checks run in your browser and need JavaScript, which is turned off. Each app's own link below still works.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">Right now</div>
+      <div>
+        <h2 class="sr">Services</h2>
+        <ul class="services">
+          <li data-check="/status/poker">
+            <div class="name"><a href="https://poker.sanathupadhya.com">Texas Hold'em Poker</a><span>poker.sanathupadhya.com</span></div>
+            <span class="state"><i class="dot" aria-hidden="true"></i><span class="word">Not checked</span></span>
+          </li>
+          <li data-check="/status/churn">
+            <div class="name"><a href="https://churn.sanathupadhya.com">Churn of Ages</a><span>churn.sanathupadhya.com</span></div>
+            <span class="state"><i class="dot" aria-hidden="true"></i><span class="word">Not checked</span></span>
+          </li>
+          <li data-check="self">
+            <div class="name"><a href="/">This website</a><span>sanathupadhya.com</span></div>
+            <span class="state"><i class="dot" aria-hidden="true"></i><span class="word">Not checked</span></span>
+          </li>
+        </ul>
+        <div class="again">
+          <button class="btn ghost" type="button" id="again" hidden>Check again</button>
+          <p>Last checked <time id="checked">not yet</time></p>
+        </div>
+        <div class="sr" role="status" id="announce"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">How it works</div>
+      <div class="body">
+        <p><b>Up</b> means the app's own health check answered just now. <b>Down</b> means it didn't answer in time or said something is wrong. <b>Couldn't check</b> means your browser got no clear answer, which can happen when your own connection drops, so it doesn't mean the app is down.</p>
+        <p>The checks go to this site only, and the answer is just up or down, so they don't tell you or me anything else about the servers.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab">Contact</div>
+    <div>
+      <h2>Something down?</h2>
+      <p>If an app shows Down for a while, tell me. A GitHub issue is easiest for me to track, and a message on LinkedIn or X works too.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/sanath-upadhya/personal-website/issues">Open a GitHub issue</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/">Home</a>
+      </div>
+      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a></small>
+    </div>
+  </div>
+</footer>
+
+<script src="/status/check.js"></script>
+<script src="/status/status.js"></script>
+</body>
+</html>
