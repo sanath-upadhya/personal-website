@@ -1,4 +1,4 @@
-/* The "How it's built" page (public/how-its-built/index.html), on top of /projects/project.css.
+/* The Server map page (public/server-map/index.html), on top of /projects/project.css.
    The map's boxes are drawn by how.js from its list of containers; tapping one opens the panel. */
 button.btn{font-family:inherit;cursor:pointer;background:none}
 .btn.ghost[aria-pressed=true]{background:var(--sky);color:var(--sea)}
