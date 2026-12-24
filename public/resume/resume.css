@@ -1,0 +1,49 @@
+/* Styles for the resume page (public/resume/index.html), on top of /projects/project.css,
+   which carries the site's palette, font, header, buttons and footer. */
+
+/* each role or project: what and where on the left of the line, dates on the right */
+.cv{list-style:none;margin:0;padding:0}
+.cv>li{padding:26px 0;border-top:1px solid var(--line);max-width:740px}
+.cv>li:first-child{border-top:0;padding-top:4px}
+.cv h3{font-size:clamp(22px,2.4vw,27px);font-weight:400;line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;margin:6px 0 12px;color:var(--sky);font-size:16px;font-weight:600}
+.meta .when{color:var(--soft);font-weight:400}
+.cv ul{margin:0;padding-left:1.1em;color:var(--soft)}
+.cv ul li{margin:0 0 .55em;padding-left:.2em}
+.cv ul li:last-child{margin-bottom:0}
+.cv ul li::marker{color:var(--pink)}
+.cv p{color:var(--soft);margin:0}
+.cv a{color:var(--ink)}
+
+/* the sky-blue section */
+.sky .cv>li{border-top-color:rgba(10,37,64,.25)}
+.sky .meta{color:var(--sea)}
+.sky .meta .when,.sky .cv ul,.sky .cv p{color:var(--sea)}
+.sky .cv ul li::marker{color:var(--sea)}
+.sky .cv a{color:var(--sea)}
+.sky a:focus-visible{outline-color:var(--sea)}
+
+/* skills: label and list, as in the project pages' stack list */
+.stack span{overflow-wrap:anywhere}
+
+.where{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 28px;color:var(--soft);font-size:16px}
+.where a{color:var(--sky);font-weight:600}
+
+/* Printing this page gives plain black on white; the PDF is the version made for paper. */
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;color:#000;font-size:11pt}
+  header.top,footer,.cta,.crumb{display:none}
+  .intro,.sec{padding:12pt 0}
+  .deep,.sky{background:none;color:#000}
+  .lab,.meta,.sky .meta,.stack b,.where a{color:#000}
+  .lede,.cv ul,.cv p,.meta .when,.stack span,.where,.sky .cv ul,.sky .cv p{color:#222}
+  .intro h1{font-size:28pt}
+  .cv>li{break-inside:avoid;padding:8pt 0;border-top-color:#ccc}
+  .cv ul li::marker{color:#000}
+  a{text-decoration:none}
+}
+
+/* section names sit in the label column, as headings for screen readers and search engines */
+.sec h2.lab{font-size:16px;font-weight:600;line-height:1.6;margin:0;max-width:none}
+.sky h2.lab{color:var(--sea)}
