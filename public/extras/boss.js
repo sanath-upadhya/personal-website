@@ -27,6 +27,8 @@
   const NAMES = { N: 'top', E: 'right', S: 'bottom', W: 'left' };
   const WHO = { svar: 'Svarbhanu', rahu: 'Rahu', ketu: 'Ketu' };
 
+  // the raid's sounds, only if the visitor turned sound on (/extras/sound.js)
+  const snd = (n) => window.siteSound && window.siteSound.play(n);
   const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const readBest = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.best > 0 ? v.best : 0; } catch (e) { return 0; } };
 
@@ -275,8 +277,9 @@ ${BOARD}
     for (const h of heads) if (h.lane === lane && h.mode === 'charge' && h.d <= REACH && (!target || h.d < target.d)) target = h;
     for (const m of minions) if (m.lane === lane && m.d <= REACH && (!target || m.d < target.d)) target = m;
     flash(lane, !!target);
-    if (!target) { cool = 0.38; board.classList.add('rd-miss'); setTimeout(() => board.classList.remove('rd-miss'), 200); return; }
+    if (!target) { snd('whiff'); cool = 0.38; board.classList.add('rd-miss'); setTimeout(() => board.classList.remove('rd-miss'), 200); return; }
     cool = 0.12;
+    snd('hit');
     if (!target.kind) {
       minions = minions.filter((m) => m !== target);
       target.g.classList.add('gone');
@@ -303,6 +306,7 @@ ${BOARD}
   }
   function breach(f) {
     lamps -= 1;
+    snd('breach');
     if (!reduce) { camp.classList.remove('shake'); void camp.getBBox(); camp.classList.add('shake'); }
     if (f.kind) retreat(f);
     else { minions = minions.filter((m) => m !== f); f.g.remove(); }
@@ -342,6 +346,7 @@ ${BOARD}
     board.classList.add('rd-on');
     board.querySelector('.rd-stage').focus({ preventScroll: true });
     say.textContent = 'The fight has started. Strike with the arrow keys.';
+    snd('start');
     running = true;
     last = performance.now();
     raf = requestAnimationFrame(frame);
@@ -362,6 +367,7 @@ ${BOARD}
       box.querySelector('.bs-left').textContent = hp + (hp === 1 ? ' strike' : ' strikes');
       say.textContent = 'He got away with the pot, with ' + hp + ' strikes to go.';
     }
+    snd(won ? 'win' : 'lose');
     show(won ? 'won' : 'lost');
   }
   function pause() {

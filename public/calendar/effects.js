@@ -28,6 +28,9 @@
   const hour = () => (window.calNow || new Date()).getHours();
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+  // a small sound, only if the visitor turned sound on (/extras/sound.js)
+  const snd = (n, i) => window.siteSound && window.siteSound.play(n, i);
+
   // achievements live in /extras/main.js, which may still be loading
   let PREVIEW = false;
   async function earn(id) {
@@ -279,6 +282,7 @@
       btn.addEventListener('click', () => {
         if (btn.classList.contains('cut')) return;
         btn.classList.add('cut'); btn.setAttribute('aria-label', 'Kite string cut');
+        snd('kite');
         if (!cut) { cut = true; earn('kite'); }
       });
       layer.append(btn);
@@ -367,7 +371,7 @@
       if (STILL) { corner('<svg viewBox="0 0 100 100" aria-hidden="true">' + cols.map((col, i) => '<circle cx="' + (20 + (i % 3) * 30) + '" cy="' + (30 + Math.floor(i / 3) * 34) + '" r="16" fill="' + col + '" opacity=".85"/>').join('') + '</svg>', 'cal-gulal'); return; }
       const s = sky();
       setTimeout(() => { for (let i = 0; i < 4; i++) setTimeout(() => s.burst(innerWidth * (0.2 + i * 0.2), innerHeight * 0.35, [cols[i], cols[i + 1]], 60, 3.2, { r: 3, fade: 0.01 }), i * 180); }, 300);
-      const splash = (e) => { if (e.target.closest('dialog')) return; s.burst(e.clientX, e.clientY, [cols[Math.floor(Math.random() * cols.length)]], 26, 2.4, { r: 2.6 }); };
+      const splash = (e) => { if (e.target.closest('dialog')) return; snd('splash'); s.burst(e.clientX, e.clientY, [cols[Math.floor(Math.random() * cols.length)]], 26, 2.4, { r: 2.6 }); };
       document.addEventListener('pointerdown', splash, { passive: true });
       keep(() => document.removeEventListener('pointerdown', splash));
     },
@@ -494,6 +498,7 @@
       btn.addEventListener('click', () => {
         if (taps >= 3) return;
         taps++;
+        snd(taps === 3 ? 'crack' : 'tap');
         btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
         if (taps === 3) { btn.classList.add('broke'); btn.setAttribute('aria-label', 'The dahi handi is broken'); earn('pot'); }
         else btn.setAttribute('aria-label', 'Tap the dahi handi (' + (3 - taps) + ' more to break it)');
@@ -563,7 +568,7 @@
         b.classList.add('lit'); b.setAttribute('aria-pressed', 'true');
         if (!done && lamps.every((x) => x.classList.contains('lit'))) { done = true; earn('lamps'); }
       };
-      lamps.forEach((b) => b.addEventListener('click', () => light(b)));
+      lamps.forEach((b, i) => b.addEventListener('click', () => { if (!b.classList.contains('lit')) snd('diya', i); light(b); }));
       // five light by themselves, one after another; the other four are left for the visitor
       const auto = [4, 3, 5, 2, 6];
       seen(footer(), () => auto.forEach((i, k) => (STILL ? light(lamps[i]) : setTimeout(() => light(lamps[i]), 350 + k * 420))), 0.1);
