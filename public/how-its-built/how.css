@@ -1,0 +1,72 @@
+/* The "How it's built" page (public/how-its-built/index.html), on top of /projects/project.css.
+   The map's boxes are drawn by how.js from its list of containers; tapping one opens the panel. */
+button.btn{font-family:inherit;cursor:pointer;background:none}
+.btn.ghost[aria-pressed=true]{background:var(--sky);color:var(--sea)}
+.facts dd{font-size:clamp(28px,3vw,40px);font-weight:300;line-height:1.1}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+footer{padding-bottom:120px}
+@media(prefers-reduced-motion:reduce){.panel,.chip{transition:none}}
+/* tours */
+.tours{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.tours .btn{min-height:44px;padding:0 18px;font-size:15px}
+.hint{color:var(--soft);font-size:15px;margin:0 0 18px}
+
+/* the map */
+.map{position:relative;display:grid;gap:18px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.wires path{fill:none;stroke:var(--sky);stroke-width:2;stroke-linecap:round}
+.wires path.tour{stroke:var(--pink);stroke-width:3}
+.band{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--sea)}
+.band h3{font-size:16px;font-weight:600;color:var(--sky);margin:0 0 2px;line-height:1.3}
+.band .sub{font-size:14px;color:var(--soft);margin:0 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+@media(max-width:900px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.edge .chips{grid-template-columns:minmax(0,1fr)}
+@media(max-width:520px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tier{display:grid;gap:10px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+.tier + .tier{margin-top:10px}
+.chip{position:relative;z-index:3;display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--deep);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:58px;transition:opacity .2s,border-color .2s,background .2s}
+.chip b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.chip span{display:block;font-size:13px;color:var(--soft);line-height:1.3;margin-top:2px}
+.chip:hover{border-color:var(--sky)}
+.chip.outside{background:transparent;border-style:dashed}
+.chip.host{background:transparent}
+.chip .n{position:absolute;top:-10px;right:-8px;background:var(--pink);color:var(--deep);font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;margin:0}
+.map.focus .chip{opacity:.35}
+.map.focus .chip.on,.map.focus .chip.near{opacity:1}
+.chip.on{border-color:var(--pink);background:#3a1830}
+.chip.near{border-color:var(--sky)}
+.chip.step .n{display:grid}
+.edge .chip{min-height:64px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:18px 0 0}
+.legend i{display:inline-block;width:22px;height:14px;border-radius:4px;border:1.5px solid var(--line);background:var(--deep);vertical-align:-2px;margin-right:6px}
+.legend i.o{background:transparent;border-style:dashed}
+.legend i.h{background:transparent}
+
+/* detail panel */
+@media(max-width:600px){.panel{max-height:50vh}}
+.panel{position:fixed;z-index:10;left:50%;bottom:16px;transform:translate(-50%,calc(100% + 40px));width:min(560px,calc(100% - 24px));max-height:62vh;overflow:auto;background:var(--sea);border:1.5px solid var(--sky);border-radius:18px;padding:18px 20px 16px;box-shadow:0 18px 50px #0009;transition:transform .25s}
+.panel.open{transform:translate(-50%,0)}
+.panel .kind{color:var(--sky);font-size:14px;font-weight:600;margin:0 0 2px}
+.panel h3{font-size:26px;font-weight:400;margin:0 34px 10px 0;line-height:1.15}
+.panel p{color:var(--soft);font-size:16px}
+.panel .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer;font-family:inherit}
+.panel .x:hover{background:var(--line)}
+.panel .to{font-size:14px;color:var(--sky);font-weight:600;margin:4px 0 8px}
+.panel .links{display:flex;flex-wrap:wrap;gap:8px}
+.panel .links button{font:inherit;font-size:14px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.panel .links button:hover{border-color:var(--sky)}
+.panel ol{margin:0;padding-left:22px;color:var(--soft);font-size:16px}
+.panel ol li{margin:0 0 8px}
+.panel ol b{color:var(--ink);font-weight:600}
+
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.flow li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 20px;padding:16px 0;border-top:1px solid var(--line)}
+.flow b{color:var(--sky);font-weight:600}
+.flow span{color:var(--soft)}
+@media(max-width:560px){.flow li{grid-template-columns:minmax(0,1fr)}}
+
+@media(min-width:901px){.panel{left:auto;right:24px;width:420px;transform:translateY(calc(100% + 40px))}.panel.open{transform:none}}
