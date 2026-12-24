@@ -59,6 +59,10 @@ The web page is written by hand, so make the same text change in `public/resume/
 
 Each app has a write-up page at `public/projects/<name>/index.html` (served as `/projects/<name>/`), linked from its card's "How I built it" button. They share `public/projects/project.css`, which copies the home page's colours, font and layout. The facts on them come from each app's own repo (README, docs and history), so update a page when an app changes a lot.
 
+## Tech stack
+
+The "What I build with" section on the home page (`#stack`) lists the tools from the Skills part of the resume and from the app repos, grouped as Backend, Front end, Infra, and AI and ML, with the rest on the "Also" line. Each tool has a small icon from `public/stack/icons/`, made by `design/build-stack-icons.py` from [Simple Icons](https://simpleicons.org) (CC0, so no notice is needed) and recoloured to the site's blue. Tools that Simple Icons doesn't have, or whose icon comes under a licence of its own, get a letter badge instead. The icons are decorative (`alt=""`), since each chip shows the tool's name. To add a tool, add its icon to the script, rebuild, and add a chip in `public/index.html`.
+
 ## Accessibility page
 
 `public/accessibility/index.html` (served as `/accessibility/`, linked from the footer's small print) says how the site works with a keyboard, screen readers, reduced motion, contrast and zoom, and lists what doesn't work yet. Everything on it was checked against the site, so when a change adds or removes one of those things (a new animation, a picture, new colours), update the matching line and the "Last reviewed" month.
