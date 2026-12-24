@@ -11,6 +11,8 @@
    5. Hold the camp, a 30-second raid on the not-found page, and 6. the fire drill, a pretend
       outage on the status page. Each has its own file (/extras/raid.js, /status/drill.js) and
       awards its achievement through window.siteExtras.earn().
+   7. Read the source. The comment at the top of every page's source (Vasuki, drawn in text)
+      tells source readers to type vasuki in the terminal; /terminal.js awards "Read the source".
 
    Progress is kept only in this browser (localStorage, key "extras"). Nothing is sent anywhere.
    Every page has <script src="/extras/extras.js" defer></script>, a small loader that starts
@@ -58,6 +60,7 @@
     ['snap', 'Snapped half the site', 'Pressed Perfectly balanced'],
     ['raid', 'Held the camp', 'Won the raid on the not-found page'],
     ['drill', 'Put out the fire', 'Fixed the pretend outage on the status page'],
+    ['source', 'Read the source', 'Found Vasuki in the page source and typed his name'],
     // from the calendar (/calendar/effects.js), on their own days
     ['kite', 'Kite cutter', "Cut a kite's string on Makar Sankranti"],
     ['pot', 'Pot breaker', 'Broke the dahi handi on Janmashtami'],
