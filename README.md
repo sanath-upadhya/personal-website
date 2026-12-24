@@ -73,4 +73,4 @@ The Hold'em and Churn of Ages cards show Live or Down from a check the page make
 
 ## Jump menu (Cmd+K)
 
-`public/cmdk.js` opens a search box with Cmd+K on a Mac or Ctrl+K elsewhere, and jumps to the home page's sections, the project and accessibility pages, the apps, the resume and my profiles. A small "Jump to" button in the bottom corner opens it too; it's hidden on phones and touch screens. Every page loads it with `<script src="/cmdk.js" defer></script>` before `</body>`, and it adds `public/cmdk.css` itself. To add a place to the menu, add a line to `ITEMS` at the top of `cmdk.js`; add the script tag to any new page.
+`public/cmdk.js` opens a search box with Cmd+K on a Mac or Ctrl+K elsewhere, and jumps to the home page's sections, the project, resume and accessibility pages, the apps, the resume PDF and my profiles. A small "Jump to" button in the bottom corner opens it too; it's hidden on phones and touch screens. Every page loads it with `<script src="/cmdk.js" defer></script>` before `</body>`, and it adds `public/cmdk.css` itself. To add a place to the menu, add a line to `ITEMS` at the top of `cmdk.js`; add the script tag to any new page.

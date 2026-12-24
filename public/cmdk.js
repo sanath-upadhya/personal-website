@@ -20,6 +20,7 @@
     ['Pages', 'Accessibility', '/accessibility/', 'a11y screen reader'],
     ['Apps', "Play Texas Hold'em Poker", 'https://poker.sanathupadhya.com', 'holdem cards app'],
     ['Apps', 'Play Churn of Ages', 'https://churn.sanathupadhya.com', 'game strategy app'],
+    ['Pages', 'Resume', '/resume/', 'cv'],
     ['Files', 'Resume (PDF)', '/sanath-upadhya-resume.pdf', 'cv download', true],
     ['Links', 'LinkedIn', 'https://www.linkedin.com/in/sanath-upadhya', 'profile'],
     ['Links', 'GitHub', 'https://github.com/sanath-upadhya', 'code source repos'],
