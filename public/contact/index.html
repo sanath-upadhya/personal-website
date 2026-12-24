@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send me a message | Sanath Upadhya</title>
+<meta name="description" content="Send Sanath Upadhya a message from this page. It goes straight to Sanath's inbox, and the reply comes by email.">
+<link rel="canonical" href="https://sanathupadhya.com/contact/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The contact form as a page of its own. The home page opens the same form in a box; this page
+     is where its "Send me a message" link goes when the box can't open (no JavaScript), and it
+     works without any script: the browser posts to /api/contact and lands on /contact/sent/ or
+     /contact/not-sent/. -->
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/contact/contact.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/">Hold'em</a>
+      <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Contact</div>
+      <div>
+        <h1>Send me a message</h1>
+        <p class="lede">Have a role, a project or a question in mind? It comes straight to my inbox, and I'll reply by email.</p>
+        <form class="contact panel" action="/api/contact" method="post">
+          <div>
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          </div>
+          <div>
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="full">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="4000"></textarea>
+          </div>
+          <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Leave this empty</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="full cb-acts">
+            <button class="cb-send" type="submit">Send message</button>
+            <a class="cb-ghost" href="/">Back to the home page</a>
+          </div>
+          <p class="full fine">I use your email only to reply.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/cmdk.js" defer></script>
+</body>
+</html>

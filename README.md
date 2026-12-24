@@ -116,7 +116,9 @@ GitHub pauses scheduled workflows in a repo that has had no commits for 60 days;
 
 ## Contact form
 
-The Say hello section has a form (name, email, message) that posts to `/api/contact`. Caddy forwards that to the small sender in `contact-sender/`, which checks it, keeps spam out (a hidden box bots fill in, a timer, per-visitor and daily limits) and emails it to me through Brevo, with the visitor's address as Reply-To. With the page's script, the answer shows next to the Send button; without it, the browser lands on `public/contact/sent/` or `public/contact/not-sent/` (both `noindex`, not in the sitemap).
+The Say hello section has a white "Send me a message" button. It opens the form (name, email, message) in a box, a `<dialog>`, which posts to `/api/contact`. Caddy forwards that to the small sender in `contact-sender/`, which checks it, keeps spam out (a hidden box bots fill in, a timer, per-visitor and daily limits) and emails it to me through Brevo, with the visitor's address as Reply-To. When it's sent, the box says so and closes itself after 3 seconds; problems show under each field.
+
+Without JavaScript the button is a plain link to `public/contact/` (`/contact/`), a page with the same form, and the browser lands on `public/contact/sent/` or `public/contact/not-sent/` (both `noindex`, not in the sitemap).
 
 Merging publishes the form itself, but the sender is a container that needs a one-time setup on the server, and a rebuild when its folder changes: see `contact-sender/README.md`. Until it runs, the form says it couldn't send and points to LinkedIn.
 
