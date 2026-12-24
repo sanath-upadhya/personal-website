@@ -112,15 +112,17 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .apps{background:var(--sky);color:var(--sea);padding:clamp(48px,7vw,88px) 0}
 .apps .lab{color:var(--sea)}
 .apps h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px;max-width:20ch}
-/* the Server map card under the app cards: a small sketch of the server, the whole card is the link */
-.mapcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px;margin-top:24px;background:var(--sea);color:var(--ink);border-radius:20px;padding:18px 22px;text-decoration:none;border:2px solid transparent;transition:border-color .2s,transform .2s}
-.mapcard:hover,.mapcard:focus-visible{border-color:var(--pink)}
-.mapcard:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+/* the Server map card under the app cards: a small sketch of the server. Only the button and
+   the sketch open the map, so the tagline stays plain text (it's a movie line in the hunt). */
+.mapcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px;margin-top:24px;background:var(--sea);color:var(--ink);border-radius:20px;padding:18px 22px;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.mapcard:has(.go:hover,.minilink:hover,.go:focus-visible){border-color:var(--pink)}
 .mapcard h3{font-size:clamp(24px,3vw,34px);font-weight:300;line-height:1.1;margin:0 0 6px}
 .mapcard .sub{color:var(--soft);margin:0 0 12px;font-size:17px}
-.mapcard .go{color:var(--pink);font-weight:600;font-size:16px}
+.mapcard .go{color:var(--pink);font-weight:600;font-size:16px;text-decoration:none}
+.mapcard .go:hover{text-decoration:underline}
+.minilink{display:block}
 .mapcard svg{width:100%;height:auto;display:block}
-@media(max-width:620px){.mapcard{grid-template-columns:minmax(0,1fr)}.mapcard svg{order:-1}}
+@media(max-width:620px){.mapcard{grid-template-columns:minmax(0,1fr)}.minilink{order:-1}}
 .mini rect{fill:var(--deep);stroke:var(--line);stroke-width:1.5}
 .mini rect.c{stroke:var(--pink);fill:#3a1830}
 .mini rect.b{fill:none;stroke:var(--line);stroke-dasharray:4 4}
@@ -130,7 +132,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .mini .p{fill:none;stroke:var(--pink);stroke-width:2.5;stroke-linecap:round;opacity:.8}
 /* the dots only move while the card is on screen (.run, set by the script at the end) */
 @media(prefers-reduced-motion:no-preference){
-  .mapcard:hover{transform:translateY(-2px)}
+  .mapcard:has(.go:hover,.minilink:hover){transform:translateY(-2px)}
   .mapcard.run .mini .p{opacity:1;stroke-dasharray:10 150;animation:run 3.2s linear infinite}
   .mapcard.run .mini .p2{animation-delay:-1.1s}.mapcard.run .mini .p3{animation-delay:-2.2s}
 }
@@ -396,13 +398,13 @@ nav a:hover{color:var(--ink);background:var(--line)}
             </div>
           </article>
         </div>
-        <a class="mapcard" href="/server-map/">
+        <div class="mapcard">
           <div>
             <h3>One server to run them all,</h3>
             <p class="sub">and in the containers bind them.</p>
-            <span class="go">Explore the server map &rarr;</span>
+            <a class="go" href="/server-map/">Explore the server map &rarr;</a>
           </div>
-          <svg class="mini" viewBox="0 0 300 150" aria-hidden="true">
+          <a class="minilink" href="/server-map/" tabindex="-1" aria-hidden="true"><svg class="mini" viewBox="0 0 300 150" aria-hidden="true">
             <rect x="125" y="6" width="50" height="22" rx="6"/><text x="150" y="21" text-anchor="middle">you</text>
             <rect class="c" x="40" y="46" width="220" height="24" rx="7"/><text class="on" x="205" y="62" text-anchor="middle">Caddy</text>
             <path class="w" d="M150 28V46M150 70V80M70 80H230M70 80V92M150 80V92M230 80V92"/>
@@ -411,8 +413,8 @@ nav a:hover{color:var(--ink);background:var(--line)}
             <rect x="118" y="100" width="30" height="16" rx="4"/><rect x="152" y="100" width="30" height="16" rx="4"/><rect x="118" y="121" width="30" height="16" rx="4"/><rect x="152" y="121" width="30" height="16" rx="4"/>
             <rect x="208" y="100" width="64" height="16" rx="4"/><rect x="208" y="121" width="30" height="16" rx="4"/><rect x="242" y="121" width="30" height="16" rx="4"/>
             <path class="p" d="M150 28V80H70V108"/><path class="p p2" d="M150 28V108"/><path class="p p3" d="M150 28V80H230V108"/>
-          </svg>
-        </a>
+          </svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -542,7 +544,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
       </div>
       <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
 
-      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 15 movie lines · 0 of 12 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
+      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 16 movie lines · 0 of 12 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
 
       <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
            in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
