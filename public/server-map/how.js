@@ -5,14 +5,15 @@
 {
 const N = [
   // outside
-  {id:'you', g:'out', c:'outside', name:'Your browser', kind:'Visitor', d:'Opens any of the three sites over HTTPS. Everything starts here.', to:['caddy']},
+  {id:'you', g:'out', c:'outside', name:'Your browser', kind:'Visitor', d:'Opens any of the three sites over HTTPS. Everything starts here.', to:['dns','caddy']},
+  {id:'dns', g:'out', c:'outside', name:'Name lookup', kind:'DNS', d:'Turns sanathupadhya.com and the two app addresses into the server\'s address, so your browser knows where to connect. It only answers that one question: the visit itself goes straight from your browser to the server.', to:['you']},
   {id:'github', g:'out', c:'outside', name:'GitHub', kind:'Code, tests and images', d:'Holds the code for all four repositories. GitHub Actions runs the tests on every pull request, builds each app\'s container images on release, checks this site for broken links every week and refreshes the "Lately on GitHub" strip every day.', to:['edgetimer','holdemtimer']},
   {id:'le', g:'out', c:'outside', name:"Let's Encrypt", kind:'HTTPS certificates', d:'Gives out the free certificates for HTTPS. Caddy asks for them by itself and renews each one about a month before it runs out.', to:['caddy']},
   {id:'brevo', g:'out', c:'outside', name:'Brevo', kind:'Email', d:'Sends every email: sign-in codes for both apps, messages from this site\'s contact form and alert emails.', to:['pbackend','pbackend2','cserver','contact','grafana']},
   {id:'offsite', g:'out', c:'outside', name:'Off-site backups', kind:'Storage', d:'Each night both apps send an encrypted copy of their databases here, so a lost server doesn\'t lose any games.', to:['pbackup','cbackup']},
   {id:'phone', g:'out', c:'outside', name:'My phone', kind:'Alerts', d:'Alerts arrive by email, and the urgent ones also as a Telegram message. Telegram stays quiet overnight.', to:['grafana']},
   // edge
-  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', d:'The only thing that answers on the internet. It handles HTTPS for all three addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em or Churn of Ages. It also adds the browser security headers and answers the status page\'s up or down checks. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb']},
+  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', badge:'Rate limited', d:'The only thing that answers on the internet. It handles HTTPS for all three addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em or Churn of Ages. It also adds the browser security headers and answers the status page\'s up or down checks. And it caps how fast any one visitor can send requests, turning a flood away before it reaches the apps, with the tightest cap on requests that email a sign-in code. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb']},
   // site
   {id:'site', g:'site', t:0, c:'host', name:'Site files', kind:'Plain files on the server', d:'This site is hand-written HTML, CSS and a little JavaScript with no build step. Caddy serves the files straight from a copy of the personal-website repository.', to:['caddy','edgetimer']},
   {id:'contact', g:'site', t:1, name:'Contact sender', kind:'Java · container', d:'Takes a message from the contact form, checks it and emails it to me through Brevo. It keeps nothing: no database, a read-only file system and no saved messages.', to:['caddy','brevo']},
@@ -44,6 +45,12 @@ const N = [
 ];
 const tiers = {site:[1,1], poker:[1,2,2,2,1], churn:[1,1,2,1]};
 const TOURS = {
+  visit:{name:'Open this site', s:[
+    ['you','You type sanathupadhya.com and press Enter.'],
+    ['dns','Answers with the server\'s address. Your browser remembers it for a while, so it doesn\'t ask again on every click.'],
+    ['caddy','Takes the HTTPS connection, checks you aren\'t sending far more requests than a person would, and picks this site.'],
+    ['site','Sends back the page and its files.'],
+  ]},
   poker:{name:'Play a hand of poker', s:[
     ['you','You tap Raise, and it goes out over the live connection.'],
     ['caddy','Takes the HTTPS connection and passes it to Hold\'em.'],
@@ -83,7 +90,8 @@ const TOURS = {
 };
 const byId = Object.fromEntries(N.map(n => [n.id, n]));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const chip = n => `<button type="button" class="chip ${n.c||''}" data-id="${n.id}"><i class="n" aria-hidden="true"></i><b>${esc(n.name)}</b><span>${esc(n.kind)}</span></button>`;
+const badge = n => n.badge ? ` <em class="badge">${esc(n.badge)}</em>` : '';
+const chip = n => `<button type="button" class="chip ${n.c||''}" data-id="${n.id}"><i class="n" aria-hidden="true"></i><b>${esc(n.name)}${badge(n)}</b><span>${esc(n.kind)}</span></button>`;
 
 for (const g of ['out','edge','watch','host']) document.getElementById('g-'+g).innerHTML = N.filter(n => n.g===g).map(chip).join('');
 for (const g of Object.keys(tiers)) {
@@ -136,7 +144,7 @@ function draw() {
 function openNode(id) {
   const n = byId[id];
   state = {type:'node', id};
-  pbody.innerHTML = `<p class="kind">${esc(n.kind)}</p><h3>${esc(n.name)}</h3><p>${esc(n.d)}</p><p class="to">Connects to</p><div class="links">${n.to.map(t => `<button type="button" data-go="${t}">${esc(byId[t].name)}</button>`).join('')}</div>`;
+  pbody.innerHTML = `<p class="kind">${esc(n.kind)}</p><h3>${esc(n.name)}${badge(n)}</h3><p>${esc(n.d)}</p><p class="to">Connects to</p><div class="links">${n.to.map(t => `<button type="button" data-go="${t}">${esc(byId[t].name)}</button>`).join('')}</div>`;
   show();
 }
 function openTour(key) {

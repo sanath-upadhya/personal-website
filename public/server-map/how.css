@@ -41,6 +41,9 @@ footer{padding-bottom:120px}
 .chip.near{border-color:var(--sky)}
 .chip.step .n{display:grid}
 .edge .chip{min-height:64px}
+/* a small label after a box's name, like Caddy's "Rate limited" */
+.badge{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border:1px solid var(--sky);border-radius:999px;color:var(--sky);font-size:12px;font-weight:600;font-style:normal;line-height:1.5;white-space:nowrap}
+.panel h3 .badge{vertical-align:5px;font-size:13px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:18px 0 0}
 .legend i{display:inline-block;width:22px;height:14px;border-radius:4px;border:1.5px solid var(--line);background:var(--deep);vertical-align:-2px;margin-right:6px}
 .legend i.o{background:transparent;border-style:dashed}
