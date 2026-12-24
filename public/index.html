@@ -184,11 +184,19 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .plist h3{font-size:19px;font-weight:600;line-height:1.3;margin-bottom:4px}
 .plist p{color:var(--soft);font-size:16px;margin:0}
 .plist small{color:var(--sky);font-size:14px}
-.skills{display:grid;gap:14px}
-.skills div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}
-.skills b{font-weight:600;color:var(--sky)}
-.skills span{color:var(--soft)}
-@media(max-width:560px){.skills div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* tech stack: groups of tools, each a chip with a small icon and its name */
+.stack{padding:clamp(48px,7vw,88px) 0 0}
+.stack h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px}
+.sgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 40px;border-top:1px solid var(--line)}
+.sgroup{padding:20px 0 24px;border-bottom:1px solid var(--line)}
+.sgroup h3{font-size:21px;font-weight:600;line-height:1.25;margin-bottom:14px}
+.sgroup h3 span{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:2px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 14px 4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--deep);font-size:15px;line-height:1.2}
+.chips img{width:20px;height:20px;flex:none}
+.also{color:var(--soft);font-size:16px;margin:18px 0 0}
+.also b{color:var(--sky);font-weight:600}
 
 footer{background:var(--pink);color:var(--deep);padding:clamp(40px,6vw,64px) 0}
 footer h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:20px}
@@ -386,14 +394,75 @@ footer small{display:block;margin-top:28px;font-size:14px}
     </div>
   </section>
 
+  <section class="stack" id="stack">
+    <div class="wrap row">
+      <div class="lab">Stack</div>
+      <div>
+        <h2>What I build with</h2>
+        <div class="sgroups">
+          <div class="sgroup">
+            <h3>Backend<span>Services, data and real-time updates</span></h3>
+            <ul class="chips">
+              <li><img src="/stack/icons/java.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Java</li>
+              <li><img src="/stack/icons/spring-boot.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Spring Boot</li>
+              <li><img src="/stack/icons/python.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Python</li>
+              <li><img src="/stack/icons/mongodb.svg" alt="" width="20" height="20" loading="lazy" decoding="async">MongoDB</li>
+              <li><img src="/stack/icons/postgresql.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PostgreSQL</li>
+              <li><img src="/stack/icons/kafka.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Kafka</li>
+              <li><img src="/stack/icons/valkey.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Valkey</li>
+              <li><img src="/stack/icons/websockets.svg" alt="" width="20" height="20" loading="lazy" decoding="async">WebSockets</li>
+            </ul>
+          </div>
+          <div class="sgroup">
+            <h3>Front end<span>Web apps and the Churn of Ages map</span></h3>
+            <ul class="chips">
+              <li><img src="/stack/icons/typescript.svg" alt="" width="20" height="20" loading="lazy" decoding="async">TypeScript</li>
+              <li><img src="/stack/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" decoding="async">JavaScript</li>
+              <li><img src="/stack/icons/react.svg" alt="" width="20" height="20" loading="lazy" decoding="async">React</li>
+              <li><img src="/stack/icons/vite.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Vite</li>
+              <li><img src="/stack/icons/tailwind-css.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Tailwind CSS</li>
+              <li><img src="/stack/icons/phaser.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Phaser 3</li>
+            </ul>
+          </div>
+          <div class="sgroup">
+            <h3>Infra<span>Running my own server, and knowing when it breaks</span></h3>
+            <ul class="chips">
+              <li><img src="/stack/icons/docker.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Docker</li>
+              <li><img src="/stack/icons/linux.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Linux</li>
+              <li><img src="/stack/icons/caddy.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Caddy</li>
+              <li><img src="/stack/icons/nginx.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Nginx</li>
+              <li><img src="/stack/icons/github-actions.svg" alt="" width="20" height="20" loading="lazy" decoding="async">GitHub Actions</li>
+              <li><img src="/stack/icons/aws.svg" alt="" width="20" height="20" loading="lazy" decoding="async">AWS</li>
+              <li><img src="/stack/icons/google-cloud.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Google Cloud</li>
+              <li><img src="/stack/icons/prometheus.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Prometheus</li>
+              <li><img src="/stack/icons/grafana.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Grafana</li>
+              <li><img src="/stack/icons/loki.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Loki</li>
+              <li><img src="/stack/icons/pagerduty.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PagerDuty</li>
+            </ul>
+          </div>
+          <div class="sgroup">
+            <h3>AI and ML<span>Agents, coding partners and game bots</span></h3>
+            <ul class="chips">
+              <li><img src="/stack/icons/claude.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Claude</li>
+              <li><img src="/stack/icons/codex.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Codex</li>
+              <li><img src="/stack/icons/ollama.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Ollama</li>
+              <li><img src="/stack/icons/pytorch.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PyTorch</li>
+              <li><img src="/stack/icons/onnx.svg" alt="" width="20" height="20" loading="lazy" decoding="async">ONNX Runtime</li>
+              <li><img src="/stack/icons/numpy.svg" alt="" width="20" height="20" loading="lazy" decoding="async">NumPy</li>
+            </ul>
+          </div>
+        </div>
+        <p class="also"><b>Also:</b> C, C++, SQL, Shell, REST APIs, TIBCO EMS (JMS), HAProxy and Git.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="more">
     <div class="wrap row">
       <div class="lab">More</div>
       <div>
         <h2>Earlier projects</h2>
         <div class="plist" id="plist"></div>
-        <h2>Tools I use</h2>
-        <div class="skills" id="skills"></div>
       </div>
     </div>
   </section>
@@ -453,16 +522,6 @@ footer small{display:block;margin-top:28px;font-size:14px}
   ];
   document.getElementById('plist').innerHTML = projects.map(p =>
     `<div><small>${p.y}</small><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
-
-  const skills = [
-    ["Languages","Java, Python, TypeScript, JavaScript, C, C++, SQL"],
-    ["Backend and data","Spring Boot, MongoDB, PostgreSQL, Kafka, WebSockets, Valkey"],
-    ["Front end","React, TypeScript, Tailwind CSS"],
-    ["Operations","Docker, Prometheus, Grafana, PagerDuty, Linux, AWS"],
-    ["Machine learning","PyTorch, TensorFlow, NumPy, ONNX"]
-  ];
-  document.getElementById('skills').innerHTML = skills.map(s =>
-    `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
   // Live or Down on the app cards. The site's own server asks each app's health check and answers
   // only {"status":"up"} or {"status":"down"} (caddy/sites/personal-site.caddy in server-edge).
