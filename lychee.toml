@@ -22,4 +22,6 @@ exclude = [
   # the profile addresses ever change.
   '^https://([a-z]+\.)?linkedin\.com/',
   '^https://(www\.)?(x|twitter)\.com/',
+  # The contact form's address: Caddy forwards it to contact-sender/, so it's not a file in public/.
+  '/api/contact$',
 ]

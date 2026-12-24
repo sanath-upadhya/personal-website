@@ -1,0 +1,36 @@
+# The contact form's sender (README.md in this folder). On the server, from
+# /opt/personal-website/contact-sender:
+#
+#   sudo docker compose up -d --build   first time, and after a change to this folder
+#   sudo docker compose logs -f         one line per message: sent, refused, dropped (never its text)
+#
+# Caddy (server-edge repo, caddy/sites/personal-site.caddy) forwards https://sanathupadhya.com/api/contact
+# here. The port is published on 127.0.0.1 only, so nothing else can reach it.
+
+name: contact-sender
+
+services:
+  contact-sender:
+    build: .
+    image: contact-sender:local
+    restart: unless-stopped
+    # The Brevo key, the inbox address and the sender. Lives on the server only, never in git.
+    env_file: ${CONTACT_SENDER_ENV:-/etc/contact-sender.env}
+    ports:
+      - "127.0.0.1:3300:3300"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
