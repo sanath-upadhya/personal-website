@@ -103,3 +103,7 @@ python3 design/build-github-activity.py public/github-activity.json --dry-run   
 ```
 
 GitHub pauses scheduled workflows in a repo that has had no commits for 60 days; if that happens, the Actions tab says so and has a button to turn it back on.
+
+## Jump menu (Cmd+K)
+
+`public/cmdk.js` opens a search box with Cmd+K on a Mac or Ctrl+K elsewhere, and jumps to the home page's sections (including What I build with and Lately on GitHub), the project, resume and accessibility pages, the apps, the resume PDF and my profiles. A small "Jump to" button in the bottom corner opens it too; it's hidden on phones and touch screens. Every page loads it with `<script src="/cmdk.js" defer></script>` before `</body>`, and it adds `public/cmdk.css` itself. To add a place to the menu, add a line to `ITEMS` at the top of `cmdk.js`; add the script tag to any new page.

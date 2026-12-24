@@ -1,0 +1,42 @@
+/* Styles for the jump menu (public/cmdk.js). Uses the site's colours, with the
+   same values as fallbacks in case a page doesn't define them. */
+.cmdk{
+  --c-sea:var(--sea,#0a2540);--c-deep:var(--deep,#071a2e);--c-sky:var(--sky,#8fd3ff);
+  --c-pink:var(--pink,#ff5c8a);--c-ink:var(--ink,#fff);--c-soft:var(--soft,#b9cde0);--c-line:var(--line,#1f4366);
+  width:min(560px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 96px));margin:12vh auto auto;padding:0;
+  border:1px solid var(--c-line);border-radius:16px;background:var(--c-deep);color:var(--c-ink);
+  box-shadow:0 24px 64px rgba(0,0,0,.5);font:inherit;overflow:hidden
+}
+.cmdk::backdrop{background:rgba(4,14,26,.72)}
+.cmdk-box{display:flex;flex-direction:column;max-height:inherit}
+.cmdk input{
+  width:100%;border:0;border-bottom:1px solid var(--c-line);background:transparent;color:var(--c-ink);
+  font:inherit;font-size:19px;padding:18px 20px;outline:none
+}
+.cmdk input::placeholder{color:var(--c-soft);opacity:1}
+.cmdk input:focus-visible{box-shadow:inset 0 -2px 0 var(--c-pink)}
+.cmdk ul{list-style:none;margin:0;padding:6px;overflow-y:auto;overscroll-behavior:contain}
+.cmdk-group{font-size:13px;font-weight:600;color:var(--c-sky);padding:10px 14px 4px;letter-spacing:.02em}
+.cmdk [role="option"]{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:16px;color:var(--c-soft)}
+.cmdk [role="option"][aria-selected="true"]{background:var(--c-line);color:var(--c-ink);box-shadow:inset 3px 0 0 var(--c-pink)}
+.cmdk-ext{color:var(--c-sky)}
+.cmdk-status{margin:0;padding:0 20px;font-size:15px;color:var(--c-soft)}
+.cmdk-status:not(:empty){padding-top:14px}
+.cmdk-foot{margin:0;padding:10px 20px;border-top:1px solid var(--c-line);font-size:13px;color:var(--c-soft)}
+html.cmdk-on{overflow:hidden}
+
+/* the small hint in the bottom corner */
+.cmdk-hint{
+  position:fixed;right:20px;bottom:20px;z-index:4;display:inline-flex;align-items:center;gap:10px;
+  min-height:40px;padding:0 8px 0 14px;border:1px solid var(--line,#1f4366);border-radius:999px;
+  background:var(--deep,#071a2e);color:var(--soft,#b9cde0);font:inherit;font-size:14px;cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);animation:cmdk-in .3s ease-out both
+}
+.cmdk-hint:hover{color:var(--ink,#fff);border-color:var(--sky,#8fd3ff)}
+.cmdk-hint:focus-visible{outline:3px solid var(--pink,#ff5c8a);outline-offset:3px}
+.cmdk-hint kbd,.cmdk-foot kbd{font:600 13px/1 inherit;font-family:inherit;padding:5px 8px;border-radius:999px;background:var(--line,#1f4366);color:var(--ink,#fff)}
+@keyframes cmdk-in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.cmdk-hint{animation:none}}
+/* phones and tablets without a keyboard: no hint (Cmd+K still works with one attached) */
+@media (hover:none) and (pointer:coarse),(max-width:640px){.cmdk-hint{display:none}}
+@media print{.cmdk-hint{display:none}}
