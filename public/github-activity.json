@@ -8,9 +8,9 @@
       "description": "Personal website for sanathupadhya.com",
       "language": "HTML",
       "commit": {
-        "message": "Show my latest public GitHub work on the home page",
-        "url": "https://github.com/sanath-upadhya/personal-website/commit/fd6f63cc84f18b025cf301c5f3772be5417cdaaa",
-        "date": "2026-12-24T06:48:48Z"
+        "message": "Server map card on the home page, and rename How it's built to Server map",
+        "url": "https://github.com/sanath-upadhya/personal-website/commit/a22f7912f6ebc447d6bffa795b9c5c846794f2d4",
+        "date": "2026-12-24T12:01:05Z"
       }
     },
     {
@@ -19,9 +19,9 @@
       "description": "Caddy (HTTPS) for every site on the VPS",
       "language": "Shell",
       "commit": {
-        "message": "Add browser protections for Hold'em and Churn of Ages",
-        "url": "https://github.com/sanath-upadhya/server-edge/commit/e34860b847ecd59ec178fc97ee51ae3acbb6614e",
-        "date": "2026-12-24T06:34:02Z"
+        "message": "Route the contact form to its sender",
+        "url": "https://github.com/sanath-upadhya/server-edge/commit/6e43db1571b73acb3622a53cfc12b99ea9d7ca92",
+        "date": "2026-12-24T07:22:11Z"
       }
     },
     {
