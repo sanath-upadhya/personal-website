@@ -1,6 +1,6 @@
 # sanathupadhya.com
 
-My personal website: one static page, no build step.
+My personal website: static pages, no build step.
 
 - `public/` is everything the site serves. Edit `public/index.html` and open it in a browser to check it.
 - It's served by the Caddy on the VPS (`caddy/sites/personal-site.caddy` in my `server-edge` repo, checked out at `/opt/server-edge`), which reads this folder from `/opt/personal-website/public`.
@@ -47,6 +47,10 @@ python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resu
 
 ## Search engines
 
-- `public/robots.txt` lets every search engine crawl the site and points them to `public/sitemap.xml`, which lists the one page.
+- `public/robots.txt` lets every search engine crawl the site and points them to `public/sitemap.xml`, which lists the home page and the project pages. Add a new page there too.
 - `public/index.html` has the page title, description and canonical address, plus JSON-LD (the `application/ld+json` block) that tells Google who the page is about and links your LinkedIn, GitHub and X. If any of those links or your job title change, update them there too.
 - To see how Google reads the site, use Google Search Console (add the site, submit `https://sanathupadhya.com/sitemap.xml`) and Google's Rich Results Test for the JSON-LD.
+
+## Project pages
+
+Each app has a write-up page at `public/projects/<name>/index.html` (served as `/projects/<name>/`), linked from its card's "How I built it" button. They share `public/projects/project.css`, which copies the home page's colours, font and layout. The facts on them come from each app's own repo (README, docs and history), so update a page when an app changes a lot.
