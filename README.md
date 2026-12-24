@@ -59,6 +59,10 @@ The web page is written by hand, so make the same text change in `public/resume/
 
 Each app has a write-up page at `public/projects/<name>/index.html` (served as `/projects/<name>/`), linked from its card's "How I built it" button. They share `public/projects/project.css`, which copies the home page's colours, font and layout. The facts on them come from each app's own repo (README, docs and history), so update a page when an app changes a lot.
 
+## Tech stack
+
+The "What I build with" section on the home page (`#stack`) lists the tools from the Skills part of the resume and from the app repos, grouped as Backend, Front end, Infra, and AI and ML, with the rest on the "Also" line. Each tool has a small icon from `public/stack/icons/`, made by `design/build-stack-icons.py` from [Simple Icons](https://simpleicons.org) (CC0, so no notice is needed) and recoloured to the site's blue. Tools that Simple Icons doesn't have, or whose icon comes under a licence of its own, get a letter badge instead. The icons are decorative (`alt=""`), since each chip shows the tool's name. To add a tool, add its icon to the script, rebuild, and add a chip in `public/index.html`.
+
 ## Accessibility page
 
 `public/accessibility/index.html` (served as `/accessibility/`, linked from the footer's small print) says how the site works with a keyboard, screen readers, reduced motion, contrast and zoom, and lists what doesn't work yet. Everything on it was checked against the site, so when a change adds or removes one of those things (a new animation, a picture, new colours), update the matching line and the "Last reviewed" month.
@@ -93,3 +97,19 @@ lychee --config lychee.toml --offline --root-dir "$PWD/public" \
   --remap "^https://sanathupadhya\.com/(.*)\$ file://$PWD/public/\$1" \
   'public/**/*.html' public/sitemap.xml public/robots.txt
 ```
+
+## Lately on GitHub
+
+The "Lately on GitHub" section near the bottom of the home page lists the latest public commit in each of my five most recently active repos. The page reads it from `public/github-activity.json` on this site, so it needs no request to GitHub and no change to its content policy; if the file has nothing in it, the section stays hidden.
+
+A GitHub Action (`.github/workflows/github-activity.yml`) rewrites that file every day at 09:17 UTC with `design/build-github-activity.py`, and commits to `main` only when something changed, so deploy on merge publishes it like any other change. It reads public repos only (no forks, no archived repos), takes commits I made or merged (a merged pull request shows its title), and leaves out bot commits, including its own. If GitHub doesn't answer, the run fails and the file keeps its last good data. To refresh it by hand, run the workflow from the repo's Actions tab ("Run workflow"), or locally:
+
+```bash
+python3 design/build-github-activity.py public/github-activity.json --dry-run   # print only
+```
+
+GitHub pauses scheduled workflows in a repo that has had no commits for 60 days; if that happens, the Actions tab says so and has a button to turn it back on.
+
+## Jump menu (Cmd+K)
+
+`public/cmdk.js` opens a search box with Cmd+K on a Mac or Ctrl+K elsewhere, and jumps to the home page's sections (including What I build with and Lately on GitHub), the project, resume and accessibility pages, the apps, the resume PDF and my profiles. A small "Jump to" button in the bottom corner opens it too; it's hidden on phones and touch screens. Every page loads it with `<script src="/cmdk.js" defer></script>` before `</body>`, and it adds `public/cmdk.css` itself. To add a place to the menu, add a line to `ITEMS` at the top of `cmdk.js`; add the script tag to any new page.
