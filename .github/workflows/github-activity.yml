@@ -1,0 +1,56 @@
+# Refreshes public/github-activity.json (the "Lately on GitHub" strip on the home page) once a day,
+# and right after a change to the script or this file reaches main. It commits to main only when
+# the data changed; the server's deploy-on-merge timer then publishes it like any other change.
+# A commit made with GITHUB_TOKEN never starts another workflow run, so this can't loop.
+name: GitHub activity
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC daily
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - design/build-github-activity.py
+      - .github/workflows/github-activity.yml
+  pull_request:
+    paths:
+      - design/build-github-activity.py
+      - .github/workflows/github-activity.yml
+
+concurrency:
+  group: github-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # On a pull request: fetch and print only, to check that the script still works.
+      - name: Check the script (pull request)
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 design/build-github-activity.py public/github-activity.json --dry-run
+
+      - name: Refresh the data
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 design/build-github-activity.py public/github-activity.json
+
+      - name: Commit if it changed
+        if: github.event_name != 'pull_request'
+        run: |
+          git diff --quiet -- public/github-activity.json && { echo "No change"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/github-activity.json
+          git commit -m "Refresh GitHub activity"
+          git pull --rebase origin main
+          git push origin HEAD:main

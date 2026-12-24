@@ -70,3 +70,15 @@ Each app has a write-up page at `public/projects/<name>/index.html` (served as `
 ## Live dots on the app cards
 
 The Hold'em and Churn of Ages cards show Live or Down from a check the page makes when it loads. It asks this site's own server, `/status/poker` and `/status/churn`, which Caddy answers by asking each app's health check (`caddy/sites/personal-site.caddy` in `server-edge`). The answer is only `{"status":"up"}` or `{"status":"down"}`, so the page learns nothing else about the servers and needs no change to its content policy. If there's no answer within 8 seconds, or any other answer, the card stays as plain "Live" with no dot, as before the check existed.
+
+## Lately on GitHub
+
+The "Lately on GitHub" section near the bottom of the home page lists the latest public commit in each of my five most recently active repos. The page reads it from `public/github-activity.json` on this site, so it needs no request to GitHub and no change to its content policy; if the file has nothing in it, the section stays hidden.
+
+A GitHub Action (`.github/workflows/github-activity.yml`) rewrites that file every day at 09:17 UTC with `design/build-github-activity.py`, and commits to `main` only when something changed, so deploy on merge publishes it like any other change. It reads public repos only (no forks, no archived repos), takes commits I made or merged (a merged pull request shows its title), and leaves out bot commits, including its own. If GitHub doesn't answer, the run fails and the file keeps its last good data. To refresh it by hand, run the workflow from the repo's Actions tab ("Run workflow"), or locally:
+
+```bash
+python3 design/build-github-activity.py public/github-activity.json --dry-run   # print only
+```
+
+GitHub pauses scheduled workflows in a repo that has had no commits for 60 days; if that happens, the Actions tab says so and has a button to turn it back on.
