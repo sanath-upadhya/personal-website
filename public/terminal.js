@@ -83,6 +83,12 @@
 
   // A few extras that help doesn't list.
   function extra(cmd, arg, raw) {
+    if (cmd === 'sudo' && /^break\s+prod/.test(arg)) {
+      // the pretend outage on the status page; nothing real breaks
+      const btn = document.getElementById('drill-open');
+      if (btn) { setTimeout(() => { close(); btn.click(); }, 450); return ['Breaking production. Only pretend…']; }
+      return go('/status/#fire-drill', 'Breaking production. Only pretend: opening the fire drill');
+    }
     if (cmd === 'sudo') return ["sudo: these aren't the permissions you're looking for."];
     if (cmd === 'rm') return ['You shall not pass. This site stays in one piece.'];
     if (cmd === 'cd') return ["There's no place like ~"];

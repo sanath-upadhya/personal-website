@@ -1,4 +1,4 @@
-/* Hidden extras: four small games hidden around the site.
+/* Hidden extras: small games hidden around the site.
 
    1. Movie line hunt. The movie lines already in the copy (see LINES) become buttons that look
       like plain text. Pressing one collects it. Finding all of them unlocks /credits/.
@@ -8,6 +8,9 @@
       circles (or drag with a mouse, or press the knot button) and a pot of amrita comes up.
    4. Perfectly balanced. The footer button turns a random half of what's on screen to dust,
       then brings it all back.
+   5. Hold the camp, a 30-second raid on the not-found page, and 6. the fire drill, a pretend
+      outage on the status page. Each has its own file (/extras/raid.js, /status/drill.js) and
+      awards its achievement through window.siteExtras.earn().
 
    Progress is kept only in this browser (localStorage, key "extras"). Nothing is sent anywhere.
    Every page has <script src="/extras/extras.js" defer></script>, a small loader that starts
@@ -39,6 +42,7 @@
     ['inception', "You mustn't be afraid to dream a little bigger.", 'Inception, 2010', 'the Churn of Ages card', 'Read about the apps on the home page.', '/#apps'],
     ['tenet', "What's happened, happened.", 'Tenet, 2020', 'the Churn of Ages write-up', 'Read how Churn of Ages raids work.', '/projects/churn-of-ages/'],
     ['knight', 'A silent guardian, a watchful protector.', 'The Dark Knight, 2008', 'the server map', 'Open the Grafana box on the server map.', '/server-map/'],
+    ['gandalf', 'You shall not pass.', 'The Lord of the Rings, 2001', 'the not-found page', 'Hold the camp on a page that doesn’t exist.'],
   ];
   const ACH = [
     ['map', 'Found the server map', 'Opened the map of how the site runs'],
@@ -51,6 +55,8 @@
     ['buff', 'Movie buff', 'Found every movie line'],
     ['churn', 'Churned the ocean', 'Pulled a pot of amrita from the sea'],
     ['snap', 'Snapped half the site', 'Pressed Perfectly balanced'],
+    ['raid', 'Held the camp', 'Won the raid on the not-found page'],
+    ['drill', 'Put out the fire', 'Fixed the pretend outage on the status page'],
   ];
 
   /* ---------- saved progress ---------- */
@@ -140,6 +146,7 @@
     shelf.querySelector('.x-reset').addEventListener('click', () => {
       st = { lines: [], ach: [], pages: [] };
       save();
+      try { localStorage.removeItem('extras-raid'); } catch (e) { /* ignore */ }
       document.querySelectorAll('.x-ml.x-got').forEach((b) => { b.classList.remove('x-got'); b.setAttribute('aria-describedby', 'x-ml-desc'); });
       count();
       speak('Progress cleared.');
