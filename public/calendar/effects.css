@@ -1,0 +1,235 @@
+/* The calendar's effects (/calendar/effects.js). Loaded only on days that have a moment.
+   Everything sits on top of the page, so nothing moves when an effect starts. */
+
+/* greeting card, fixed to the bottom of the screen so nothing on the page moves when it appears */
+.cal-hi{position:fixed;z-index:25;left:16px;bottom:16px;width:min(520px,calc(100vw - 210px));background:var(--deep);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink);font-size:15px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+@media(max-width:640px){.cal-hi{left:12px;right:72px;bottom:12px;width:auto;transform:none}}
+.cal-hi .wrap{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 14px;max-width:none;margin:0}
+.cal-stripe{height:4px}
+.cal-lines{flex:1;display:flex;flex-direction:column;gap:6px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:2px 0;cursor:pointer}
+.cal-lines:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+.cal-line{display:flex;align-items:center;gap:12px;margin:0;line-height:1.35}
+.cal-line .ic{flex:none;width:26px;height:26px}
+.cal-line .ic svg{display:block;width:100%;height:100%;overflow:visible}
+.cal-line .ic .on .fl,.cal-line .ic .on .gl{opacity:1;transform:none;animation:none}
+.cal-line .tx{display:block}
+.cal-line b{font-weight:600;color:#ffc857}
+.cal-line .kn{color:var(--soft)}
+.cal-line .en{display:block;color:var(--soft);font-size:13px}
+.cal-line code{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.cal-hi.min{width:auto}
+.cal-hi.min .cal-lines{flex-direction:row}
+.cal-hi.min .tx,.cal-hi.min .cal-stripe{display:none}
+@media(max-width:640px){.cal-hi.min{left:12px;right:auto}}
+.cal-hi .x{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.cal-hi.min .x{display:none}
+.cal-hi .x:hover{background:var(--line);color:var(--ink)}
+.cal-hi .x:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.cal-defs{position:absolute;width:0;height:0;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* canvas for fireworks, snow, leaves, stars, colour and crayon */
+.cal-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+
+/* footer: a row on its top edge, and a corner */
+footer{position:relative}
+.cal-ftop{position:absolute;left:0;right:0;top:0;transform:translateY(-58%);display:flex;justify-content:center;gap:clamp(6px,2.2vw,26px);pointer-events:none;z-index:2}
+.cal-corner{position:absolute;right:clamp(12px,4vw,56px);bottom:clamp(16px,4vw,48px);width:clamp(110px,20vw,230px);pointer-events:none}
+.cal-corner svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.cal-corner{width:96px;bottom:auto;top:46px;right:14px}}
+
+/* strip under the greeting bar, and overlays on cards */
+.cal-under{position:absolute;left:0;right:0;z-index:3;pointer-events:none}
+.cal-under svg{display:block}
+.cal-host{position:relative}
+.cal-oncard{position:absolute;pointer-events:none;z-index:2}
+
+/* Deepavali */
+.cal-diya{pointer-events:auto;width:clamp(30px,8.4vw,58px);aspect-ratio:1/1.15;border:0;padding:0;background:none;cursor:pointer}
+.cal-diya svg{display:block;width:100%;height:100%;overflow:visible}
+.cal-diya .fl,.cal-cake .fl{opacity:0;transform-origin:50% 92%;transform:scale(.4);transition:opacity .5s,transform .5s}
+.cal-diya .gl{opacity:0;transition:opacity .8s}
+.cal-diya.lit .fl,.cal-cake .fl{opacity:1;transform:scale(1)}
+.cal-diya.lit .gl{opacity:.85}
+.cal-diya:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:10px}
+.cal-rangoli .d{stroke-dasharray:100;stroke-dashoffset:0}
+@media(max-width:760px){.cal-rangoli{opacity:.9}}
+
+/* Sankranti and Independence Day kites */
+.cal-kites{position:absolute;left:0;right:0;top:0;height:min(640px,92vh);pointer-events:none;z-index:3;overflow:hidden}
+.cal-kite{position:absolute;pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;width:var(--s);height:calc(var(--s) * 2.4)}
+.cal-kite svg{display:block;width:100%;height:100%;overflow:visible}
+.cal-kite .str{transition:opacity .3s}
+.cal-kite.cut .str{opacity:0}
+.cal-kite:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:8px}
+
+/* Christmas */
+.cal-bank{height:46px;display:block;transform:translateY(-62%)}
+.cal-bank svg{display:block;width:100%;height:100%}
+.cal-bank .b{transform-origin:50% 100%;transform:scaleY(var(--g,1));transition:transform 6s ease-out}
+.cal-cap .app{position:relative}
+.cal-cap .app::before{content:"";position:absolute;left:14px;right:14px;top:-7px;height:16px;border-radius:12px 12px 50% 50%/12px 12px 60% 60%;background:#fff;box-shadow:0 2px 0 rgba(7,26,46,.12);pointer-events:none}
+.cal-cap .app::after{content:"";position:absolute;left:38%;top:5px;width:9px;height:12px;border-radius:0 0 6px 6px;background:#fff;pointer-events:none}
+
+/* season accents: a thin line under the header, all season long */
+[data-season=spring] header.top{box-shadow:inset 0 -2px 0 #ffb3c8}
+[data-season=summer] header.top{box-shadow:inset 0 -2px 0 #ffc857}
+[data-season=autumn] header.top{box-shadow:inset 0 -2px 0 #ff9a3c}
+[data-season=winter] header.top{box-shadow:inset 0 -2px 0 #8fd3ff}
+
+/* Vasant Panchami */
+.cal-basanti .btn.solid{background:#ffd23f}
+.cal-basanti .btn.solid:hover,.cal-basanti .btn.solid:focus-visible{background:#ffe27a}
+.cal-basanti .hero .lab,.cal-basanti .work .lab{color:#ffd23f}
+
+/* Pi Day */
+.cal-pi{font:700 clamp(90px,14vw,170px)/1 Georgia,"Times New Roman",serif;color:var(--deep);opacity:.16;text-align:right}
+@media(max-width:760px){.cal-pi{font-size:84px}}
+
+/* Holi */
+.cal-bonfire{position:fixed;left:0;right:0;bottom:0;height:34vh;pointer-events:none;z-index:1;background:radial-gradient(60% 100% at 50% 100%,rgba(255,140,40,.32),rgba(255,90,30,.12) 45%,transparent 70%)}
+.cal-gulal{opacity:.9}
+
+/* April Fools' */
+.cal-retro body{font-family:Tahoma,Verdana,"Segoe UI",sans-serif;background:#008080}
+.cal-retro header.top{background:#000080}
+.cal-retro .btn,.cal-retro .app,.cal-retro .mapcard{border-radius:0}
+.cal-retro .btn.solid,.cal-retro .btn.ghost{background:#c0c0c0;color:#000;border:0;box-shadow:inset -2px -2px #404040,inset 2px 2px #fff}
+.cal-retro .app,.cal-retro .mapcard{border:2px solid #c0c0c0;box-shadow:inset -2px -2px #404040}
+.cal-retro h1,.cal-retro h2{font-family:"Times New Roman",Times,serif;font-weight:400}
+.cal-win{position:fixed;z-index:35;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 24px));background:#c0c0c0;color:#000;font:15px Tahoma,Verdana,sans-serif;box-shadow:inset -2px -2px #404040,inset 2px 2px #fff,0 18px 40px rgba(0,0,0,.45);padding:3px}
+.cal-win[hidden]{display:none}
+.cal-win-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;padding:3px 3px 3px 8px}
+.cal-win-x{width:24px;height:22px;border:0;background:#c0c0c0;color:#000;font:700 16px/1 Tahoma,sans-serif;box-shadow:inset -1px -1px #404040,inset 1px 1px #fff;cursor:pointer}
+.cal-win-in{padding:14px 14px 10px}
+.cal-win-in p{margin:0 0 10px}
+.cal-win-small{font-size:13px;color:#333}
+.cal-win-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.cal-btn{min-height:36px;min-width:96px;padding:0 12px;border:0;background:#c0c0c0;color:#000;font:600 14px Tahoma,Verdana,sans-serif;box-shadow:inset -2px -2px #404040,inset 2px 2px #fff;cursor:pointer}
+.cal-btn:focus-visible,.cal-win-x:focus-visible{outline:2px dotted #000;outline-offset:-5px}
+.cal-task{position:fixed;z-index:34;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;background:#c0c0c0;box-shadow:inset 0 2px #fff}
+.cal-clock{font:14px Tahoma,Verdana,sans-serif;color:#000;padding:4px 10px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff}
+
+/* Ugadi toran, Oceans Day waves */
+.cal-toran svg{overflow:visible}
+.cal-sea svg{width:100%}
+.cal-churnday .x-knot{box-shadow:0 0 0 4px #ffc857,0 0 18px #ffc857}
+
+/* Book Day: a page edge on the write-ups */
+.cal-book main{position:relative}
+.cal-book main::after{content:"";position:absolute;top:0;bottom:0;right:0;width:9px;pointer-events:none;background:repeating-linear-gradient(90deg,#f4ead2 0 2px,#d9cba8 2px 3px);opacity:.45}
+
+/* May the 4th and Towel Day on the not-found page */
+.cal-force [data-not-found] .lede{text-shadow:0 0 12px #8fd3ff,0 0 2px #8fd3ff}
+.cal-panic{font-size:clamp(22px,3vw,30px);color:#ffc857;margin:-8px 0 22px}
+
+/* Moon Landing */
+.cal-land{transform:translateY(-14px)}
+
+/* SysAdmin Day hat, and the Ayudha Puja garland on the server map card */
+.cal-hat{right:16px;top:-26px;width:44px;transform:rotate(14deg)}
+.cal-mgarland{left:0;right:0;top:-4px;height:34px}
+.cal-mgarland svg{width:100%;height:100%;display:block}
+
+/* Raksha Bandhan */
+.cal-rakhi{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.cal-rakhi svg{overflow:visible;display:block}
+
+/* Janmashtami dahi handi */
+.cal-handi-lay{height:0}
+.cal-handi{position:absolute;right:clamp(16px,10vw,140px);top:0;width:clamp(56px,7vw,80px);border:0;padding:0;background:none;cursor:pointer;pointer-events:auto}
+.cal-handi svg{display:block;width:100%;height:auto;overflow:visible}
+.cal-handi .bits,.cal-handi .butter{opacity:0}
+.cal-handi.broke .pot{opacity:0}
+.cal-handi.broke .bits,.cal-handi.broke .butter{opacity:1}
+.cal-handi:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:8px}
+
+/* Onam pookalam */
+.cal-pook .ring{opacity:1}
+
+/* Ganesh Chaturthi garland */
+.cal-garland{height:40px}
+.cal-garland svg{width:100%;height:100%;display:block}
+
+/* Navaratri: dolls on steps; Vijayadashami procession */
+.cal-gombe{justify-content:flex-start;padding-left:clamp(16px,4vw,40px)}
+.cal-gombe svg{width:clamp(120px,18vw,170px);height:auto;display:block}
+.cal-parade{justify-content:flex-start;overflow:hidden;transform:translateY(-86%);height:66px}
+.cal-parade .walk{width:86px;margin-left:calc(50% - 43px)}
+.cal-parade svg{display:block;width:100%;height:auto}
+
+/* Halloween asuras at the edges */
+.cal-edges{position:fixed;inset:0;pointer-events:none;z-index:6}
+.cal-peek{position:absolute;width:64px;transition:transform .35s}
+.cal-peek svg{display:block;width:100%;height:auto}
+.cal-peek.l{left:0;transform:translateX(-45%) rotate(90deg)}
+.cal-peek.r{right:0;transform:translateX(45%) rotate(-90deg)}
+.cal-peek.l.duck{transform:translateX(-110%) rotate(90deg)}
+.cal-peek.r.duck{transform:translateX(110%) rotate(-90deg)}
+
+/* Children's Day crayon outlines */
+.cal-crayon{inset:-7px;width:auto;height:auto}
+.cal-crayon svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* Advent of Code stars */
+.cal-aoc{width:auto;bottom:12px;top:auto;display:flex;gap:3px}
+.cal-aoc i{width:10px;height:10px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:rgba(7,26,46,.25)}
+.cal-aoc i.on{background:#ffc857}
+@media(max-width:760px){.cal-aoc{top:auto;bottom:10px;right:12px}}
+
+/* birthdays */
+.cal-chips{right:12px;top:10px;width:clamp(34px,5vw,46px)}
+.cal-chips svg,.cal-mandara svg{display:block;width:100%;height:auto}
+.cal-mandara{right:12px;top:10px;width:clamp(40px,6vw,54px)}
+.cal-cake{width:clamp(90px,14vw,150px)}
+
+/* movement, only for visitors who haven't asked for reduced motion */
+@media(prefers-reduced-motion:no-preference){
+  .cal-diya.lit .fl,.cal-cake .fl{animation:cal-flick 2.6s ease-in-out infinite}
+  .cal-diya:nth-child(3n) .fl{animation-delay:-.9s}.cal-diya:nth-child(3n+1) .fl{animation-delay:-1.7s}
+  .cal-rangoli.draw .d{stroke-dashoffset:100;animation:cal-draw 2.4s ease-out forwards}
+  .cal-rangoli.draw .d2{animation-delay:.6s}.cal-rangoli.draw .d3{animation-delay:1.2s}
+  .cal-rangoli.draw .dots{opacity:0;animation:cal-fade .8s 2s forwards}
+  .cal-rangoli:not(.draw) .d,.cal-rangoli:not(.draw) .dots{opacity:0}
+  .cal-kite{animation:cal-drift var(--d) linear var(--dl) infinite}
+  .cal-kite .bob{animation:cal-bob 3.4s ease-in-out infinite;transform-origin:50% 20%}
+  .cal-kite.cut{animation:none}
+  .cal-kite.cut .bob{animation:cal-away 2.6s ease-in forwards}
+  .cal-sea .w1{animation:cal-sway 6s ease-in-out infinite alternate}
+  .cal-sea .w2{animation:cal-sway 8s ease-in-out -2s infinite alternate-reverse}
+  .cal-toran g{transform-box:fill-box;transform-origin:50% 0}
+  .cal-handi{animation:cal-swing 3.2s ease-in-out infinite;transform-origin:50% 0}
+  .cal-handi.hit .pot{animation:cal-shake .3s}
+  .cal-handi.broke{animation:none}
+  .cal-handi.broke .bits{animation:cal-fall 1.2s ease-in forwards}
+  .cal-pook .ring{opacity:0}
+  .cal-pook.lay .ring{animation:cal-fade .6s calc(var(--k) * .5s) forwards}
+  .cal-parade .walk{margin-left:0;animation:cal-walk 22s linear forwards}
+  .cal-land{animation:cal-land 3s ease-out .6s forwards}
+  .cal-mandara .turn{transform-origin:30px 30px;animation:cal-turn 6s ease-in-out infinite}
+  .cal-peek.l,.cal-peek.r{animation:cal-in .8s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){
+  .cal-kite.cut{opacity:0;transition:opacity .6s}
+  .cal-land{transform:none}
+}
+@keyframes cal-flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(.94,1.06) rotate(-3deg)}60%{transform:scale(1.04,.96) rotate(2deg)}}
+@keyframes cal-draw{to{stroke-dashoffset:0}}
+@keyframes cal-fade{to{opacity:1}}
+@keyframes cal-drift{0%{transform:translateX(0)}50%{transform:translateX(var(--dx))}100%{transform:translateX(0)}}
+@keyframes cal-bob{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(7deg) translateY(-10px)}}
+@keyframes cal-away{to{transform:translate(140px,-560px) rotate(160deg);opacity:0}}
+@keyframes cal-sway{to{transform:translateX(-30px)}}
+@keyframes cal-swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes cal-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes cal-fall{to{transform:translateY(60px) rotate(30deg);opacity:0}}
+@keyframes cal-walk{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes cal-land{to{transform:translateY(0)}}
+@keyframes cal-turn{50%{transform:rotate(12deg)}}
+@keyframes cal-in{from{opacity:0}}
+
+/* full-width rows on the footer's top edge */
+.cal-ftop.cal-bank,.cal-ftop.cal-garland{display:block}
+footer{isolation:isolate}
+.cal-skyline{position:absolute;left:0;right:0;bottom:0;z-index:-1;pointer-events:none}
+.cal-skyline svg{display:block}

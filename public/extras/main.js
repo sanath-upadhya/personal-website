@@ -58,6 +58,14 @@
     ['snap', 'Snapped half the site', 'Pressed Perfectly balanced'],
     ['raid', 'Held the camp', 'Won the raid on the not-found page'],
     ['drill', 'Put out the fire', 'Fixed the pretend outage on the status page'],
+    // from the calendar (/calendar/effects.js), on their own days
+    ['kite', 'Kite cutter', "Cut a kite's string on Makar Sankranti"],
+    ['pot', 'Pot breaker', 'Broke the dahi handi on Janmashtami'],
+    ['lamps', 'Lamp lighter', 'Lit every lamp on Deepavali'],
+    ['retro', 'Time traveller', "Came back to now on April Fools' Day"],
+    ['hex', '0x100', "Ran 0x100 in the terminal on Programmers' Day"],
+    ['regular', 'Regular', 'Visited on 5 different calendar days'],
+    ['fullyear', 'Full year', 'Visited on 12 different calendar days'],
   ];
 
   /* ---------- saved progress ---------- */

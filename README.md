@@ -137,6 +137,23 @@ Six small games. Four are in `public/extras/main.js`; the not-found page's raid 
 
 The footer line (`<p class="eggs" data-extras hidden>`) is part of the shared footer, so `design/check-footers.py` keeps it the same on every page; it stays hidden without JavaScript.
 
+## Calendar
+
+On festival and fun days the site shows a small touch for the day: 40 moments a year, so something new turns up about every nine days (Indian festivals, New York and US days, engineer days, the four season turns and three birthdays). The plan, with each moment, its dates through 2030 and where the dates came from, is the "Site calendar 2027 to 2030" doc.
+
+- `public/calendar/moments.js` is the one list of dates. Days that are the same every year use `on`, days worked out from the calendar use `rule` (`last-fri-07`, `4th-thu-11`, `day-256`), and festivals that follow the moon, and the season turns, carry `dates` per year. Festival dates follow the India calendar and widen to cover both days where sources differ by one.
+- `public/calendar/today.js` is loaded by `/extras/extras.js` once the page has finished loading, on every page. It reads the visitor's own date in the browser (nothing is sent anywhere), sets the season's thin accent line under the header, and only on a moment's days loads `public/calendar/effects.js` and `effects.css`. Quiet days load nothing else.
+- `effects.js` has one effect per moment. A greeting card sits at the bottom of the screen (fixed, so nothing on the page moves when it appears), folds down to its icons after 12 seconds, and its close button hides that day's touches for the rest of the visit. Everything else is drawn on top of the page too. With reduced motion every effect is drawn once and stays still.
+- Seven achievements come from it, on their own days: Kite cutter (Sankranti), Pot breaker (Janmashtami), Lamp lighter (Deepavali), Time traveller (April Fools'), 0x100 (Programmers' Day), Regular and Full year (5 and 12 different calendar days, counted only in the visitor's browser, localStorage key `calendar-seen`).
+- The terminal gets `today` and `calendar`, plus replies that only work on their day (`pi`, `love`, `use the force`, a 42 for any question on Towel Day, `moon`, `0x100`, `aoc`, a Kannada hello on Rajyotsava). World Book Day's `books` turns on once the list `window.CAL_BOOKS` has titles in it.
+- To preview a day, add `?moment=deepavali` (and `&day=2` for its second day) or `?date=2027-10-29` to any page. Previews don't earn achievements.
+
+Add the next year's dates to `moments.js` and to `design/calendar-dates.txt` each year before Oct 1: the Calendar check (`.github/workflows/calendar.yml`, also every Monday) fails from then on if a moment has none, and on any pull request whose dates don't match that file. Run it by hand with:
+
+```bash
+node design/check-calendar.mjs
+```
+
 ## Contact form
 
 The Say hello section has a white "Send me a message" button. It opens the form (name, email, message) in a box, a `<dialog>`, which posts to `/api/contact`. Caddy forwards that to the small sender in `contact-sender/`, which checks it, keeps spam out (a hidden box bots fill in, a timer, per-visitor and daily limits) and emails it to me through Brevo, with the visitor's address as Reply-To. When it's sent, the box says so and closes itself after 3 seconds; problems show under each field.
