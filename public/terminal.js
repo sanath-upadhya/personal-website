@@ -73,16 +73,27 @@
     linkedin: { about: 'my LinkedIn', run: () => go(URLS.linkedin, 'Opening LinkedIn') },
     x: { about: 'my X profile', run: () => go(URLS.x, 'Opening x.com/SanathUpadhya') },
     contact: { about: 'send me a message', run: contact },
+    today: {
+      about: "what's on the site today",
+      run: () => (window.siteCalendar ? window.siteCalendar.todayLines() : ['The calendar is still loading. Try again in a moment.']),
+    },
+    calendar: {
+      about: "this year's festival and fun days",
+      run: () => (window.siteCalendar ? window.siteCalendar.yearLines() : ['The calendar is still loading. Try again in a moment.']),
+    },
     clear: { about: 'wipe the screen', run: () => { out.textContent = ''; return null; } },
     exit: { about: 'close this (or press Esc)', run: () => { setTimeout(close, 700); return ["I'll be back."]; } },
   };
   const ALIASES = { ls: 'projects', '?': 'help', man: 'help', quit: 'exit', cv: 'resume', about: 'whoami' };
-  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'status', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
+  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'status', 'today', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
     .map((c) => [c, c === 'play poker' ? "open Texas Hold'em Poker" : c === 'play churn' ? 'open Churn of Ages' : COMMANDS[c].about]);
   const CHIPS = ['help', 'projects', 'play poker', 'resume', 'contact', 'exit'];
 
   // A few extras that help doesn't list.
   function extra(cmd, arg, raw) {
+    // replies that today's calendar moment adds (/calendar/effects.js)
+    const cal = window.siteCalendar && window.siteCalendar.command(cmd, arg, raw);
+    if (cal) return cal;
     if (cmd === 'sudo' && /^break\s+prod/.test(arg)) {
       // the pretend outage on the status page; nothing real breaks
       const btn = document.getElementById('drill-open');
