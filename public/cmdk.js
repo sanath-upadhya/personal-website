@@ -22,6 +22,7 @@
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],
     ['Pages', 'Accessibility', '/accessibility/', 'a11y screen reader'],
     ['Pages', 'Status', '/status/', 'up down uptime health live'],
+    ['Pages', 'Break production (drill)', '/status/#fire-drill', 'fire drill incident outage on call pretend game'],
     ['Pages', 'Open the terminal', 'terminal:', 'command line shell console cli commands'],
     ['Pages', 'Server map', '/server-map/', "how it's built server architecture docker containers caddy infrastructure diagram"],
     ['Apps', "Play Texas Hold'em Poker", 'https://poker.sanathupadhya.com', 'holdem cards app'],

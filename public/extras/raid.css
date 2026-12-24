@@ -1,0 +1,48 @@
+/* The raid on the not-found page (see /extras/raid.js, which adds this stylesheet itself). */
+.raid{max-width:540px}
+.raid h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
+.raid .sub{color:var(--soft);margin:0 0 18px;max-width:46ch}
+.rd-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sea);border:1.5px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:8px 8px 8px 14px;font-weight:600;font-size:15px}
+.rd-lamps{display:flex;gap:2px}
+.rd-lamp{width:30px;height:30px}
+.rd-lamp .fl{fill:#ffc857;transition:opacity .3s}
+.rd-lamp.out .fl{opacity:0}
+.rd-lamp.out .bowl{fill:#4a5f75}
+.rd-stat{display:flex;gap:14px;align-items:center;color:var(--soft)}
+.rd-stat b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+.rd-pause{width:44px;height:44px;border:0;border-radius:999px;background:var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;visibility:hidden}
+.rd-on .rd-pause{visibility:visible}
+.rd-pause:focus-visible,.rd-cover button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.rd-stage{position:relative;aspect-ratio:1;border-radius:0 0 18px 18px;overflow:hidden;border:1.5px solid var(--line);border-top:0;outline:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rd-stage:focus-visible{box-shadow:0 0 0 3px var(--pink)}
+.rd-field{display:block;width:100%;height:100%}
+.rd-foe{transition:opacity .3s}
+.rd-foe.gone{opacity:0;transition:transform .35s ease-out,opacity .35s}
+.rd-foe.dent use{animation:rd-dent .2s}
+@keyframes rd-dent{50%{transform:scale(.85)}}
+.rd-camp.shake{animation:rd-shake .35s}
+@keyframes rd-shake{25%{transform:translate(-5px,2px)}50%{transform:translate(5px,-2px)}75%{transform:translate(-3px,1px)}}
+.rd-fx{animation:rd-fx .32s ease-out forwards}
+@keyframes rd-fx{from{opacity:1}to{opacity:0}}
+.rd-miss .rd-ring{stroke:#ff5c8a;opacity:.9}
+.rd-cover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,26,46,.82);padding:20px;text-align:center}
+.rd-cover>div{max-width:330px}
+.rd-cover h3{font-size:clamp(26px,6vw,34px);font-weight:300;margin-bottom:10px}
+.rd-cover p{color:var(--soft);margin:0 0 16px;font-size:16px;line-height:1.45}
+.rd-cover p b{color:var(--ink)}
+.rd-cover .rd-quote{font-style:italic;color:#ffc857}
+.rd-cover .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rd-cover button,.rd-cover a{min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;border:0;background:var(--pink);color:var(--deep);display:inline-flex;align-items:center;text-decoration:none}
+.rd-cover .ghost{background:none;border:1.5px solid var(--sky);color:var(--sky)}
+.rd-keys{display:inline-grid;grid-template-columns:repeat(3,26px);gap:3px;margin:0 0 14px}
+.rd-keys span{border:1.5px solid var(--soft);border-radius:6px;font-size:13px;height:26px;display:grid;place-items:center;color:var(--ink)}
+.rd-keys span:first-child{grid-column:2}
+@media(prefers-reduced-motion:reduce){.rd-camp.shake,.rd-foe.dent use{animation:none}.rd-foe.gone{transition:opacity .2s}}
+
+.rd-stat span{white-space:nowrap}
+@media(max-width:400px){.rd-lamp{width:26px;height:26px}.rd-stat{gap:10px}.rd-hud{padding-left:10px}}
+.rd-cover[hidden]{display:none}
+.rd-keys span:nth-child(2){grid-column:1;grid-row:2}.rd-keys span:nth-child(3){grid-column:2;grid-row:2}.rd-keys span:nth-child(4){grid-column:3;grid-row:2}
+.rd-go{display:grid;justify-items:center}.rd-go>*{grid-area:1/1}
+.rd-cover .rd-nojs{margin:0;align-self:center}
+.raid:not(.rd-js) .rd-go button,.rd-js .rd-nojs{visibility:hidden}
