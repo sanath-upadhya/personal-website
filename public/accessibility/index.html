@@ -62,6 +62,7 @@
         <h2>Ways to use the site</h2>
         <div class="stack">
           <div><b>Keyboard</b><span>Every link and button can be reached with Tab and opened with Enter, in the order you see them on the page. The one you're on gets a thick outline. Press Ctrl+K (Command+K on a Mac) on any page to open a search box that jumps to any section, page or link: type to narrow the list, use the arrow keys to pick, Enter to go and Esc to close.</span></div>
+          <div><b>Terminal mode</b><span>Press the backtick key (`) on any page, or the round &gt;_ button in the bottom corner, to open a small command line for getting around the site. It keeps keyboard focus inside it, your screen reader reads each reply out, every command in a reply is also a button you can press, and Escape or the close button shuts it and puts you back where you were. Up and down arrows bring back earlier commands. Typing in a form never opens it.</span></div>
           <div><b>Screen readers</b><span>Each page has one main heading, sections in order under it, and labelled regions for the menu and the main content, so you can move by heading or by region. Pictures that carry information have a text description, decorative ones are hidden, and links that open a new tab say so. The resume PDF is tagged for screen readers too.</span></div>
           <div><b>Contact form</b><span>The Send me a message button opens the form in a box that keeps keyboard focus inside it, and Escape, Cancel or the close button shuts it and puts you back on the button. Each box has a visible label. If something needs fixing, the problem is written under that box, your screen reader reads it out and the cursor moves there. Once your message is sent, the box says so, moves to that message and closes itself after 3 seconds, or straight away with Close now. Without JavaScript, the button opens a page with the same form instead.</span></div>
           <div><b>Reduced motion</b><span>If your device is set to reduce motion, the moving dots in the picture at the top of the home page stay still, the demo clips on the app cards show a still picture until you press their Play button (every clip also has a Pause button), nothing else pulses, and the page doesn't scroll smoothly when you jump to a section.</span></div>
@@ -129,7 +130,7 @@
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
         <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
-      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
 
       <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
            in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
@@ -183,6 +184,7 @@
 </footer>
 
 <script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>
 </body>
 </html>

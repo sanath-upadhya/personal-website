@@ -22,6 +22,7 @@
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],
     ['Pages', 'Accessibility', '/accessibility/', 'a11y screen reader'],
     ['Pages', 'Status', '/status/', 'up down uptime health live'],
+    ['Pages', 'Open the terminal', 'terminal:', 'command line shell console cli commands'],
     ['Pages', 'Server map', '/server-map/', "how it's built server architecture docker containers caddy infrastructure diagram"],
     ['Apps', "Play Texas Hold'em Poker", 'https://poker.sanathupadhya.com', 'holdem cards app'],
     ['Apps', 'Play Churn of Ages', 'https://churn.sanathupadhya.com', 'game strategy app'],
@@ -137,6 +138,13 @@
 
   function go(it, newTab) {
     if (!it) return;
+    if (it.href === 'terminal:') { // terminal mode, from /terminal.js
+      const back = opener;
+      opener = null; // focus returns to where the menu was opened from once the terminal closes
+      dialog.close();
+      if (window.openTerminal) window.openTerminal(back);
+      return;
+    }
     opener = null; // the page moves on, so focus goes with it rather than back to the hint
     dialog.close();
     if (it.newTab || newTab) { window.open(it.href, '_blank', 'noopener'); return; }

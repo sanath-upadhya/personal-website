@@ -540,7 +540,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
         <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
-      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
 
       <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
            in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
@@ -746,6 +746,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
 }
 </script>
 <script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>
 <script>
 {
