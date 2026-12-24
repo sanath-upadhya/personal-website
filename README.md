@@ -76,3 +76,20 @@ The Hold'em and Churn of Ages cards show Live or Down from a check the page make
 `public/status/index.html` (served as `/status/`, linked from the footers' small print) shows Up, Down or Couldn't check for Hold'em, Churn of Ages and this site, with the time of the last check. The visitor's browser checks when the page opens, every minute while the tab is on screen, and on "Check again". It uses the same checker as the card dots, `public/status/check.js`: the apps through `/status/poker` and `/status/churn`, and the site itself with a fresh request for `/robots.txt`. "Couldn't check" (no clear answer in 8 seconds) is never shown as Down, since it's usually the visitor's own connection.
 
 `/status/poker` and `/status/churn` are Caddy routes in `server-edge`, not files, so don't add files with those names here. To add an app, add its route in `caddy/sites/personal-site.caddy` there, then a row here and a `data-status` on its card.
+
+## Link check
+
+Every pull request runs a link check (`.github/workflows/links.yml`, using [lychee](https://lychee.cli.rs/) with the settings in `lychee.toml`). It has two parts, and the check fails if either finds a broken link:
+
+- **Links inside the site:** every page, file and `#anchor` that the pages, `sitemap.xml` and `robots.txt` point to must exist in `public/`. Links written as `https://sanathupadhya.com/...` are checked against `public/` too, so a page added in the same pull request counts.
+- **Links to other sites:** GitHub, the apps and the rest, with three tries each. LinkedIn and X are skipped because they turn away automated checks, so check those by hand if the profile addresses change.
+
+It also runs on `main` after a merge and every Monday, since another site's page can disappear without any change here; GitHub emails you when a scheduled run fails. Run it by hand from the Actions tab (Links, then Run workflow). The run's summary page lists each broken link and the page it's on.
+
+To run it on your own computer (with lychee installed):
+
+```bash
+lychee --config lychee.toml --offline --root-dir "$PWD/public" \
+  --remap "^https://sanathupadhya\.com/(.*)\$ file://$PWD/public/\$1" \
+  'public/**/*.html' public/sitemap.xml public/robots.txt
+```

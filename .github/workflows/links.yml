@@ -1,0 +1,60 @@
+name: Links
+
+# Fails when a link on the site is broken. Runs on every pull request, on
+# pushes to main, every Monday (to catch other sites' pages that disappear),
+# and by hand from the Actions tab.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # Pages, files and #anchors inside the site, read from public/ with no
+      # network. Links to https://sanathupadhya.com/... (canonical tags, the
+      # sitemap) are checked against public/ too, so a new page counts before
+      # it's live.
+      - name: Links inside the site
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          output: lychee/internal.md
+          args: >-
+            --config lychee.toml
+            --no-progress
+            --offline
+            --root-dir '${{ github.workspace }}/public'
+            --remap '^https://sanathupadhya\.com/(.*)$ file://${{ github.workspace }}/public/$1'
+            'public/**/*.html' public/sitemap.xml public/robots.txt
+
+      # Links to other sites (GitHub, the apps), with retries.
+      - name: Links to other sites
+        if: ${{ !cancelled() }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          output: lychee/external.md
+          args: >-
+            --config lychee.toml
+            --no-progress
+            --root-dir '${{ github.workspace }}/public'
+            --scheme https --scheme http
+            --exclude '^https://sanathupadhya\.com/'
+            'public/**/*.html'
