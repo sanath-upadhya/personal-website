@@ -141,6 +141,12 @@ Six small games. Four are in `public/extras/main.js`; the not-found page's raid 
 
 The footer line (`<p class="eggs" data-extras hidden>`) is part of the shared footer, so `design/check-footers.py` keeps it the same on every page; it stays hidden without JavaScript.
 
+### Sound
+
+Sound is off for every visitor until they turn it on. `public/extras/sound.js` adds a Sound switch (a toggle button with `aria-pressed`) to the end of that footer line, so the switch needs no change to the shared footer and, like the line, doesn't exist without JavaScript. The terminal's `sound`, `sound on` and `sound off` do the same. The choice is kept only in the visitor's browser (localStorage key `extras-sound`).
+
+Every sound is made in the browser with the Web Audio API, so there are no audio files to download and the content policy needs no change. Even with sound on, a page stays silent until the visitor presses, taps or types something on it, so an achievement earned just by opening a page makes no sound. `/extras/extras.js` loads `sound.js` just before `main.js`. Other scripts ask for a sound with `window.siteSound.play('name')`, which does nothing while sound is off; the names and what each is for are in `SOUNDS` in `sound.js`. Today they cover achievements, movie lines, Perfectly balanced, churning the ocean, Hold the camp, the fire drill and the calendar's kites, dahi handi, Deepavali lamps and Holi colour.
+
 ## Calendar
 
 On festival and fun days the site shows a small touch for the day: 40 moments a year, so something new turns up about every nine days (Indian festivals, New York and US days, engineer days, the four season turns and three birthdays). The plan, with each moment, its dates through 2030 and where the dates came from, is the "Site calendar 2027 to 2030" doc.

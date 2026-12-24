@@ -33,6 +33,8 @@
   const KEYS = { ArrowUp: 'N', ArrowRight: 'E', ArrowDown: 'S', ArrowLeft: 'W', w: 'N', d: 'E', s: 'S', a: 'W' };
   const NAMES = { N: 'top', E: 'right', S: 'bottom', W: 'left' };
   let foes = [], t = 0, last = 0, nextSpawn = 0, lamps = 3, score = 0, cool = 0, running = false, raf = 0, lastLane = '';
+  // small sounds, only if the visitor turned sound on in the footer (/extras/sound.js)
+  const snd = (n) => window.siteSound && window.siteSound.play(n);
   let best = 0;
   try { best = +localStorage.getItem('extras-raid') || 0; } catch (e) { /* fine */ }
 
@@ -81,11 +83,12 @@
     let target = null;
     for (const f of foes) if (f.lane === lane && f.d <= REACH && (!target || f.d < target.d)) target = f;
     flash(lane, !!target);
-    if (!target) { cool = 0.38; board.classList.add('rd-miss'); setTimeout(() => board.classList.remove('rd-miss'), 200); return; }
+    if (!target) { snd('whiff'); cool = 0.38; board.classList.add('rd-miss'); setTimeout(() => board.classList.remove('rd-miss'), 200); return; }
     cool = 0.12;
     target.hp -= 1;
-    if (target.hp > 0) { target.d += 46; target.g.classList.add('dent'); place(target); return; }
+    if (target.hp > 0) { snd('dent'); target.d += 46; target.g.classList.add('dent'); place(target); return; }
     score += 1;
+    snd('hit');
     foes = foes.filter((f) => f !== target);
     const g = target.g;
     g.classList.add('gone');
@@ -97,6 +100,7 @@
     foes = foes.filter((x) => x !== f);
     f.g.remove();
     lamps -= 1;
+    snd('breach');
     if (!reduce) { camp.classList.remove('shake'); void camp.getBBox(); camp.classList.add('shake'); }
     say.textContent = lamps ? 'An asura got through from the ' + NAMES[f.lane] + '. ' + lamps + (lamps === 1 ? ' lamp' : ' lamps') + ' left.' : '';
     hud();
@@ -126,6 +130,7 @@
     board.classList.add('rd-on');
     board.querySelector('.rd-stage').focus({ preventScroll: true });
     say.textContent = 'Raid started. 30 seconds. Strike with the arrow keys.';
+    snd('start');
     running = true;
     last = performance.now();
     raf = requestAnimationFrame(frame);
@@ -142,6 +147,7 @@
     box.querySelector('.rd-at') && (box.querySelector('.rd-at').textContent = '0:' + String(Math.max(0, Math.ceil(LEN - t))).padStart(2, '0'));
     box.querySelector('.rd-best').textContent = isBest && score ? 'A new best on this browser.' : 'Your best here: ' + best + '.';
     show(won ? 'won' : 'lost');
+    snd(won ? 'win' : 'lose');
     say.textContent = won ? 'You held the camp. ' + score + ' asuras turned back.' : 'The asuras took the camp. ' + score + ' turned back.';
     if (won && window.siteExtras) window.siteExtras.earn('raid');
   }
