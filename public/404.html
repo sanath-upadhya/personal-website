@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Sanath Upadhya</title>
+<meta name="description" content="This page isn't on sanathupadhya.com. Head back home, or see Sanath Upadhya's apps.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Caddy serves this page with a 404 status for any address that isn't a file here
+     (handle_errors in caddy/sites/personal-site.caddy, server-edge repo). It can show at any
+     depth, like /projects/typo/, so every link and asset uses an absolute path. No inline
+     styles or scripts, so a strict Content-Security-Policy leaves it intact. -->
+<link rel="stylesheet" href="/projects/project.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/">Hold'em</a>
+      <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Error 404</div>
+      <div>
+        <h1>Page not found <span class="pill">404</span></h1>
+        <p class="lede">There's nothing at this address. The link may have a typo, or the page may have moved.</p>
+        <div class="cta">
+          <a class="btn solid" href="/">Back to the home page</a>
+          <a class="btn ghost" href="/#apps">See my apps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">Elsewhere</div>
+      <div>
+        <h2>Maybe you were looking for one of these</h2>
+        <div class="stack">
+          <div><b><a href="/projects/texas-holdem-poker/">Texas Hold'em Poker</a></b><span>How I built a multiplayer poker game, from the servers to the bots.</span></div>
+          <div><b><a href="/projects/churn-of-ages/">Churn of Ages</a></b><span>How I built a browser strategy game about the Samudra Manthan.</span></div>
+          <div><b><a href="/#work">Work</a></b><span>Order management for alternative investments at Goldman Sachs.</span></div>
+          <div><b><a href="/#path">Experience</a></b><span>My path from storage and networking to finance.</span></div>
+          <div><b><a href="/#contact">Say hello</a></b><span>LinkedIn, GitHub, X and my resume.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
