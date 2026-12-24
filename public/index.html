@@ -190,6 +190,19 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .skills span{color:var(--soft)}
 @media(max-width:560px){.skills div{grid-template-columns:minmax(0,1fr);gap:2px}}
 
+/* lately on GitHub: filled in by the script below from /github-activity.json (refreshed daily by
+   .github/workflows/github-activity.yml); the section stays hidden if there's nothing to show */
+.gh{padding:clamp(48px,7vw,88px) 0;background:var(--deep)}
+.gh h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.ghlist{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.ghlist li{padding:16px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.ghlist .repo{font-weight:600;font-size:19px;color:var(--ink);text-decoration:none;align-self:flex-start}
+.ghlist .repo:hover{color:var(--sky);text-decoration:underline}
+.ghlist .desc{color:var(--soft);font-size:16px;line-height:1.5}
+.ghlist .commit{color:var(--sky);font-size:15px;line-height:1.45;align-self:flex-start}
+.ghlist .meta{color:var(--soft);font-size:14px}
+.ghmore{color:var(--sky);font-size:16px}
+
 footer{background:var(--pink);color:var(--deep);padding:clamp(40px,6vw,64px) 0}
 footer h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:20px}
 footer .cta .btn{background:var(--deep);color:var(--ink)}
@@ -397,6 +410,16 @@ footer small{display:block;margin-top:28px;font-size:14px}
       </div>
     </div>
   </section>
+  <section class="gh" id="github" aria-labelledby="gh-title" hidden>
+    <div class="wrap row">
+      <div class="lab">GitHub</div>
+      <div>
+        <h2 id="gh-title">Lately on GitHub</h2>
+        <ul class="ghlist" id="ghlist"></ul>
+        <a class="ghmore" href="https://github.com/sanath-upadhya">Everything on GitHub</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="contact">
@@ -483,6 +506,43 @@ footer small{display:block;margin-top:28px;font-size:14px}
         pill.querySelector('.word').textContent = up ? 'Live' : 'Down';
       });
   });
+
+  // Lately on GitHub: the latest public commit in each of my most recently active repos, from
+  // /github-activity.json on this site (a daily GitHub Action writes it; design/build-github-activity.py).
+  // Built with textContent, never innerHTML, since the text comes from GitHub. No data, no section.
+  fetch('/github-activity.json', {cache: 'no-cache'})
+    .then(r => r.ok ? r.json() : null)
+    .catch(() => null)
+    .then(d => {
+      const repos = d && Array.isArray(d.repos) ? d.repos : [];
+      const gh = u => typeof u === 'string' && u.startsWith('https://github.com/');
+      const ago = iso => {
+        const days = Math.floor((Date.now() - Date.parse(iso)) / 864e5);
+        if (!(days >= 0)) return '';
+        if (days === 0) return 'today';
+        if (days === 1) return 'yesterday';
+        if (days < 14) return `${days} days ago`;
+        if (days < 60) return `${Math.floor(days / 7)} weeks ago`;
+        return new Date(iso).toLocaleDateString('en-US', {month: 'short', year: 'numeric'});
+      };
+      const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+      const items = repos.filter(r => r && gh(r.url) && r.commit && gh(r.commit.url)).slice(0, 5).map(r => {
+        const li = document.createElement('li');
+        const name = el('a', 'repo', r.name); name.href = r.url;
+        li.append(name);
+        if (r.description) li.append(el('span', 'desc', r.description));
+        const c = el('a', 'commit', r.commit.message); c.href = r.commit.url;
+        c.prepend(el('span', 'sr', 'Latest change: '));
+        li.append(c);
+        const when = ago(r.commit.date);
+        const meta = el('span', 'meta', [r.language, when && `updated ${when}`].filter(Boolean).join(' · '));
+        if (meta.textContent) li.append(meta);
+        return li;
+      });
+      if (!items.length) return;
+      document.getElementById('ghlist').append(...items);
+      document.getElementById('github').hidden = false;
+    });
 
   // moving packets along the three streams
   // Set up after the first frame (so reading the path lengths doesn't force an extra layout),
