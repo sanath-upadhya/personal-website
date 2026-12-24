@@ -14,6 +14,8 @@
     ['Sections', 'Apps', sec('apps'), 'projects games'],
     ['Sections', 'Work', sec('work'), 'goldman sachs job'],
     ['Sections', 'Experience', sec('path'), 'career timeline history skills'],
+    ['Sections', 'What I build with', sec('stack'), 'tech stack tools languages'],
+    ['Sections', 'Lately on GitHub', sec('github'), 'activity commits recent work'],
     ['Sections', 'Contact', sec('contact'), 'say hello email reach'],
     ['Pages', "How I built Texas Hold'em Poker", '/projects/texas-holdem-poker/', 'holdem write-up poker'],
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],
@@ -81,8 +83,11 @@
 
   function search(q) {
     const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    if (!words.length) return ITEMS;
-    const hits = ITEMS.filter((it) => words.every((w) => it.hay.includes(w)));
+    // on the home page, leave out sections that aren't showing (Lately on GitHub
+    // stays hidden until its list loads)
+    const items = ITEMS.filter((it) => !it.href.startsWith('#') || !document.querySelector(it.href)?.closest('[hidden]'));
+    if (!words.length) return items;
+    const hits = items.filter((it) => words.every((w) => it.hay.includes(w)));
     // labels that start with what was typed come first
     return hits.sort((a, b) =>
       (a.label.toLowerCase().startsWith(words[0]) ? 0 : 1) - (b.label.toLowerCase().startsWith(words[0]) ? 0 : 1));
