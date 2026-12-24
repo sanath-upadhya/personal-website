@@ -94,6 +94,14 @@
     // replies that today's calendar moment adds (/calendar/effects.js)
     const cal = window.siteCalendar && window.siteCalendar.command(cmd, arg, raw);
     if (cal) return cal;
+    if (cmd === 'vasuki') {
+      // the secret in the comment at the top of every page's source (view source to see it)
+      if (window.siteExtras) window.siteExtras.earn('source');
+      return [
+        'Hsss. Vasuki uncoils from the page source and says hello.',
+        'Only people who read the source know that word. Want to see him at work? {play churn}',
+      ];
+    }
     if (cmd === 'sudo' && /^break\s+prod/.test(arg)) {
       // the pretend outage on the status page; nothing real breaks
       const btn = document.getElementById('drill-open');
