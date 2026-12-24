@@ -70,3 +70,7 @@ Each app has a write-up page at `public/projects/<name>/index.html` (served as `
 ## Live dots on the app cards
 
 The Hold'em and Churn of Ages cards show Live or Down from a check the page makes when it loads. It asks this site's own server, `/status/poker` and `/status/churn`, which Caddy answers by asking each app's health check (`caddy/sites/personal-site.caddy` in `server-edge`). The answer is only `{"status":"up"}` or `{"status":"down"}`, so the page learns nothing else about the servers and needs no change to its content policy. If there's no answer within 8 seconds, or any other answer, the card stays as plain "Live" with no dot, as before the check existed.
+
+## Jump menu (Cmd+K)
+
+`public/cmdk.js` opens a search box with Cmd+K on a Mac or Ctrl+K elsewhere, and jumps to the home page's sections, the project and accessibility pages, the apps, the resume and my profiles. A small "Jump to" button in the bottom corner opens it too; it's hidden on phones and touch screens. Every page loads it with `<script src="/cmdk.js" defer></script>` before `</body>`, and it adds `public/cmdk.css` itself. To add a place to the menu, add a line to `ITEMS` at the top of `cmdk.js`; add the script tag to any new page.
