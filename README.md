@@ -55,6 +55,10 @@ python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resu
 
 Each app has a write-up page at `public/projects/<name>/index.html` (served as `/projects/<name>/`), linked from its card's "How I built it" button. They share `public/projects/project.css`, which copies the home page's colours, font and layout. The facts on them come from each app's own repo (README, docs and history), so update a page when an app changes a lot.
 
+## Accessibility page
+
+`public/accessibility/index.html` (served as `/accessibility/`, linked from the footer's small print) says how the site works with a keyboard, screen readers, reduced motion, contrast and zoom, and lists what doesn't work yet. Everything on it was checked against the site, so when a change adds or removes one of those things (a new animation, a picture, new colours), update the matching line and the "Last reviewed" month.
+
 ## Not-found page
 
 `public/404.html` is what visitors see at an address that isn't on the site (a typo, an old link). Caddy serves it with a real 404 status (`handle_errors` in `caddy/sites/personal-site.caddy` in `server-edge`). It's marked `noindex` and stays out of `public/sitemap.xml`. It can show at any depth, like `/projects/typo/`, so its links and files use absolute paths (`/…`).
