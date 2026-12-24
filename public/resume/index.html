@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | Sanath Upadhya</title>
+<meta name="description" content="Resume of Sanath Upadhya, software engineer in New York: Java and MongoDB services for alternative investments at Goldman Sachs, AI agent tooling, and self-hosted full-stack apps.">
+<link rel="canonical" href="https://sanathupadhya.com/resume/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/resume/">
+<meta property="og:title" content="Sanath Upadhya: resume">
+<meta property="og:description" content="Software engineer in New York: Java and MongoDB services at Goldman Sachs, AI agent tooling, and self-hosted full-stack apps.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/resume/resume.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Resume</div>
+      <div>
+        <a class="crumb" href="/">&larr; Home</a>
+        <h1>Sanath Upadhya</h1>
+        <p class="lede">Software engineer with 5+ years of experience, building Java and MongoDB services for the order management system that books alternative investments at Goldman Sachs, and AI agent tooling with Claude and Codex for the team. Designs, builds and self-hosts full-stack applications end to end, from real-time backends to production monitoring.</p>
+        <p class="where">
+          <span>New York, NY</span>
+          <a href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+          <a href="https://github.com/sanath-upadhya">GitHub</a>
+          <a href="https://x.com/SanathUpadhya">X</a>
+        </p>
+        <div class="cta">
+          <a class="btn solid" href="/sanath-upadhya-resume.pdf" download="Sanath Upadhya resume.pdf">Download PDF</a>
+          <a class="btn ghost" href="/#apps">See my apps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep" aria-labelledby="skills-h">
+    <div class="wrap row">
+      <h2 id="skills-h" class="lab">Skills</h2>
+      <div>
+        <div class="stack">
+          <div><b>Languages</b><span>Java (Java 21), Python, TypeScript, JavaScript, SQL, C, C++, Shell</span></div>
+          <div><b>Backend and data</b><span>Spring Boot, REST APIs, Kafka, TIBCO EMS (JMS), WebSockets, MongoDB, PostgreSQL, Valkey (Redis), HAProxy</span></div>
+          <div><b>Front end and AI</b><span>React, Vite, Tailwind CSS, Phaser 3, Claude, Codex, PyTorch, ONNX Runtime</span></div>
+          <div><b>Cloud and operations</b><span>Docker, Docker Compose, AWS, Google Cloud, GitHub Actions, Git, Linux, Prometheus, Grafana, Loki, PagerDuty</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="experience-h">
+    <div class="wrap row">
+      <h2 id="experience-h" class="lab">Experience</h2>
+      <ol class="cv">
+        <li>
+          <h3>Goldman Sachs</h3>
+          <div class="meta"><span>Associate, Software Engineering &middot; New York, NY</span><span class="when">Jul 2024 to Present</span></div>
+          <ul>
+            <li>Build and maintain the order management system (OMS) used to book alternative investments across the firm, on the Alternate Capital Management (ACM) Engineering team, in Java with MongoDB and a TypeScript front end.</li>
+            <li>Built an AI code review loop for GitLab merge requests: Codex reviews merge requests written by Claude, Claude addresses or defers each comment over up to 5 rounds, and any points still in dispute are listed in the merge request for a human.</li>
+            <li>Wrote AI agent skills for the team, including support triage that reads incoming requests, checks central logs and returns a root cause with unblock steps, making on-call much easier, plus skills for onboarding new joiners and analyzing pipeline failures.</li>
+            <li>Built a near real-time (NRT) pipeline using MongoDB change streams and Kafka to publish all relevant details to a firm-wide central repository consumed by downstream applications.</li>
+            <li>Built a live query server that uses WebSockets to push real-time order updates to all app users as orders are placed and moved.</li>
+            <li>Designed how the OMS executes every event with ACID guarantees, breaking each event into smaller transactional units that each preserve atomicity, consistency, isolation and durability.</li>
+            <li>Built an integration with a third-party fund provider that added new funds for clients to invest in, with concurrency-safe handling of out-of-order vendor messages and strong encryption of all outbound data.</li>
+            <li>Took on integrating the application into the firm&rsquo;s alerting, with Prometheus metrics, Grafana dashboards and PagerDuty alerts.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Cisco</h3>
+          <div class="meta"><span>Software Engineer II &middot; Bengaluru, India</span><span class="when">May 2016 to May 2017</span></div>
+          <ul>
+            <li>Designed and implemented redundant grandmaster support for Precision Time Protocol (PTP, IEEE 1588) on Nexus 3000/9000 switches, with seamless failover and the Best Master Clock algorithm that elects the master clock.</li>
+            <li>Merged the Nexus 3000 and 9000 PTP code bases into one image that detects the switch type at runtime, supporting 13 ASICs.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>NetApp</h3>
+          <div class="meta"><span>Member of Technical Staff I &middot; Bengaluru, India</span><span class="when">Aug 2014 to May 2016</span></div>
+          <ul>
+            <li>Built Copy-Free Transition (CFT), which made on-disk data compatible with clustered Data ONTAP, cutting transition time by 95% and doubling customer savings, and designed a scheduler for data copies driven by network latency and system load.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec deep" aria-labelledby="other-h">
+    <div class="wrap row">
+      <h2 id="other-h" class="lab">Other experience</h2>
+      <ol class="cv">
+        <li>
+          <h3>University of Massachusetts Amherst</h3>
+          <div class="meta"><span>Research Assistant</span><span class="when">Jun 2023 to Aug 2023</span></div>
+          <p>Built a package that turns natural-language function descriptions into Python code with the ChatGPT 3.5 API, checked against Hypothesis tests.</p>
+        </li>
+        <li>
+          <h3>Krishitantra</h3>
+          <div class="meta"><span>Product Manager &middot; Hyderabad, India</span><span class="when">May 2021 to Jan 2022</span></div>
+          <p>Led a B2C SaaS product for real-time soil nutrient detection from satellite data, growing active users 10X.</p>
+        </li>
+        <li>
+          <h3>ONGC</h3>
+          <div class="meta"><span>Marketing Officer &middot; New Delhi, India</span><span class="when">Aug 2019 to Apr 2021</span></div>
+          <p>Defined requirements and KPIs for a cloud-based B2B platform that automated natural gas sales, raising user participation 25%.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sky" id="projects" aria-labelledby="projects-h">
+    <div class="wrap row">
+      <h2 id="projects-h" class="lab">Projects</h2>
+      <ol class="cv">
+        <li>
+          <h3><a href="/projects/texas-holdem-poker/">Texas Hold&rsquo;em Poker</a></h3>
+          <div class="meta"><a href="https://poker.sanathupadhya.com">poker.sanathupadhya.com</a><span class="when">Dec 2026 to Present</span></div>
+          <ul>
+            <li>Built and run a real-time multiplayer poker game, directing Claude: Java 21 and Spring Boot, PostgreSQL, Valkey pub/sub and React with TypeScript, with practice bots including a neural network bot trained with PyTorch self-play.</li>
+            <li>Two backend servers share tables through Postgres leases, and a crashed server&rsquo;s hands are replayed from a command log in about 10 seconds; runs on a self-hosted VPS with Caddy, Grafana alerts and nightly encrypted backups.</li>
+          </ul>
+        </li>
+        <li>
+          <h3><a href="/projects/churn-of-ages/">Churn of Ages</a></h3>
+          <div class="meta"><a href="https://churn.sanathupadhya.com">churn.sanathupadhya.com</a><span class="when">Dec 2026 to Present</span></div>
+          <ul>
+            <li>Built a browser strategy game based on the Samudra Manthan, directing Claude over about 90 pull requests: Spring Boot, MongoDB, React and Phaser 3, with all game rules run on the server and live updates over WebSockets.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="education-h">
+    <div class="wrap row">
+      <h2 id="education-h" class="lab">Education</h2>
+      <ol class="cv">
+        <li>
+          <h3>University of Massachusetts Amherst</h3>
+          <div class="meta"><span>MS, Computer Science and Engineering &middot; GPA 3.51</span><span class="when">May 2024</span></div>
+        </li>
+        <li>
+          <h3>Indian Institute of Management Bangalore</h3>
+          <div class="meta"><span>MBA, Information Technology &middot; GPA 3.30</span><span class="when">Mar 2019</span></div>
+        </li>
+        <li>
+          <h3>RV College of Engineering, Bengaluru</h3>
+          <div class="meta"><span>BE, Computer Science and Engineering &middot; GPA 9.26/10</span><span class="when">May 2014</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab" style="color:inherit">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" download="Sanath Upadhya resume.pdf">Resume (PDF)</a>
+      </div>
+      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a></small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

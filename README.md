@@ -39,15 +39,19 @@ LinkedIn keeps an old preview for a while. To refresh it, paste the address into
 
 ## Resume
 
-The Resume (PDF) buttons open `public/sanath-upadhya-resume.pdf`. To change it, edit the text in `design/build-resume.py` and rebuild (needs `pip install python-docx`, LibreOffice and the Carlito font), then check it is still one page:
+The home page's Resume button opens `public/resume/index.html` (served as `/resume/`), the same resume as a web page that reads well on a phone, with a Download PDF button. The footer's Resume (PDF) button opens `public/sanath-upadhya-resume.pdf` directly. The web page leaves out the phone number and email that the PDF has, since search engines index the page but not the PDF.
+
+To change the PDF, edit the text in `design/build-resume.py` and rebuild (needs `pip install python-docx`, LibreOffice and the Carlito font), then check it is still one page:
 
 ```bash
 python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resume.pdf public/
 ```
 
+The web page is written by hand, so make the same text change in `public/resume/index.html` too.
+
 ## Search engines
 
-- `public/robots.txt` lets every search engine crawl the site and points them to `public/sitemap.xml`, which lists the home page and the project pages. Add a new page there too.
+- `public/robots.txt` lets every search engine crawl the site and points them to `public/sitemap.xml`, which lists the home page, the resume page and the project pages. Add a new page there too.
 - `public/index.html` has the page title, description and canonical address, plus JSON-LD (the `application/ld+json` block) that tells Google who the page is about and links your LinkedIn, GitHub and X. If any of those links or your job title change, update them there too.
 - To see how Google reads the site, use Google Search Console (add the site, submit `https://sanathupadhya.com/sitemap.xml`) and Google's Rich Results Test for the JSON-LD.
 
