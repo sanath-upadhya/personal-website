@@ -54,3 +54,7 @@ python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resu
 ## Project pages
 
 Each app has a write-up page at `public/projects/<name>/index.html` (served as `/projects/<name>/`), linked from its card's "How I built it" button. They share `public/projects/project.css`, which copies the home page's colours, font and layout. The facts on them come from each app's own repo (README, docs and history), so update a page when an app changes a lot.
+
+## Not-found page
+
+`public/404.html` is what visitors see at an address that isn't on the site (a typo, an old link). Caddy serves it with a real 404 status (`handle_errors` in `caddy/sites/personal-site.caddy` in `server-edge`). It's marked `noindex` and stays out of `public/sitemap.xml`. It can show at any depth, like `/projects/typo/`, so its links and files use absolute paths (`/…`).
