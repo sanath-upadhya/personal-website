@@ -25,9 +25,9 @@
 .cmdk-foot{margin:0;padding:10px 20px;border-top:1px solid var(--c-line);font-size:13px;color:var(--c-soft)}
 html.cmdk-on{overflow:hidden}
 
-/* the small hint in the bottom corner */
+/* the small hint in the bottom corner, left of the terminal's >_ button (terminal.css) */
 .cmdk-hint{
-  position:fixed;right:20px;bottom:20px;z-index:4;display:inline-flex;align-items:center;gap:10px;
+  position:fixed;right:72px;bottom:20px;z-index:4;display:inline-flex;align-items:center;gap:10px;
   min-height:40px;padding:0 8px 0 14px;border:1px solid var(--line,#1f4366);border-radius:999px;
   background:var(--deep,#071a2e);color:var(--soft,#b9cde0);font:inherit;font-size:14px;cursor:pointer;
   box-shadow:0 6px 20px rgba(0,0,0,.35);animation:cmdk-in .3s ease-out both
