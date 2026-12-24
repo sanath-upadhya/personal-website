@@ -56,7 +56,7 @@
     input = el('input', {
       id: 'cmdk-input', type: 'text', role: 'combobox', autocomplete: 'off', spellcheck: 'false',
       'aria-expanded': 'true', 'aria-controls': 'cmdk-list', 'aria-autocomplete': 'list',
-      placeholder: 'Jump to…',
+      placeholder: 'Accio anything…',
     });
     list = el('ul', { id: 'cmdk-list', role: 'listbox', 'aria-label': 'Places' });
     status = el('p', { class: 'cmdk-status', role: 'status' });

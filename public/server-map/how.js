@@ -146,7 +146,9 @@ function openTour(key) {
   show();
 }
 function show() { panel.classList.add('open'); draw(); }
-function hide() { state = null; panel.classList.remove('open'); draw(); }
+// closing a box: a nod to the Marauder's Map, shown in the hint line under the paths
+const hint = document.querySelector('.hint');
+function hide() { state = null; panel.classList.remove('open'); draw(); if (hint) hint.textContent = 'Mischief managed. Follow a path above, or tap a box to light up what it connects to.'; }
 
 map.addEventListener('click', e => {
   const c = e.target.closest('.chip'); if (!c) return;
