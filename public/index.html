@@ -137,6 +137,12 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .app li{margin:.2em 0}
 .app .art{border-radius:12px;overflow:hidden;background:var(--deep)}
 .app .art svg{display:block;width:100%;height:auto}
+/* demo clips on the two app cards: a still picture until the clip is on screen, then a muted loop.
+   With reduced motion they stay still until Play is pressed. */
+.app .art.clip{position:relative;aspect-ratio:16/9}
+.app .art video{display:block;width:100%;height:100%;object-fit:cover}
+.clipbtn{position:absolute;right:10px;bottom:10px;min-height:32px;padding:0 14px;border:0;border-radius:999px;background:var(--deep);color:var(--ink);font:600 14px "Hanken Grotesk","Hanken Grotesk Fallback",sans-serif;cursor:pointer}
+.clipbtn:hover,.clipbtn:focus-visible{background:var(--sea)}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 /* narrow cards: snug the buttons so all three stay on one line; below ~310px they wrap */
 @container (max-width:362px){.links{gap:8px}.links .btn{padding:0 14px}}
@@ -306,13 +312,12 @@ footer .elsewhere{margin:0 0 12px;font-weight:600}
         <h2>Three things I built after hours</h2>
         <div class="appgrid">
           <article class="app">
-            <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 400 170">
-                <ellipse cx="200" cy="96" rx="180" ry="64" fill="#0e3b2c" stroke="#8fd3ff" stroke-width="2"/>
-                <g transform="translate(130 70) rotate(-8)"><rect width="52" height="72" rx="6" fill="#fff"/><text x="9" y="26" font-size="22" font-weight="700" fill="#0a2540" font-family="Hanken Grotesk">A</text><text x="10" y="50" font-size="22" fill="#ff5c8a">&#9829;</text></g>
-                <g transform="translate(176 66) rotate(6)"><rect width="52" height="72" rx="6" fill="#fff"/><text x="9" y="26" font-size="22" font-weight="700" fill="#0a2540" font-family="Hanken Grotesk">K</text><text x="10" y="50" font-size="22" fill="#0a2540">&#9824;</text></g>
-                <g fill="none" stroke-width="5"><circle cx="270" cy="118" r="16" stroke="#ff5c8a"/><circle cx="296" cy="110" r="16" stroke="#8fd3ff"/><circle cx="104" cy="120" r="16" stroke="#fff"/></g>
-              </svg>
+            <div class="art clip" data-name="Hold'em">
+              <video muted loop playsinline preload="none" width="960" height="540" poster="/clips/holdem-hand.webp" aria-hidden="true">
+                <source data-src="/clips/holdem-hand.webm" type="video/webm">
+                <source data-src="/clips/holdem-hand.mp4" type="video/mp4">
+              </video>
+              <button class="clipbtn" type="button" hidden>Play</button>
             </div>
             <div class="head"><h3>Texas Hold'em Poker</h3><span class="pill live" data-status="/status/poker"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
             <p>Multiplayer no-limit Hold'em in the browser with play chips. Public and private tables, practice bots, friends, chat and a leaderboard.</p>
@@ -329,16 +334,12 @@ footer .elsewhere{margin:0 0 12px;font-weight:600}
           </article>
 
           <article class="app">
-            <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 400 170">
-                <path d="M0 132 Q 50 116 100 132 T 200 132 T 300 132 T 400 132 V170 H0Z" fill="#164a74"/>
-                <path d="M0 146 Q 50 130 100 146 T 200 146 T 300 146 T 400 146 V170 H0Z" fill="#1e5d8f"/>
-                <path d="M170 132 L200 34 L230 132Z" fill="#8fd3ff"/>
-                <path d="M60 104 C 120 78, 160 96, 200 84 S 280 70, 340 100" fill="none" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/>
-                <path d="M60 104 C 120 118, 160 104, 200 112 S 290 124, 340 100" fill="none" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round" opacity=".55"/>
-                <circle cx="342" cy="99" r="9" fill="#ff5c8a"/>
-                <circle cx="56" cy="104" r="4" fill="#ff5c8a"/>
-              </svg>
+            <div class="art clip" data-name="Churn of Ages">
+              <video muted loop playsinline preload="none" width="800" height="450" poster="/clips/churn-raid.webp" aria-hidden="true">
+                <source data-src="/clips/churn-raid.webm" type="video/webm">
+                <source data-src="/clips/churn-raid.mp4" type="video/mp4">
+              </video>
+              <button class="clipbtn" type="button" hidden>Play</button>
             </div>
             <div class="head"><h3>Churn of Ages</h3><span class="pill live" data-status="/status/churn"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
             <p>A strategy game for the desktop browser based on the Samudra Manthan, the churning of the ocean. Build a deva camp, take shifts on the rope and raid the asura camp to pull ahead.</p>
@@ -600,6 +601,33 @@ footer .elsewhere{margin:0 0 12px;font-weight:600}
   ];
   document.getElementById('plist').innerHTML = projects.map(p =>
     `<div><small>${p.y}</small><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
+
+  // Demo clips on the app cards (public/clips/, see README). Nothing but the still picture loads
+  // until a card is near the screen; the clip then plays muted and loops, and pauses off screen.
+  // With reduced motion set, a clip stays still until its Play button is pressed.
+  const stillPlease = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.art.clip').forEach(box => {
+    const video = box.querySelector('video'), btn = box.querySelector('.clipbtn');
+    let wanted = !stillPlease, near = false;
+    const label = () => {
+      btn.textContent = wanted ? 'Pause' : 'Play';
+      btn.setAttribute('aria-label', `${wanted ? 'Pause' : 'Play'} the ${box.dataset.name} demo clip`);
+    };
+    const sync = () => {
+      if (wanted && near) {
+        if (!video.dataset.loaded) {
+          video.querySelectorAll('source').forEach(src => { src.src = src.dataset.src; });
+          video.dataset.loaded = '1';
+          video.load();
+        }
+        video.play().catch(() => {});
+      } else video.pause();
+    };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); }, {rootMargin: '200px'}).observe(box);
+    btn.addEventListener('click', () => { wanted = !wanted; label(); sync(); });
+    label();
+    btn.hidden = false;
+  });
 
   // Live or Down on the app cards, from the shared checker in /status/check.js (also used by the
   // /status/ page). No clear answer within 8 seconds leaves the card as it was before the check.
