@@ -111,7 +111,7 @@
       if (/^https?:/.test(it.href)) li.append(el('span', { class: 'cmdk-ext', 'aria-hidden': 'true' }, '↗'));
       list.append(li);
     });
-    status.textContent = matches.length ? (input.value.trim() ? matches.length + (matches.length === 1 ? ' result' : ' results') : '') : 'Nothing matches that.';
+    status.textContent = matches.length ? (input.value.trim() ? matches.length + (matches.length === 1 ? ' result' : ' results') : '') : 'Nothing matches that. Just keep searching.';
     mark();
   }
 
