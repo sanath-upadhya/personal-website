@@ -17,9 +17,9 @@
     const down = rows.filter((r, i) => states[i] === 'down').map(r => r.querySelector('a').textContent);
     const unknown = states.filter(s => s === 'unknown').length;
     if (down.length) return `${down.join(' and ')} ${down.length > 1 ? 'are' : 'is'} down.`;
-    if (unknown === rows.length) return "Couldn't check just now. Your connection may be offline.";
+    if (unknown === rows.length) return "Couldn't check just now. Your connection may be offline. What we've got here is a failure to communicate.";
     if (unknown) return `Everything that answered is up, and ${unknown} couldn't be checked.`;
-    return 'Everything is up.';
+    return 'Everything is up. Houston, we have no problems.';
   };
 
   const run = spoken => {

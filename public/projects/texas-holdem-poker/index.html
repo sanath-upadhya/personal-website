@@ -137,12 +137,12 @@
           </div></li>
           <li><div>
             <h3>Surviving a crash in the middle of a hand</h3>
-            <p>Every action is written to a command log before anyone sees its result. If a server dies, the other takes over its leases after about 10 seconds and <b>replays the running hand from the log</b>, so the hand carries on.</p>
+            <p>Every action is written to a command log before anyone sees its result. If a server dies, the other takes over its leases after about 10 seconds and <b>replays the running hand from the log</b>, so the hand carries on. Hands find a way.</p>
             <p>This works because the poker rules are a pure function: table state and a command go in, the new state and events come out, with no clock or database of their own. A replay gives exactly the same hand.</p>
           </div></li>
           <li><div>
             <h3>Bots that tune themselves every night</h3>
-            <p>Easy bots follow hand-strength rules. Medium and Hard estimate their chance of winning by Monte Carlo and weigh it against the pot odds, and Hard also reads which hands an opponent is likely to hold from how they've bet.</p>
+            <p>Easy bots follow hand-strength rules. Medium and Hard estimate their chance of winning by Monte Carlo and weigh it against the pot odds, and Hard also reads which hands an opponent is likely to hold from how they've bet. It's not personal, it's strictly poker.</p>
             <p>Every night one server tries 16 small changes to each difficulty's numbers, plays each over 5,000 duplicate deals against a model of how real players play, and <b>keeps a change only if it moves that difficulty toward its goal</b>: people should beat Easy, break even with Medium and lose to Hard. Admins can see each version and roll back.</p>
           </div></li>
           <li><div>

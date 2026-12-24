@@ -37,7 +37,7 @@ const N = [
   {id:'vm', g:'watch', name:'VictoriaMetrics', kind:'Metrics store · container', d:'Keeps 30 days of numbers: memory, response times, errors and more.', to:['alloy','grafana']},
   {id:'pgexp', g:'watch', name:'Database metrics', kind:'postgres-exporter · container', d:'Reads Hold\'em\'s database health (connections, size, locks) with a read-only login.', to:['pdb','alloy']},
   {id:'pgmon', g:'watch', name:'Metrics login setup', kind:'Runs once at start · container', d:'Creates that read-only database login on each start, then exits.', to:['pdb','pgexp']},
-  {id:'grafana', g:'watch', name:'Grafana', kind:'Dashboards and alerts · container', d:'Dashboards for the whole server, and the alert rules: a site down, a failed backup, memory running out. Alerts go out by email and Telegram.', to:['loki','vm','brevo','phone']},
+  {id:'grafana', g:'watch', name:'Grafana', kind:'Dashboards and alerts · container', d:'Dashboards for the whole server, and the alert rules: a site down, a failed backup, memory running out. Alerts go out by email and Telegram. A silent guardian, a watchful protector.', to:['loki','vm','brevo','phone']},
   // host
   {id:'edgetimer', g:'host', c:'host', name:'Deploy on merge', kind:'Timer, every minute', d:'Checks GitHub for new merges to this site and to server-edge. New site files go live at once; a Caddy change is checked first, then Caddy reloads without dropping anyone\'s connection.', to:['github','site','caddy']},
   {id:'holdemtimer', g:'host', c:'host', name:"Hold'em deploy helper", kind:'Timer, every minute', d:'Picks up a request from the Deploy button in Hold\'em\'s admin page and runs the newest release. The app itself can only ask, never run anything on the server.', to:['github','pdb','pweb']},
@@ -146,7 +146,9 @@ function openTour(key) {
   show();
 }
 function show() { panel.classList.add('open'); draw(); }
-function hide() { state = null; panel.classList.remove('open'); draw(); }
+// closing a box: a nod to the Marauder's Map, shown in the hint line under the paths
+const hint = document.querySelector('.hint');
+function hide() { state = null; panel.classList.remove('open'); draw(); if (hint) hint.textContent = 'Mischief managed. Follow a path above, or tap a box to light up what it connects to.'; }
 
 map.addEventListener('click', e => {
   const c = e.target.closest('.chip'); if (!c) return;
