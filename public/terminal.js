@@ -82,6 +82,8 @@
       run: () => (window.siteCalendar ? window.siteCalendar.yearLines() : ['The calendar is still loading. Try again in a moment.']),
     },
     clear: { about: 'wipe the screen', run: () => { out.textContent = ''; return null; } },
+    // the footer's sound switch (/extras/sound.js); help doesn't list it
+    sound: { about: 'turn small sounds on or off', run: (arg) => (window.siteSound ? window.siteSound.command(arg) : ['Sound is still loading. Try again in a moment.']) },
     exit: { about: 'close this (or press Esc)', run: () => { setTimeout(close, 700); return ["I'll be back."]; } },
   };
   const ALIASES = { ls: 'projects', '?': 'help', man: 'help', quit: 'exit', cv: 'resume', about: 'whoami' };
@@ -94,6 +96,14 @@
     // replies that today's calendar moment adds (/calendar/effects.js)
     const cal = window.siteCalendar && window.siteCalendar.command(cmd, arg, raw);
     if (cal) return cal;
+    if (cmd === 'vasuki') {
+      // the secret in the comment at the top of every page's source (view source to see it)
+      if (window.siteExtras) window.siteExtras.earn('source');
+      return [
+        'Hsss. Vasuki uncoils from the page source and says hello.',
+        'Only people who read the source know that word. Want to see him at work? {play churn}',
+      ];
+    }
     if (cmd === 'sudo' && /^break\s+prod/.test(arg)) {
       // the pretend outage on the status page; nothing real breaks
       const btn = document.getElementById('drill-open');
@@ -308,12 +318,12 @@
 
   window.visualViewport?.addEventListener('resize', fit);
 
-  // In a quiet visit (started by /highlights/) there's no button, footer link or ` key; the jump
-  // menu's "Open the terminal" still works.
+  // In a quiet visit (started by /highlights/) there's no corner button or footer link; the ` key
+  // (which the source note tells readers about) and the jump menu's "Open the terminal" still work.
   let quiet = false;
   try { quiet = sessionStorage.getItem('quiet') === '1'; } catch (e) { /* ignore */ }
   const typing = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-  if (!quiet) document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', (e) => {
     if ((e.key === '`' || e.key === '~') && !e.metaKey && !e.ctrlKey && !e.altKey && !typing(e.target)) {
       if (document.querySelector('dialog[open]:not(.term)')) return; // the jump menu or message box is open
       e.preventDefault();

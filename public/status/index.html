@@ -1,10 +1,27 @@
 <!DOCTYPE html>
+<!--
+    .-''''-.
+   / o    o \
+  |    __    |               Hi, you opened the source. Nice.
+   \  \__/  /
+    '.    .'                 I'm Sanath. This is Vasuki, king of
+      |  |                   the serpents and the rope the devas
+      |  '.___________       and asuras pulled to churn the ocean.
+       '.___________  '.     He stars in Churn of Ages too.
+                    )   )
+       .___________.  .'     No framework, no build step: what you
+     .'  ____________.'      see here is what I wrote. All of it:
+    (  .'                    https://github.com/sanath-upadhya/personal-website
+     '.'
+                             A secret for source readers only:
+                             press ` and type vasuki.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Status | Sanath Upadhya</title>
-<meta name="description" content="Whether Texas Hold'em Poker, Churn of Ages and sanathupadhya.com are up right now, checked live from your browser.">
+<meta name="description" content="Whether Texas Hold'em Poker, Churn of Ages and sanathupadhya.com are up right now, checked live from your browser, and the apps' last 90 days of uptime.">
 <link rel="canonical" href="https://sanathupadhya.com/status/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sanath Upadhya">
@@ -30,6 +47,7 @@
 <link rel="stylesheet" href="/projects/project.css">
 <link rel="stylesheet" href="/status/drill.css">
 <link rel="stylesheet" href="/status/status.css">
+<link rel="stylesheet" href="/status/history.css">
 </head>
 <body>
 
@@ -82,6 +100,49 @@
           <p>Last checked <time id="checked">not yet</time></p>
         </div>
         <div class="sr" role="status" id="announce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A bar per day for the last 90 days, from /status/uptime.json: counts of the server's own
+       checks of each app, written every hour on the server (scripts/uptime-history.sh in
+       server-edge; Caddy serves the file, so it isn't in this repo). /status/history.js draws it;
+       styles in /status/history.css. -->
+  <section class="sec" id="history">
+    <div class="wrap row">
+      <div class="lab">Last 90 days</div>
+      <div>
+        <h2 class="sr">Uptime over the last 90 days</h2>
+        <div class="hist">
+          <div class="happ" data-app="poker">
+            <div class="hhead"><h3>Texas Hold'em Poker</h3><p class="hpct">Loading…</p></div>
+            <div class="bars" role="img" aria-label="Texas Hold'em Poker: loading the last 90 days."></div>
+            <div class="hscale" aria-hidden="true"><span class="h-from">90 days ago</span><span>Today</span></div>
+          </div>
+          <div class="happ" data-app="churn">
+            <div class="hhead"><h3>Churn of Ages</h3><p class="hpct">Loading…</p></div>
+            <div class="bars" role="img" aria-label="Churn of Ages: loading the last 90 days."></div>
+            <div class="hscale" aria-hidden="true"><span class="h-from">90 days ago</span><span>Today</span></div>
+          </div>
+          <p class="hread" aria-hidden="true"></p>
+          <ul class="hkey" aria-label="What the bars mean">
+            <li><i class="ok" aria-hidden="true"></i>Every check passed</li>
+            <li><i class="dip" aria-hidden="true"></i>Some checks failed</li>
+            <li><i class="none" aria-hidden="true"></i>No record</li>
+          </ul>
+          <details class="hdays" hidden>
+            <summary>Daily figures</summary>
+            <div class="tw">
+              <table>
+                <caption class="sr">Share of checks that passed each day (UTC), newest first</caption>
+                <thead><tr><th scope="col">Day</th><th scope="col">Texas Hold'em Poker</th><th scope="col">Churn of Ages</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+          <p class="fine">Each bar is one day in UTC. My server checks each app's public address every 30 seconds and counts how many checks passed, so these are the server's own checks, not visits: nothing here comes from you or anyone else browsing. A short stub means there's no record for that day. Since the checks run on the same server, they can't see a problem with the network between you and it. <span class="hnote"></span></p>
+          <noscript><p class="fine">The bars need JavaScript, which is turned off.</p></noscript>
+        </div>
       </div>
     </div>
   </section>
@@ -186,6 +247,7 @@
 
 <script src="/status/check.js"></script>
 <script src="/status/status.js"></script>
+<script src="/status/history.js" defer></script>
 <script src="/cmdk.js" defer></script>
 <script src="/terminal.js" defer></script>
 <script src="/extras/extras.js" defer></script>

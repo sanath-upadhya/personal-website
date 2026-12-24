@@ -24,6 +24,8 @@
   const clock = dlg.querySelector('.dr-clock');
   const graph = dlg.querySelector('.dr-graph');
   const pm = dlg.querySelector('.dr-pm');
+  // small sounds, only if the visitor turned sound on (/extras/sound.js)
+  const snd = (n) => window.siteSound && window.siteSound.play(n);
   let t0 = 0, penalty = 0, wrong = 0, tick = 0, run = 0, timers = [], fixed = false;
 
   const PEOPLE = {
@@ -54,6 +56,7 @@
     const p = document.createElement('p'); p.textContent = text;
     li.append(h, r, p);
     log.append(li); scroll();
+    snd('chat');
   }
   function scroll() {
     // the newest message, the choices or the postmortem, whichever is last on screen
@@ -67,7 +70,7 @@
       options.forEach(([label, key]) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'dr-pick'; b.textContent = label;
-        b.addEventListener('click', () => { picks.innerHTML = ''; resolve(key); });
+        b.addEventListener('click', () => { snd('ack'); picks.innerHTML = ''; resolve(key); });
         picks.append(b);
       });
       picks.querySelector('button').focus({ preventScroll: true });
@@ -77,6 +80,7 @@
   function setAlert(state, word) { alertEl.dataset.state = state; stateEl.textContent = word; }
   async function oops(...lines) {
     wrong += 1; penalty += 30;
+    snd('wrong');
     for (const [who, text] of lines) await msg(who, text);
     await msg('bot', 'Drill note: that cost 30 pretend seconds.', 400);
   }
@@ -92,11 +96,13 @@
     clock.textContent = '0:00';
     setAlert('firing', 'Firing');
     alertEl.classList.remove('in'); void alertEl.offsetWidth; alertEl.classList.add('in');
+    snd('alert');
     const ack = dlg.querySelector('.dr-ack');
     ack.hidden = false; ack.focus({ preventScroll: true });
     await new Promise((r) => { ack.onclick = r; });
     if (me !== run) return;
     ack.hidden = true;
+    snd('ack');
     setAlert('acked', 'Acknowledged');
     await msg('bot', 'Page acknowledged. Opening #raids-drill.', 400);
     await msg('nandi', 'Two players say their raid has said "Marching…" for five minutes.');
@@ -134,6 +140,7 @@
     graph.classList.add('fixed');
     await msg('bot', 'Rollback done. Raids waiting: back to normal.', 500);
     setAlert('resolved', 'Resolved');
+    snd('fixed');
     await msg('nandi', 'Players say raids are marching again.');
     await msg('asura', 'Finally. Prepare to be raided.');
     if (me !== run) return;

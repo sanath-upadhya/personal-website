@@ -53,7 +53,7 @@ The web page is written by hand, so make the same text change in `public/resume/
 
 The small "Just the highlights" link under the buttons at the top of the home page opens `public/highlights/index.html` (served as `/highlights/`, also in the Cmd+K menu): a calm summary for recruiters that fits on one laptop screen, with the role, experience, education, resume buttons, four lines on Goldman Sachs work, the three apps, the stack and earlier roles. Nothing on it moves. The facts come from the home page and `/resume/`, so when one of those changes, change this page too. Like the resume page, it has no phone number or email.
 
-Opening it starts a quiet visit (`public/highlights/highlights.js`, sessionStorage key `quiet`): until the visitor presses "See the full site" or closes the tab, every page leaves out the hidden extras and the calendar touches (`extras/extras.js` returns early), the terminal's corner button, footer link and backtick key (`terminal.js`), and the Jump to button (`cmdk.js`; Cmd+K still works). The not-found page's raid and the status page's fire drill are part of those pages, so they stay. Nothing is sent anywhere.
+Opening it starts a quiet visit (`public/highlights/highlights.js`, sessionStorage key `quiet`): until the visitor presses "See the full site" or closes the tab, every page leaves out the hidden extras and the calendar touches (`extras/extras.js` returns early), the terminal's corner button and footer link (`terminal.js`; the backtick key still opens it, as the source note promises), and the Jump to button (`cmdk.js`; Cmd+K still works). The not-found page's raid and the status page's fire drill are part of those pages, so they stay. Nothing is sent anywhere.
 
 ## Search engines
 
@@ -95,7 +95,9 @@ The Hold'em and Churn of Ages cards show Live or Down from a check the page make
 
 `public/status/index.html` (served as `/status/`, linked from the footers' small print) shows Up, Down or Couldn't check for Hold'em, Churn of Ages and this site, with the time of the last check. The visitor's browser checks when the page opens, every minute while the tab is on screen, and on "Check again". It uses the same checker as the card dots, `public/status/check.js`: the apps through `/status/poker` and `/status/churn`, and the site itself with a fresh request for `/robots.txt`. "Couldn't check" (no clear answer in 8 seconds) is never shown as Down, since it's usually the visitor's own connection.
 
-`/status/poker` and `/status/churn` are Caddy routes in `server-edge`, not files, so don't add files with those names here. To add an app, add its route in `caddy/sites/personal-site.caddy` there, then a row here and a `data-status` on its card.
+Under the live checks, **Last 90 days** shows a bar per day (UTC) for each app: pink when every check that day passed, amber when some failed, a short stub when there's no record. Pointing at or tapping a bar shows that day's figures, each chart has a text summary for screen readers, and "Daily figures" opens a table of every day. The numbers come from `/status/uptime.json`, which the server writes every hour from its own checks of each app (every 30 seconds), so nothing comes from visitors (`scripts/uptime-history.sh` and its README section "Uptime history" in `server-edge`). `public/status/history.js` draws it and `history.css` styles it. Before the server's first count the file isn't there, and the page says the bars will fill in soon.
+
+`/status/poker`, `/status/churn` and `/status/uptime.json` are Caddy routes in `server-edge`, not files, so don't add files with those names here. To add an app, add its route in `caddy/sites/personal-site.caddy` there, then a row here and a `data-status` on its card.
 
 ## Link check
 
@@ -141,7 +143,15 @@ Six small games. Four are in `public/extras/main.js`; the not-found page's raid 
 - **Hold the camp:** a 30-second asura raid on the not-found page, `public/extras/raid.js` and `raid.css`, loaded by `public/404.html`, whose `<section data-raid>` holds the board (the stylesheet is in its `<head>`, so nothing moves when the script arrives). Strike a side with the arrow keys, WASD or a tap when an asura crosses the dotted ring; green ones take two hits. Winning earns "Held the camp" and shows "You shall not pass.", movie line 15 (the terminal's `rm` reply has it too). The best score is kept in localStorage key `extras-raid`. It pauses when the tab is hidden or a box such as the jump menu opens.
 - **Fire drill:** a pretend outage on the status page, `public/status/drill.js` and `drill.css`, with its markup in `<section id="fire-drill">` and `<dialog id="drill">` in `public/status/index.html`. "Break production" fires a mock alert, a pretend on-call chat and two choices, then a blameless postmortem, and earns "Put out the fire" when the box closes. Every reply is fixed text in the script: it calls no server or model and shows no real figures. The jump menu ("Break production (drill)") and the terminal (`sudo break production`) lead to it.
 
+- **Read the source:** every page's source opens with a comment (right after `<!DOCTYPE html>`) where Vasuki, drawn in plain ASCII text, says hello, links this repo and tells source readers to type `vasuki` in the terminal. The terminal (`extra()` in `public/terminal.js`) answers it, though `help` doesn't list it, and awards "Read the source". `design/check-footers.py` keeps the comment the same on every page, the status page included; change it in `public/index.html` and paste it into the rest. Keep it ASCII with no double hyphens, which would end or break an HTML comment.
+
 The footer line (`<p class="eggs" data-extras hidden>`) is part of the shared footer, so `design/check-footers.py` keeps it the same on every page; it stays hidden without JavaScript.
+
+### Sound
+
+Sound is off for every visitor until they turn it on. `public/extras/sound.js` adds a Sound switch (a toggle button with `aria-pressed`) to the end of that footer line, so the switch needs no change to the shared footer and, like the line, doesn't exist without JavaScript. The terminal's `sound`, `sound on` and `sound off` do the same. The choice is kept only in the visitor's browser (localStorage key `extras-sound`).
+
+Every sound is made in the browser with the Web Audio API, so there are no audio files to download and the content policy needs no change. Even with sound on, a page stays silent until the visitor presses, taps or types something on it, so an achievement earned just by opening a page makes no sound. `/extras/extras.js` loads `sound.js` just before `main.js`. Other scripts ask for a sound with `window.siteSound.play('name')`, which does nothing while sound is off; the names and what each is for are in `SOUNDS` in `sound.js`. Today they cover achievements, movie lines, Perfectly balanced, churning the ocean, Hold the camp, the fire drill and the calendar's kites, dahi handi, Deepavali lamps and Holi colour.
 
 ## Calendar
 

@@ -11,6 +11,10 @@
    5. Hold the camp, a 30-second raid on the not-found page, and 6. the fire drill, a pretend
       outage on the status page. Each has its own file (/extras/raid.js, /status/drill.js) and
       awards its achievement through window.siteExtras.earn().
+   7. Read the source. The comment at the top of every page's source (Vasuki, drawn in text)
+      tells source readers to type vasuki in the terminal; /terminal.js awards "Read the source".
+
+   Sounds come from /extras/sound.js, and play only for visitors who turn on its footer switch.
 
    Progress is kept only in this browser (localStorage, key "extras"). Nothing is sent anywhere.
    Every page has <script src="/extras/extras.js" defer></script>, a small loader that starts
@@ -58,6 +62,7 @@
     ['snap', 'Snapped half the site', 'Pressed Perfectly balanced'],
     ['raid', 'Held the camp', 'Won the raid on the not-found page'],
     ['drill', 'Put out the fire', 'Fixed the pretend outage on the status page'],
+    ['source', 'Read the source', 'Found Vasuki in the page source and typed his name'],
     // from the calendar (/calendar/effects.js), on their own days
     ['kite', 'Kite cutter', "Cut a kite's string on Makar Sankranti"],
     ['pot', 'Pot breaker', 'Broke the dahi handi on Janmashtami'],
@@ -105,6 +110,8 @@
   const descGot = el('span', { id: 'x-ml-got', class: 'x-sr' }, 'Movie line, collected.');
   document.body.append(say, toasts, desc, descGot);
   const speak = (t) => { say.textContent = ''; setTimeout(() => { say.textContent = t; }, 50); };
+  // a small sound, only if the visitor turned sound on (/extras/sound.js)
+  const snd = (n) => window.siteSound && window.siteSound.play(n);
 
   /* ---------- achievements ---------- */
   function toast(a, link) {
@@ -130,6 +137,7 @@
     st.ach.push(id);
     save();
     toast(a, id === 'buff' ? ['Roll the credits', '/credits/'] : null);
+    snd('achieve');
     count();
   }
   // other scripts can award one too: window.siteExtras.earn('terminal')
@@ -222,6 +230,7 @@
     document.querySelectorAll('.x-ml[data-ml="' + id + '"]').forEach((b) => { b.classList.add('x-got'); b.setAttribute('aria-describedby', 'x-ml-got'); });
     const fresh = !st.lines.includes(id);
     if (fresh) { st.lines.push(id); save(); }
+    snd(fresh ? 'line' : 'again');
     const n = st.lines.length;
     if (near) {
       const tag = el('span', { class: 'x-film', 'aria-hidden': 'true' }, l[2].split(',')[0].replace(/^the /, ''));
@@ -304,7 +313,7 @@
     art.append(wrap, knot);
     const rings = wrap.querySelector('.x-rings'), coil = wrap.querySelector('.x-coil'), arc = wrap.querySelector('.x-arc'), turns = wrap.querySelector('.x-turns');
     const GOAL = Math.PI * 6;
-    let net = 0, done = false, lastA = null, grabbing = false, holdT = null, start = null, wasPlaying = false, outT = null;
+    let net = 0, turned = 0, done = false, lastA = null, grabbing = false, holdT = null, start = null, wasPlaying = false, outT = null;
 
     function show() {
       if (art.classList.contains('x-on')) return;
@@ -327,7 +336,10 @@
         coil.setAttribute('transform', 'translate(' + ((net * 14) % 18).toFixed(1) + ' ' + ((net * 4) % 18).toFixed(1) + ')');
       }
       arc.setAttribute('stroke-dashoffset', (56.5 * (1 - p)).toFixed(1));
-      turns.textContent = Math.min(3, Math.floor(Math.abs(net) / (Math.PI * 2) + 1e-6)) + ' of 3 turns';
+      const n = Math.min(3, Math.floor(Math.abs(net) / (Math.PI * 2) + 1e-6));
+      turns.textContent = n + ' of 3 turns';
+      if (n > turned && n < 3) snd('stir');
+      turned = n;
       if (p >= 1 && !done) win();
     }
     function win() {
@@ -335,6 +347,7 @@
       art.classList.remove('x-grab');
       art.classList.add('x-done');
       speak('Amrita! You churned the ocean.');
+      snd('amrita');
       earn('churn');
       outT = setTimeout(hide, 8000);
     }
@@ -436,6 +449,7 @@
     gone = { list: half, opener };
     bar.classList.add('x-show');
     bar.querySelector('button').focus();
+    snd('snap');
     earn('snap');
     if (reduce) {
       barText.textContent = 'Half the page is resting. Back in 3 seconds.';
@@ -481,6 +495,7 @@
     if (!gone) return;
     const g = gone;
     gone = null;
+    snd('back');
     barText.textContent = 'Perfectly balanced, as all things should be.';
     g.list.forEach((n) => { n.classList.remove('x-dusting', 'x-rest'); n.classList.add(reduce ? 'x-still' : 'x-reform'); });
     setTimeout(() => {
