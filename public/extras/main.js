@@ -13,6 +13,9 @@
       awards its achievement through window.siteExtras.earn().
    7. Read the source. The comment at the top of every page's source (Vasuki, drawn in text)
       tells source readers to type vasuki in the terminal; /terminal.js awards "Read the source".
+   8. Svarbhanu, the final boss. Earning every achievement in ACH unlocks a fight against him
+      (/extras/boss.js and boss.css, loaded only when someone presses "Face Svarbhanu"), and
+      beating him fills in the line after the credits on /credits/.
 
    Sounds come from /extras/sound.js, and play only for visitors who turn on its footer switch.
 
@@ -114,12 +117,19 @@
   const snd = (n) => window.siteSound && window.siteSound.play(n);
 
   /* ---------- achievements ---------- */
-  function toast(a, link) {
+  // link is [words, address], or [words, function] for a button; head replaces "Achievement unlocked"
+  function toast(a, link, head) {
     const t = el('div', { class: 'x-toast' });
     t.innerHTML = '<span class="x-medal">' + CUP + '</span><div class="x-txt"><div class="x-t1">Achievement unlocked</div><div class="x-t2"></div><div class="x-t3"></div></div><button class="x-close" type="button" aria-label="Dismiss">' + CROSS + '</button>';
+    if (head) t.querySelector('.x-t1').textContent = head;
     t.querySelector('.x-t2').textContent = a[1];
     const t3 = t.querySelector('.x-t3');
-    if (link) t3.append(el('a', { href: link[1] }, link[0])); else t3.textContent = a[2];
+    if (link && typeof link[1] === 'function') {
+      t3.append(a[2] + ' ');
+      const b = el('button', { type: 'button', class: 'x-go' }, link[0]);
+      b.addEventListener('click', () => { close(); link[1](); });
+      t3.append(b);
+    } else if (link) t3.append(el('a', { href: link[1] }, link[0])); else t3.textContent = a[2];
     let left = link ? 9000 : 5000, last = Date.now(), held = false;
     const tick = setInterval(() => { if (!held) left -= Date.now() - last; last = Date.now(); if (left <= 0) close(); }, 250);
     function close() { clearInterval(tick); t.remove(); }
@@ -129,7 +139,7 @@
     t.addEventListener('focusout', () => { held = false; });
     t.querySelector('.x-close').addEventListener('click', close);
     toasts.append(t);
-    speak('Achievement unlocked: ' + a[1] + '.');
+    speak((head || 'Achievement unlocked') + ': ' + a[1] + '.');
   }
   function earn(id) {
     const a = ACH.find((x) => x[0] === id);
@@ -139,6 +149,7 @@
     toast(a, id === 'buff' ? ['Roll the credits', '/credits/'] : null);
     snd('achieve');
     count();
+    if (allDone()) toast(['boss', 'Svarbhanu has come for the amrita', 'Every achievement earned.'], ['Face him', () => openBoss()], 'Final boss unlocked');
   }
   // other scripts can award one too: window.siteExtras.earn('terminal')
   window.siteExtras = { earn };
@@ -163,7 +174,7 @@
     shelf.querySelector('.x-reset').addEventListener('click', () => {
       st = { lines: [], ach: [], pages: [] };
       save();
-      try { localStorage.removeItem('extras-raid'); } catch (e) { /* ignore */ }
+      try { localStorage.removeItem('extras-raid'); localStorage.removeItem(BOSS); } catch (e) { /* ignore */ }
       document.querySelectorAll('.x-ml.x-got').forEach((b) => { b.classList.remove('x-got'); b.setAttribute('aria-describedby', 'x-ml-desc'); });
       count();
       speak('Progress cleared.');
@@ -173,6 +184,7 @@
   function fillShelf() {
     shelfSum.textContent = st.lines.length + ' of ' + LINES.length + ' movie lines found · ' + st.ach.length + ' of ' + ACH.length + ' achievements';
     shelfList.innerHTML = '';
+    shelf.querySelectorAll('.x-boss').forEach((p) => p.remove());
     for (const a of ACH) {
       const got = st.ach.includes(a[0]);
       const li = el('li', got ? { class: 'x-on' } : {});
@@ -188,8 +200,18 @@
     } else {
       shelfMore.textContent = 'Movie lines are hidden in the words on every page. Press one when you spot it.';
     }
+    if (allDone()) {
+      const p = el('p', { class: 'x-boss' });
+      const b = el('button', { type: 'button' }, bossBest() ? 'Fight Svarbhanu again' : 'Face Svarbhanu, the final boss');
+      b.addEventListener('click', () => openBoss(shelfFrom));
+      p.append(b);
+      if (bossBest()) p.append(' Your best: ' + clock(bossBest()) + '.');
+      shelfMore.before(p);
+    }
   }
+  let shelfFrom = null;
   function openShelf(from) {
+    shelfFrom = from;
     if (!shelf) buildShelf();
     fillShelf();
     shelf.showModal();
@@ -506,8 +528,67 @@
   }
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && gone) restore(); });
 
+  /* ---------- 7. Svarbhanu, the final boss ---------- */
+  const BOSS = 'extras-boss';
+  const allDone = () => ACH.every((a) => st.ach.includes(a[0]));
+  const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  function bossBest() {
+    try { const v = JSON.parse(localStorage.getItem(BOSS)); return v && v.best > 0 ? v.best : 0; } catch (e) { return 0; }
+  }
+  // the fight's script and styles arrive only now, so no page pays for them before it's unlocked
+  let bossLoad = null;
+  function openBoss(from) {
+    if (!allDone()) return;
+    const back = from || document.activeElement;
+    if (shelf && shelf.open) shelf.close();
+    if (!bossLoad) {
+      const wait = (n) => new Promise((res, rej) => { n.addEventListener('load', res); n.addEventListener('error', rej); });
+      const files = ['/extras/raid.css', '/extras/boss.css'].map((href) => {
+        const have = document.querySelector('link[href="' + href + '"]');
+        if (have) return Promise.resolve();
+        const l = el('link', { rel: 'stylesheet', href });
+        document.head.append(l);
+        return wait(l);
+      });
+      const s = el('script', { src: '/extras/boss.js' });
+      document.body.append(s);
+      files.push(wait(s));
+      bossLoad = Promise.all(files).catch((e) => { bossLoad = null; throw e; });
+    }
+    bossLoad.then(() => window.siteBoss.open(back)).catch(() => speak('The fight didn’t load. Try again in a moment.'));
+  }
+  document.addEventListener('extras:boss', count);
+  window.siteExtras.boss = openBoss;
+  // the line after the credits on /credits/
+  function bossLine() {
+    const box = document.getElementById('credits-boss');
+    if (!box) return;
+    const li = el('li'), best = bossBest(), n = ACH.filter((a) => st.ach.includes(a[0])).length;
+    if (best) {
+      li.className = 'x-on';
+      li.append(el('q', {}, 'The amrita is safe.'));
+      const s = el('span', {}, 'Svarbhanu, the final boss from Churn of Ages · beaten in ' + clock(best) + ' ');
+      const b = el('button', { type: 'button', class: 'x-go' }, 'Fight again');
+      b.addEventListener('click', () => openBoss(() => document.querySelector('#credits-boss .x-go')));
+      s.append(b);
+      li.append(s);
+    } else if (allDone()) {
+      li.append(el('q', {}, 'Svarbhanu is waiting.'));
+      const s = el('span', {}, 'You’ve earned every achievement. ');
+      const b = el('button', { type: 'button', class: 'x-go' }, 'Face Svarbhanu');
+      b.addEventListener('click', () => openBoss(() => document.querySelector('#credits-boss .x-go')));
+      s.append(b);
+      li.append(s);
+    } else {
+      li.append(el('q', {}, 'Not unlocked yet'));
+      li.append(el('span', {}, 'Hint: Earn every achievement (' + n + ' of ' + ACH.length + ' so far).'));
+    }
+    box.replaceChildren(li);
+  }
+
   /* ---------- /credits/ ---------- */
   function credits() {
+    bossLine();
     const list = document.getElementById('credits-list');
     if (!list) return;
     const n = st.lines.length, all = n >= LINES.length;
