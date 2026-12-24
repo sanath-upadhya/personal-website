@@ -127,8 +127,11 @@
       if (m[1]) {
         frag.append(el('a', { href: m[2] }, m[1]));
       } else {
-        const b = el('button', { type: 'button', class: 'term-run' }, m[3]);
-        b.addEventListener('click', () => run(m[3]));
+        // keep the command in its own const: m is reused by the loop and is null by the time
+        // anyone taps, so reading m[3] inside the listener threw and nothing ran
+        const cmd = m[3];
+        const b = el('button', { type: 'button', class: 'term-run' }, cmd);
+        b.addEventListener('click', () => run(cmd));
         frag.append(b);
       }
       last = re.lastIndex;
