@@ -82,6 +82,8 @@
       run: () => (window.siteCalendar ? window.siteCalendar.yearLines() : ['The calendar is still loading. Try again in a moment.']),
     },
     clear: { about: 'wipe the screen', run: () => { out.textContent = ''; return null; } },
+    // the footer's sound switch (/extras/sound.js); help doesn't list it
+    sound: { about: 'turn small sounds on or off', run: (arg) => (window.siteSound ? window.siteSound.command(arg) : ['Sound is still loading. Try again in a moment.']) },
     exit: { about: 'close this (or press Esc)', run: () => { setTimeout(close, 700); return ["I'll be back."]; } },
   };
   const ALIASES = { ls: 'projects', '?': 'help', man: 'help', quit: 'exit', cv: 'resume', about: 'whoami' };
