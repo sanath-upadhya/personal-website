@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | Sanath Upadhya</title>
+<meta name="description" content="How sanathupadhya.com works with a keyboard, screen readers, reduced motion and zoom, what isn't there yet, and how to tell Sanath Upadhya about a problem.">
+<link rel="canonical" href="https://sanathupadhya.com/accessibility/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/accessibility/">
+<meta property="og:title" content="Accessibility | Sanath Upadhya">
+<meta property="og:description" content="How sanathupadhya.com works with a keyboard, screen readers, reduced motion and zoom, and how to report a problem.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Shares the project pages' stylesheet: same colours, font and layout as the home page.
+     Keep what this page says true: if a change to the site adds or removes one of these
+     features, update the matching line here. -->
+<link rel="stylesheet" href="/projects/project.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/">Hold'em</a>
+      <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Accessibility</div>
+      <div>
+        <h1>Accessibility</h1>
+        <p class="lede">I want everyone to be able to read this site and use its links, whatever device or assistive technology they use. Here's what works today, what doesn't yet, and how to tell me about a problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">What works</div>
+      <div>
+        <h2>Ways to use the site</h2>
+        <div class="stack">
+          <div><b>Keyboard</b><span>Every link and button can be reached with Tab and opened with Enter, in the order you see them on the page. The one you're on gets a thick outline.</span></div>
+          <div><b>Screen readers</b><span>Each page has one main heading, sections in order under it, and labelled regions for the menu and the main content, so you can move by heading or by region. Pictures that carry information have a text description, decorative ones are hidden, and links that open a new tab say so. The resume PDF is tagged for screen readers too.</span></div>
+          <div><b>Reduced motion</b><span>If your device is set to reduce motion, the moving dots in the picture at the top of the home page stay still, nothing else pulses, and the page doesn't scroll smoothly when you jump to a section.</span></div>
+          <div><b>Colour and contrast</b><span>All text is at least 5.2 to 1 against its background, above the 4.5 to 1 that WCAG level AA asks for, and the focus outline stands out from the colour behind it.</span></div>
+          <div><b>Zoom and small screens</b><span>The pages don't block zooming, and the layout rearranges itself for narrow screens down to 320 pixels wide, so text zoomed to 200% doesn't run off the side.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">The standard</div>
+      <div>
+        <h2>What I aim for</h2>
+        <div class="body">
+          <p>I aim to meet the <b>Web Content Accessibility Guidelines (WCAG) 2.2 at level AA</b>. I check each change with Lighthouse's accessibility audit and by going through the pages with only a keyboard. The site hasn't had a formal audit, so I don't claim full conformance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">Not there yet</div>
+      <div>
+        <h2>Known gaps</h2>
+        <div class="stack">
+          <div><b>Without JavaScript</b><span>A small script fills in the home page's work highlights, experience timeline, earlier projects and tools, so with JavaScript turned off those parts are empty. Everything else on the site works without it.</span></div>
+          <div><b>Small labels</b><span>The words inside the picture at the top of the home page get small on phones. Zooming in makes them readable, and screen readers get the same picture as a sentence.</span></div>
+          <div><b>Diagrams on phones</b><span>The diagrams on the project pages keep a readable size on narrow screens, so you scroll them sideways rather than the page shrinking them.</span></div>
+          <div><b>The apps</b><span>This page covers this site. Texas Hold'em Poker and Churn of Ages are separate apps with their own pages, and this page doesn't speak for them.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab" style="color:inherit">Contact</div>
+    <div>
+      <h2>Something not working?</h2>
+      <p>Tell me which page and what happened, and I'll fix it. A GitHub issue is easiest for me to track, and a message on LinkedIn or X works too.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/sanath-upadhya/personal-website/issues">Open a GitHub issue</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/">Home</a>
+      </div>
+      <small>sanathupadhya.com, New York · Last reviewed December 2026</small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
