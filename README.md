@@ -7,13 +7,13 @@ My personal website: static pages, no build step.
 
 ## Publish a change
 
-On the server:
+Merge the pull request. Within about a minute the server fast-forwards `/opt/personal-website` to `main`, and Caddy serves the new files at once; nothing needs restarting. A timer in `server-edge` does this (its README's "Deploy on merge" section has the setup, what to do when a deploy fails, and how to pause it):
 
 ```bash
-cd /opt/personal-website && git pull
+journalctl -u server-edge-deploy -n 20   # on the server: what went live, or why not
 ```
 
-Caddy serves the new files at once; nothing needs restarting.
+To publish by hand instead, on the server: `cd /opt/personal-website && sudo git pull`. Keep the checkout on `main` with no local edits, or the automatic deploy stops and says so in that log.
 
 ## First time on the server
 
