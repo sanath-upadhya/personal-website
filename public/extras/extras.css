@@ -1,0 +1,100 @@
+/* Hidden extras (see /extras/extras.js, which adds this stylesheet itself). Colours fall back to
+   the site's own values, since every page sets --sea, --deep, --sky, --pink, --soft and --line. */
+.x-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* the footer line: "Hidden extras: …" and the Perfectly balanced button */
+footer .eggs{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:14px 0 0;font-size:14px}
+footer .eggs[hidden]{display:none}
+footer .eggs button{font:inherit;font-size:14px;font-weight:700;color:var(--deep,#071a2e);cursor:pointer;min-height:44px}
+footer .eggs .eggs-shelf{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+footer .eggs .eggs-snap{display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:1.5px dashed var(--deep,#071a2e);border-radius:999px;background:none}
+footer .eggs .eggs-snap:hover{background:var(--deep,#071a2e);color:var(--pink,#ff5c8a);border-style:solid}
+footer .eggs button:focus-visible{outline:3px solid var(--deep,#071a2e);outline-offset:3px;border-radius:6px}
+
+/* 1. movie lines: plain text until you point at one */
+.x-ml{cursor:pointer;border-radius:3px;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .2s}
+.x-ml:hover,.x-ml:focus-visible{text-decoration-color:var(--sky,#8fd3ff)}
+.x-ml:focus-visible{outline:2px solid var(--pink,#ff5c8a);outline-offset:2px}
+.x-ml.x-got{text-decoration-color:var(--pink,#ff5c8a)}
+.x-film{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;line-height:1.5;background:var(--pink,#ff5c8a);color:var(--deep,#071a2e);border-radius:999px;padding:0 10px;vertical-align:1px;white-space:nowrap}
+
+/* 2. achievement pop-ups and the shelf */
+.x-toasts{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:10px;width:min(400px,calc(100vw - 32px))}
+@media(max-width:640px){.x-toasts{left:12px;right:12px;bottom:72px;width:auto}}
+.x-toast{display:flex;align-items:center;gap:12px;background:var(--deep,#071a2e);color:#fff;border:1.5px solid #ffc857;border-radius:18px;padding:10px 6px 10px 12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.x-medal{flex:none;width:44px;height:44px;border-radius:50%;background:#ffc857;color:var(--deep,#071a2e);display:grid;place-items:center}
+.x-txt{flex:1}
+.x-t1{font-size:13px;font-weight:700;color:#ffc857}
+.x-t2{font-size:17px;font-weight:600;line-height:1.25}
+.x-t3{font-size:14px;color:var(--soft,#b9cde0)}
+.x-t3 a{color:#fff;font-weight:600}
+.x-close{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--soft,#b9cde0);cursor:pointer;display:grid;place-items:center}
+.x-close:hover{background:var(--line,#1f4366);color:#fff}
+.x-toast :focus-visible,.x-shelf :focus-visible{outline:3px solid var(--pink,#ff5c8a);outline-offset:2px}
+.x-shelf{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:24px;padding:clamp(20px,4vw,30px);background:var(--sea,#0a2540);color:#fff;box-shadow:0 24px 60px rgba(7,26,46,.5)}
+.x-shelf::backdrop{background:rgba(7,26,46,.62)}
+.x-shelf .x-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.x-shelf h2{font-size:clamp(26px,5vw,32px);font-weight:300;line-height:1.1;margin:0 0 4px}
+.x-shelf .x-close{background:var(--line,#1f4366);color:#fff}
+.x-sum{margin:0;color:var(--soft,#b9cde0);font-size:15px}
+.x-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.x-list li{display:flex;gap:12px;align-items:center;border:1px solid var(--line,#1f4366);border-radius:14px;padding:8px 10px}
+.x-list .x-medal{width:36px;height:36px;background:var(--line,#1f4366);color:var(--soft,#b9cde0)}
+.x-list .x-on .x-medal{background:#ffc857;color:var(--deep,#071a2e)}
+.x-list b{display:block;font-weight:600;font-size:15px;line-height:1.25;color:var(--soft,#b9cde0)}
+.x-list .x-on b{color:#fff}
+.x-list span{display:block;font-size:13px;color:var(--soft,#b9cde0)}
+.x-more{margin:14px 0 0;font-size:15px;color:var(--soft,#b9cde0)}
+.x-more a{color:#fff;font-weight:600}
+.x-fine{margin:10px 0 0;font-size:14px;color:var(--soft,#b9cde0)}
+.x-reset{font:inherit;font-size:14px;background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:10px 2px;min-height:44px}
+
+/* 3. churn the ocean, over the Churn of Ages clip */
+.x-sea{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.x-churn{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.x-on .x-churn{opacity:1;visibility:visible;transition:opacity .3s}
+.x-churn>svg{display:block;width:100%;height:100%}
+.x-grab{cursor:grabbing}
+@media(hover:hover) and (pointer:fine){.x-sea{cursor:grab}}
+.x-knot{position:absolute;left:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(7,26,46,.55);color:var(--soft,#b9cde0);display:grid;place-items:center;cursor:pointer;opacity:.6}
+.x-knot:hover,.x-knot:focus-visible{opacity:1;color:#fff;background:var(--deep,#071a2e)}
+.x-meter{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(7,26,46,.75);color:#fff;border-radius:999px;padding:4px 12px 4px 6px;font-size:14px;font-weight:600}
+.x-stir{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(7,26,46,.8);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600;color:#ffc857;white-space:nowrap;opacity:0;transition:opacity .2s}
+.x-grab .x-stir{opacity:1}
+.x-won{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 8px;background:linear-gradient(transparent,rgba(7,26,46,.92) 40%);text-align:center;display:none}
+.x-done .x-won{display:block}
+.x-done .x-stir{display:none}
+.x-won b{display:block;color:#ffc857;font-size:18px}
+.x-back{font:inherit;font-size:15px;margin-top:2px;background:none;border:0;color:var(--sky,#8fd3ff);text-decoration:underline;cursor:pointer;min-height:40px}
+.x-pot{opacity:0;transform:translateY(60px);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.x-done .x-pot{opacity:1;transform:none}
+.x-glow{opacity:0;transition:opacity 1s .3s}
+.x-done .x-glow{opacity:1}
+@media(prefers-reduced-motion:reduce){.x-pot{transform:none;transition:opacity .4s}.x-churn{transition:none}}
+
+/* 4. perfectly balanced: a sweep hides each piece from left to right while dust leaves its edge */
+.x-dusting{-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 55%);mask-image:linear-gradient(90deg,transparent 45%,#000 55%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:x-sweep 1.4s linear var(--x-d,0s) forwards}
+@keyframes x-sweep{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.x-reform{animation:x-back 1.2s ease-out both}
+@keyframes x-back{from{opacity:0;filter:blur(6px);transform:translateX(16px)}to{opacity:1;filter:none;transform:none}}
+.x-rest{opacity:.08}
+.x-still{transition:opacity .3s}
+.x-dust{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:35}
+.x-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:12px;background:var(--deep,#071a2e);color:#fff;border:1.5px solid var(--pink,#ff5c8a);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 12px 30px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 24px)}
+.x-bar.x-show{display:flex}
+.x-bar span{font-weight:600;font-size:15px}
+.x-bar button{flex:none;font:inherit;font-size:15px;min-height:44px;border-radius:999px;border:0;background:var(--pink,#ff5c8a);color:var(--deep,#071a2e);font-weight:700;padding:0 16px;cursor:pointer}
+.x-bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* /credits/ */
+.x-credits{list-style:none;margin:0;padding:0;counter-reset:c}
+.x-credits li{padding:14px 0;border-top:1px solid var(--line,#1f4366)}
+.x-credits q{display:block;font-size:clamp(19px,2.4vw,23px);font-weight:300;line-height:1.3;color:#fff}
+.x-credits li:not(.x-on) q{color:var(--soft,#b9cde0)}
+.x-credits span{display:block;font-size:15px;color:var(--soft,#b9cde0);margin-top:2px}
+.x-credits span a{color:var(--sky,#8fd3ff)}
+.x-end{margin-top:28px;color:var(--soft,#b9cde0);font-size:15px}
+/* the home page sizes every svg in a card's .art to its width; these keep their own sizes */
+.app .art .x-churn>svg{width:100%;height:100%}
+.app .art .x-meter svg{width:24px;height:24px}
+.app .art .x-knot svg{width:22px;height:22px}
