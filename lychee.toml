@@ -1,0 +1,25 @@
+# Settings for the link check (.github/workflows/links.yml).
+# Docs: https://lychee.cli.rs/guides/config/
+
+# Check that #anchors exist on the page they point to.
+include_fragments = "anchor-only"
+
+# A link to a folder, like /projects/churn-of-ages/, needs its index.html.
+index_files = ["index.html"]
+
+# Other sites can be slow or briefly down, so give each link a few tries.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+
+# 429 means "too many requests": the site is up but throttling us.
+accept = ["200..=299", "429"]
+
+exclude = [
+  # LinkedIn and X turn away automated checks (LinkedIn answers 999, X 403
+  # or an empty page), so they'd fail every run. Check these by hand if
+  # the profile addresses ever change.
+  '^https://([a-z]+\.)?linkedin\.com/',
+  '^https://(www\.)?(x|twitter)\.com/',
+]
