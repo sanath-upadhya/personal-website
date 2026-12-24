@@ -118,6 +118,16 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .app h3{font-size:clamp(28px,3vw,36px);font-weight:400}
 .pill{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
 .pill.live{background:var(--pink);color:var(--deep)}
+/* app status: a dot that the script below fills in from /status/<app>. Space for the dot and for
+   the longer word is kept from the start, so nothing moves when the answer comes back. */
+.pill.live{display:inline-flex;align-items:center;gap:7px;justify-content:center;min-width:5.6em;border:1.5px solid var(--pink)}
+.pill .dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor;visibility:hidden}
+.pill[data-state] .dot{visibility:visible}
+.pill[data-state=checking] .dot{opacity:.35}
+.pill.down{background:none;border-color:var(--soft);color:var(--soft)}
+.pill.down .dot{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+@media(prefers-reduced-motion:no-preference){.pill[data-state=up] .dot{animation:beat 2.4s ease-in-out infinite}}
+@keyframes beat{50%{box-shadow:0 0 0 4px rgba(7,26,46,.25)}}
 .pill.later{border:1.5px solid var(--soft);color:var(--soft)}
 .app p{color:var(--soft);margin:0}
 .app ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:16px}
@@ -258,7 +268,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
                 <g fill="none" stroke-width="5"><circle cx="270" cy="118" r="16" stroke="#ff5c8a"/><circle cx="296" cy="110" r="16" stroke="#8fd3ff"/><circle cx="104" cy="120" r="16" stroke="#fff"/></g>
               </svg>
             </div>
-            <div class="head"><h3>Texas Hold'em Poker</h3><span class="pill live">Live</span></div>
+            <div class="head"><h3>Texas Hold'em Poker</h3><span class="pill live" data-status="/status/poker"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
             <p>Multiplayer no-limit Hold'em in the browser with play chips. Public and private tables, practice bots, friends, chat and a leaderboard.</p>
             <ul>
               <li>Java 21 and Spring Boot, PostgreSQL, React and TypeScript, live play over WebSockets</li>
@@ -284,7 +294,7 @@ footer small{display:block;margin-top:28px;font-size:14px}
                 <circle cx="56" cy="104" r="4" fill="#ff5c8a"/>
               </svg>
             </div>
-            <div class="head"><h3>Churn of Ages</h3><span class="pill live">Live</span></div>
+            <div class="head"><h3>Churn of Ages</h3><span class="pill live" data-status="/status/churn"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
             <p>A strategy game for the desktop browser based on the Samudra Manthan, the churning of the ocean. Build a deva camp, take shifts on the rope and raid the asura camp to pull ahead.</p>
             <ul>
               <li>Phaser 3 map in a tilted 2.5D view</li>
@@ -450,6 +460,26 @@ footer small{display:block;margin-top:28px;font-size:14px}
   ];
   document.getElementById('skills').innerHTML = skills.map(s =>
     `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+  // Live or Down on the app cards. The site's own server asks each app's health check and answers
+  // only {"status":"up"} or {"status":"down"} (caddy/sites/personal-site.caddy in server-edge).
+  // Any other answer, or none within 8 seconds, leaves the card as it was before the check.
+  document.querySelectorAll('.pill[data-status]').forEach(pill => {
+    pill.dataset.state = 'checking';
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 8000);
+    fetch(pill.dataset.status, {cache: 'no-store', signal: stop.signal})
+      .then(r => r.ok ? r.json() : null)
+      .catch(() => null)
+      .then(a => {
+        clearTimeout(timer);
+        const up = a && a.status === 'up', down = a && a.status === 'down';
+        if (!up && !down) { delete pill.dataset.state; return; }
+        pill.dataset.state = up ? 'up' : 'down';
+        pill.classList.toggle('down', down);
+        pill.querySelector('.word').textContent = up ? 'Live' : 'Down';
+      });
+  });
 
   // moving packets along the three streams
   // Set up after the first frame (so reading the path lengths doesn't force an extra layout),
