@@ -55,5 +55,11 @@ window.CAL_MOMENTS = [
   { id: 'new-years-eve', name: "New Year's Eve", zone: 'sky', on: '12-31' },
 ];
 
-// World Book Day (Apr 23): five books for the terminal's `books` command. It stays off while empty.
-window.CAL_BOOKS = [];
+// World Book Day (Apr 23): five books for the terminal's `books` command. It stays off if the list is empty.
+window.CAL_BOOKS = [
+  'Harry Potter series, J.K. Rowling',
+  'Einstein: His Life and Universe, Walter Isaacson',
+  'Until the End of Time, Brian Greene',
+  "The Contrarian: Peter Thiel and Silicon Valley's Pursuit of Power, Max Chafkin",
+  "Remembrance of Earth's Past trilogy, Liu Cixin",
+];

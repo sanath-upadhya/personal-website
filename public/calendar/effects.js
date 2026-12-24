@@ -418,9 +418,9 @@
     },
 
     'book-day'() {
-      hello(G.book, '<b>Happy World Book Day</b>');
-      if (/^\/projects\//.test(PATH)) htmlClass('cal-book');
       const books = (window.CAL_BOOKS || []).filter(Boolean);
+      hello(G.book, '<b>Happy World Book Day</b>' + (books.length ? ' ' + en('Type <code>books</code> in the terminal for five I like.') : ''));
+      if (/^\/projects\//.test(PATH)) htmlClass('cal-book');
       if (books.length) window.siteCalendar.reply.books = (cmd) => cmd === 'books' ? ['Five books I like:', ...books.map((b) => '- ' + b)] : null;
     },
 
