@@ -240,55 +240,10 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .ghlist .meta{color:var(--soft);font-size:14px}
 .ghmore{color:var(--sky);font-size:16px}
 
-footer{background:var(--pink);color:var(--deep);padding:clamp(40px,6vw,64px) 0}
-footer h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:20px}
-footer .cta .btn{background:var(--deep);color:var(--ink)}
-footer .cta .btn:hover,footer .cta .btn:focus-visible{background:var(--sea)}
-footer a:focus-visible{outline-color:var(--deep)}
-footer small{display:block;margin-top:28px;font-size:14px}
-
-/* contact: a white "Send me a message" button in the footer opens the form in a box (a <dialog>).
-   Without the script the button is a plain link to /contact/, a page with the same form. */
-footer .hello{margin:0 0 22px;max-width:46ch}
-footer .cta .btn.write{background:#fff;color:var(--deep);gap:10px}
-footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ffe3eb}
-.contact-box{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:24px;padding:0;background:var(--sea);color:var(--ink);box-shadow:0 24px 60px rgba(7,26,46,.45)}
-.contact-box::backdrop{background:rgba(7,26,46,.62)}
-.cb-in{padding:clamp(22px,4vw,34px)}
-.cb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
-.contact-box h2{font-size:clamp(28px,5vw,34px);font-weight:300;line-height:1.1;margin:0}
-.contact-box h2:focus{outline:none}
-.cb-x{flex:none;width:44px;height:44px;border:0;border-radius:999px;background:var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.contact .full{grid-column:1/-1}
-@media(max-width:520px){.contact{grid-template-columns:minmax(0,1fr)}}
-.contact label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--soft)}
-.contact input,.contact textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--deep);background:#fff;border:2px solid transparent;border-radius:12px;padding:11px 14px;min-height:48px}
-.contact textarea{min-height:140px;resize:vertical;line-height:1.5}
-.contact-box :focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:12px}
-.contact [aria-invalid=true]{border:3px solid var(--pink);padding:10px 13px}
-.contact .err{display:block;font-size:15px;font-weight:600;margin-top:6px;color:#ff8fae}
-.contact .err:empty{display:none}
-.contact .err::before{content:"! ";font-weight:800}
-.cb-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cb-send,.cb-ghost{min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.cb-send{border:0;background:var(--pink);color:var(--deep)}
-.cb-send:hover{background:#ff7aa0}
-.cb-send[disabled]{cursor:progress;opacity:.8}
-.cb-ghost{border:1.5px solid var(--sky);background:none;color:var(--sky);font-weight:600}
-.cb-ghost:hover{background:var(--sky);color:var(--sea)}
-.contact .formstatus{margin:0;font-weight:600;font-size:16px}
-.contact .formstatus:empty{display:none}
-.contact .fine{margin:0;font-size:14px;color:var(--soft)}
-.cb-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 0 4px}
-.cb-done p{margin:0;color:var(--soft);max-width:36ch}
-.cb-done .count{font-size:14px;color:var(--sky)}
-.cb-tick{width:72px;height:72px;border-radius:999px;background:var(--pink);color:var(--deep);display:grid;place-items:center}
-.contact-box [hidden]{display:none}
-.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/footer.css">
 </head>
 <body>
 
@@ -574,7 +529,7 @@ footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ff
 
 <footer id="contact">
   <div class="wrap row">
-    <div class="lab" style="color:inherit">Contact</div>
+    <div class="lab">Contact</div>
     <div>
       <h2>Say hello</h2>
       <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
@@ -585,10 +540,10 @@ footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ff
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
         <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
-      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a> · <a href="/status/">Status</a> · <a href="/server-map/">Server map</a></small>
+      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
 
       <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
-           in contact-sender/ (it emails me through Brevo); the script below sends it without leaving
+           in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
            the page. Without the script, the button above opens /contact/ instead. -->
       <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
         <div class="cb-in">
@@ -598,24 +553,24 @@ footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ff
               <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div>
-              <label for="cf-name">Name</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cf-name-err">
-              <span class="err" id="cf-name-err"></span>
+              <label for="cb-name">Name</label>
+              <input id="cb-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cb-name-err">
+              <span class="err" id="cb-name-err"></span>
             </div>
             <div>
-              <label for="cf-email">Email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-err">
-              <span class="err" id="cf-email-err"></span>
+              <label for="cb-email">Email</label>
+              <input id="cb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cb-email-err">
+              <span class="err" id="cb-email-err"></span>
             </div>
             <div class="full">
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cf-message-err"></textarea>
-              <span class="err" id="cf-message-err"></span>
+              <label for="cb-message">Message</label>
+              <textarea id="cb-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cb-message-err"></textarea>
+              <span class="err" id="cb-message-err"></span>
             </div>
             <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
             <div class="hp" aria-hidden="true">
-              <label for="cf-website">Leave this empty</label>
-              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <label for="cb-website">Leave this empty</label>
+              <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <input type="hidden" name="elapsed" value="">
             <div class="full cb-acts">
@@ -754,99 +709,6 @@ footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ff
       document.getElementById('github').hidden = false;
     });
 
-  // The contact box: "Send me a message" opens the form in a <dialog>. It sends without leaving the
-  // page; field problems from the sender go under each field (read out through aria-describedby).
-  // Once a message is sent the box says so and closes itself after 3 seconds. Without the script
-  // (or without <dialog> support) the button stays a link to the /contact/ page.
-  const box = document.getElementById('contact-box');
-  const form = document.getElementById('contact-form');
-  const opener = document.getElementById('contact-open');
-  if (box && box.showModal && form && opener && window.fetch && window.URLSearchParams) {
-    const button = form.querySelector('.cb-send');
-    const status = form.querySelector('.formstatus');
-    const done = document.getElementById('contact-done');
-    const count = document.getElementById('contact-count');
-    const fields = ['name', 'email', 'message'];
-    const said = {
-      'slow-down': "You've sent a few messages in a short time. Please try again in a few minutes.",
-      'busy': "The form has reached its limit for today. Please try again tomorrow, or reach me on LinkedIn.",
-      'too-large': "That message is too long to send. Please shorten it."
-    };
-    let opened = 0, closer = 0;
-    const clear = () => fields.forEach(f => {
-      form.elements[f].removeAttribute('aria-invalid');
-      document.getElementById('cf-' + f + '-err').textContent = '';
-    });
-    const reset = () => {
-      clearInterval(closer);
-      clear();
-      status.textContent = '';
-      button.disabled = false;
-      button.textContent = 'Send message';
-      form.hidden = false;
-      done.hidden = true;
-    };
-    opener.addEventListener('click', e => {
-      e.preventDefault();
-      reset();
-      opened = performance.now();
-      box.showModal();
-      form.elements.name.focus();
-    });
-    box.addEventListener('click', e => { if (e.target.closest('[data-close]')) box.close(); });
-    box.addEventListener('close', () => { clearInterval(closer); opener.focus(); });
-    const finish = () => {
-      form.reset();
-      form.hidden = true;
-      done.hidden = false;
-      document.getElementById('cb-done-title').focus();
-      let left = 3;
-      count.textContent = 'This closes in 3 seconds';
-      closer = setInterval(() => {
-        left -= 1;
-        if (left <= 0) box.close();
-        else count.textContent = 'This closes in ' + left + (left === 1 ? ' second' : ' seconds');
-      }, 1000);
-    };
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      if (button.disabled) return;
-      clear();
-      form.elements.elapsed.value = Math.round(performance.now() - opened);
-      button.disabled = true;
-      button.textContent = 'Sending\u2026';
-      status.textContent = '';
-      const stop = new AbortController();
-      const timer = setTimeout(() => stop.abort(), 20000);
-      fetch(form.action, {method: 'POST', body: new URLSearchParams(new FormData(form)),
-                          headers: {Accept: 'application/json'}, signal: stop.signal})
-        .then(r => r.json().catch(() => ({})))
-        .catch(() => ({}))
-        .then(a => {
-          clearTimeout(timer);
-          button.disabled = false;
-          button.textContent = 'Send message';
-          if (!box.open) return;
-          if (a.status === 'sent') {
-            finish();
-          } else if (a.status === 'invalid' && a.errors) {
-            let first = null;
-            fields.forEach(f => {
-              if (!a.errors[f]) return;
-              form.elements[f].setAttribute('aria-invalid', 'true');
-              document.getElementById('cf-' + f + '-err').textContent = a.errors[f];
-              first = first || form.elements[f];
-            });
-            status.textContent = 'Please check the marked fields.';
-            if (first) first.focus();
-          } else {
-            status.textContent = said[a.status] ||
-              "Sorry, that didn't go through. Please try again later, or reach me on LinkedIn.";
-          }
-        });
-    });
-  }
-
   // moving packets along the three streams
   // Set up after the first frame (so reading the path lengths doesn't force an extra layout),
   // and only animate while the picture is on screen.
@@ -884,6 +746,7 @@ footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ff
 }
 </script>
 <script src="/cmdk.js" defer></script>
+<script src="/contact/box.js" defer></script>
 <script>
 {
   // Server map card: run its dots only while it's on screen, so they cost nothing elsewhere.

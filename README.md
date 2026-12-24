@@ -55,6 +55,16 @@ The web page is written by hand, so make the same text change in `public/resume/
 - `public/index.html` has the page title, description and canonical address, plus JSON-LD (the `application/ld+json` block) that tells Google who the page is about and links your LinkedIn, GitHub and X. If any of those links or your job title change, update them there too.
 - To see how Google reads the site, use Google Search Console (add the site, submit `https://sanathupadhya.com/sitemap.xml`) and Google's Rich Results Test for the JSON-LD.
 
+## Footer
+
+Every page but `/status/` ends with the same footer: the one in `public/index.html`, with its "Send me a message" box. Its styles are in `public/footer.css` and the box's script is `public/contact/box.js`; every page links both. There's no build step, so each page carries its own copy of the `<footer>`. To change it, edit it in `public/index.html` and paste the same `<footer>` into every other page. A check on each pull request (`.github/workflows/footers.yml`) fails if any page's footer differs; run it by hand with:
+
+```bash
+python3 design/check-footers.py
+```
+
+`/status/` keeps a footer of its own, with its link to this repo's GitHub issues.
+
 ## Project pages
 
 Each app has a write-up page at `public/projects/<name>/index.html` (served as `/projects/<name>/`), linked from its card's "How I built it" button. They share `public/projects/project.css`, which copies the home page's colours, font and layout. The facts on them come from each app's own repo (README, docs and history), so update a page when an app changes a lot.

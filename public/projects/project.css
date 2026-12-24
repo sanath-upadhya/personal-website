@@ -96,3 +96,6 @@ footer a:focus-visible{outline-color:var(--deep)}
 footer small{display:block;margin-top:28px;font-size:14px}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* "Last reviewed" date under the accessibility page's intro */
+.reviewed{margin:-12px 0 0;font-size:15px;color:var(--soft)}
