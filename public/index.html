@@ -112,6 +112,8 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .apps{background:var(--sky);color:var(--sea);padding:clamp(48px,7vw,88px) 0}
 .apps .lab{color:var(--sea)}
 .apps h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px;max-width:20ch}
+.built{margin:28px 0 0;font-weight:600;font-size:18px}
+.built a{color:var(--sea);text-underline-offset:4px}
 .appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
 .app{background:var(--sea);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px;container-type:inline-size}
 .app .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -418,6 +420,7 @@ footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ff
             </div>
           </article>
         </div>
+        <p class="built"><a href="/how-its-built/">How it's built: the one server behind all three, and its 21 containers</a></p>
       </div>
     </div>
   </section>
@@ -545,7 +548,7 @@ footer .cta .btn.write:hover,footer .cta .btn.write:focus-visible{background:#ff
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
         <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
-      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a> · <a href="/status/">Status</a></small>
+      <small>sanathupadhya.com, New York · <a href="/accessibility/">Accessibility</a> · <a href="/status/">Status</a> · <a href="/how-its-built/">How it's built</a></small>
 
       <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
            in contact-sender/ (it emails me through Brevo); the script below sends it without leaving

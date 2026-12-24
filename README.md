@@ -133,3 +133,7 @@ ffmpeg -i recording.mp4 -an -vf "scale=800:450,fps=24" -c:v libvpx-vp9 -b:v 0 -c
 ffmpeg -i recording.mp4 -an -vf "scale=800:450,fps=24" -c:v libx264 -preset veryslow -crf 27 -pix_fmt yuv420p -movflags +faststart public/clips/holdem-hand.mp4
 ffmpeg -ss 10 -i recording.mp4 -frames:v 1 -vf scale=800:450 -c:v libwebp -quality 75 public/clips/holdem-hand.webp
 ```
+
+## How it's built page
+
+`public/how-its-built/index.html` (served as `/how-its-built/`, linked under the app cards on the home page, from the footers' small print and from the Cmd+K menu) is a map of the one server behind this site and both apps: Caddy in front, every Docker container of Hold'em, Churn of Ages and the contact sender, the outside services they use, and the two deploy timers. Tapping a box lights up what it connects to and opens a short description; the "Follow a path" buttons walk through a few requests step by step. The boxes and paths are a list in `public/how-its-built/how.js`, styled by `how.css` on top of `/projects/project.css`. The facts come from each repo's production compose file and server-edge, so when a container is added or removed there, update the list and the counts on the page. It names no ports, addresses, versions or settings, on purpose.
