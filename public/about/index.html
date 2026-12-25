@@ -44,6 +44,8 @@
      The bookcase and the photo have their own in about.css. -->
 <link rel="stylesheet" href="/projects/project.css">
 <link rel="stylesheet" href="/about/about.css">
+<!-- lets about.css lay out the moving trip picture before trip.js arrives, so the page does not jump -->
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/footer.css">
 </head>
 <body>
@@ -77,15 +79,35 @@
   </section>
 
   <section class="sec deep">
-    <div class="wrap row">
-      <div class="lab">My story</div>
-      <div>
-        <h2>From Bengaluru to New York, with a few detours</h2>
+    <div class="wrap">
+      <div class="row"><div class="lab">My story</div><h2>From Bengaluru to New York, with a few detours</h2></div>
+      <!-- The picture beside the story slides from Bengaluru through New Delhi, Hyderabad, the sea and
+           Amherst to New York as the paragraphs go by (trip.js). Without script, or with reduced motion,
+           the five places sit still in a row above the story instead. -->
+      <div class="trip">
+        <div class="pic">
+          <div class="moving">
+            <div class="scene" role="img" aria-label="A drawing that slides through the story: the Vidhana Soudha in Bengaluru by day, India Gate in New Delhi at sunset, the Charminar in Hyderabad at night, the sea at sunrise, UMass Amherst in fall, and New York at night">
+              <img class="world" src="/about/trip.svg" width="3420" height="360" alt="" decoding="async">
+              <svg class="plane" viewBox="0 0 86 40" aria-hidden="true"><path d="M2 20Q0 14 8 13L40 12L24 0H31L54 12H70Q82 13 84 18Q82 23 70 24H54L34 40H26L38 24H12Q4 24 2 20Z" fill="#fff"/><path d="M8 13L0 0H7L18 12.5Z" fill="#ff5c8a"/><path d="M30 17H66" stroke="#0a2540" stroke-width="3" stroke-dasharray="3 4"/></svg>
+            </div>
+            <div class="stops" aria-hidden="true"><i></i><b></b><span>Bengaluru</span><span>New Delhi</span><span>Hyderabad</span><span>Amherst</span><span>New York</span></div>
+          </div>
+          <div class="stills">
+            <figure><img src="/about/places/bengaluru.svg" width="480" height="300" alt="The Vidhana Soudha in Bengaluru" loading="lazy"><figcaption>Bengaluru</figcaption></figure>
+            <figure><img src="/about/places/new-delhi.svg" width="480" height="300" alt="India Gate in New Delhi" loading="lazy"><figcaption>New Delhi</figcaption></figure>
+            <figure><img src="/about/places/hyderabad.svg" width="480" height="300" alt="The Charminar in Hyderabad" loading="lazy"><figcaption>Hyderabad</figcaption></figure>
+            <figure><img src="/about/places/amherst.svg" width="480" height="300" alt="UMass Amherst in fall" loading="lazy"><figcaption>Amherst</figcaption></figure>
+            <figure><img src="/about/places/new-york.svg" width="480" height="300" alt="The New York skyline and the Brooklyn Bridge" loading="lazy"><figcaption>New York</figcaption></figure>
+          </div>
+        </div>
         <div class="body story">
           <p>I studied computer science in Bengaluru and started deep in the plumbing: storage systems at NetApp, then keeping the clocks on Cisco's network switches in step.</p>
-          <p>Then I went to IIM Bangalore for an MBA. That took me to New Delhi, to work on a platform for selling natural gas, and then to Hyderabad, where I led a product that read soil nutrients from satellite data.</p>
+          <p>Then I went to IIM Bangalore for an MBA. That took me to New Delhi, to work on a platform for selling natural gas.</p>
+          <p>After that came Hyderabad, where I led a product that read soil nutrients from satellite data.</p>
           <p>Along the way I found that what I love most is designing and creating new things, and engineering is where I get to do that every day. So I came back to it.</p>
-          <p>I moved to Massachusetts for a master's in computer science at UMass Amherst. Since 2024 I've been in New York, building the systems that book alternative investments at Goldman Sachs.</p>
+          <p>I moved to Massachusetts for a master's in computer science at UMass Amherst.</p>
+          <p>Since 2024 I've been in New York, building the systems that book alternative investments at Goldman Sachs.</p>
           <p>After hours I make things of my own: <a href="/projects/texas-holdem-poker/">a poker site</a>, and <a href="/projects/churn-of-ages/">a strategy game</a> about the churning of the ocean, with art inspired by Pattachitra painting.</p>
         </div>
       </div>
@@ -314,6 +336,7 @@
   </div>
 </footer>
 
+<script src="/about/trip.js" defer></script>
 <script src="/about/places.js" defer></script>
 <script src="/about/guess.js" defer></script>
 <script src="/cmdk.js" defer></script>

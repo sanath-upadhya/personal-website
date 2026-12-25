@@ -13,6 +13,55 @@
 .story a{color:var(--sky)}
 .story a:hover{color:var(--ink)}
 
+/* the trip beside the story: a picture that slides from Bengaluru to New York, stopping at each place
+   as its paragraph comes by (trip.js sets --x, --q and --at). The page marks
+   <html> with .js before it draws, so nothing jumps when the script arrives. Without script, or
+   with reduced motion, the five places sit still in a row above the story. */
+.trip{--x:0;--q:0;margin-top:20px}
+.pic{padding:0 0 32px}
+.moving{display:none}
+.stills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stills figure{margin:0}
+.stills img{display:block;width:100%;height:auto;border-radius:clamp(12px,2vw,20px)}
+.stills figcaption{margin-top:10px;font-weight:600;color:var(--sky)}
+@media(max-width:820px){.stills{grid-template-columns:repeat(6,minmax(0,1fr))}.stills figure{grid-column:span 2}.stills figure:nth-child(n+4){grid-column:span 3}}
+.trip .story p{margin-bottom:1em}
+.trip .story p:last-child{margin-bottom:0}
+@media(prefers-reduced-motion:no-preference){
+  .js .trip{display:grid;grid-template-columns:minmax(0,640fr) minmax(0,464fr);gap:clamp(28px,4.5vw,56px)}
+  .js .trip .pic{position:sticky;top:max(88px,calc(50vh - 240px));align-self:start;width:100%;max-width:max(300px,calc((100vh - 160px)*1.3333));padding:0}
+  .js .trip .moving{display:block}
+  .js .trip .stills{display:none}
+  .js .trip .story{padding:185px 0}
+  .js .trip .story p{margin-bottom:150px}
+  .js .trip .story p:last-child{margin-bottom:0}
+}
+.scene{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:20px;background:#0d2f52}
+/* the strip is 3420 units wide and the window shows 480 of them; --x is where it stands, in units */
+.world{position:absolute;left:0;bottom:0;width:712.5%;max-width:none;height:auto;display:block;transform:translateX(calc(var(--x)*-0.0292398%));will-change:transform}
+/* the plane crosses the sea between Hyderabad and Amherst; --q runs 0 to 1 over the crossing */
+.plane{position:absolute;width:15%;left:-17%;top:22%;transform:translate(calc(var(--q)*800%),calc((var(--q) - .5)*(var(--q) - .5)*160%)) rotate(calc((var(--q) - .5)*22deg))}
+/* the line under the picture: the five places, and a pink dot that travels between them */
+.stops{position:relative;display:flex;justify-content:space-between;margin-top:16px;padding-top:18px;font-size:16px;font-weight:600;color:var(--soft)}
+.stops i,.stops b{position:absolute;top:5px}
+.stops i{left:0;right:0;height:2px;background:var(--line)}
+.stops b{z-index:1;left:0;width:12px;height:12px;margin:-5px -6px;border-radius:50%;background:var(--pink);transform:translateX(var(--at,0px))}
+.stops span{position:relative;white-space:nowrap}
+.stops span::before{content:"";position:absolute;top:-16px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.stops .now{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference) and (max-width:820px){
+  .js .trip{grid-template-columns:minmax(0,1fr);gap:0}
+  .js .trip .pic{top:65px;width:auto;max-width:none;z-index:2;background:var(--deep);margin:0 calc(clamp(16px,4vw,40px)*-1);padding-bottom:12px;box-shadow:0 14px 14px -4px var(--deep)}
+  .js .trip .scene{border-radius:0;aspect-ratio:480/306}
+  .js .trip .stops{margin:12px clamp(16px,4vw,40px) 0;font-size:clamp(12.5px,3.5vw,16px)}
+  .js .trip .story{padding:32px 0 90px}
+  .js .trip .story p{margin-bottom:110px}
+}
+/* on a phone the menu scrolls away, so the picture sticks to the very top */
+@media(prefers-reduced-motion:no-preference) and (max-width:640px){.js .trip .pic{top:0}}
+/* a short window, such as a phone on its side: the picture scrolls away as usual */
+@media(prefers-reduced-motion:no-preference) and (max-height:520px){.js .trip .pic{position:static}}
+
 /* the bookcase: each shelf is a list standing on a board that carries its name */
 .case{display:flex;flex-wrap:wrap;align-items:flex-end;gap:44px 0}
 .shelf{flex:1 1 400px;min-width:min(100%,288px)}
