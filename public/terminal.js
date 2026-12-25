@@ -40,7 +40,7 @@
       run: () => [
         ["[texas-holdem-poker/](/projects/texas-holdem-poker/)", 'Multiplayer poker with bots that learned by playing themselves. {play poker}'],
         ["[churn-of-ages/](/projects/churn-of-ages/)", 'A browser strategy game drawn from Indian mythology. {play churn}'],
-        ['[ai-agents/](' + URLS.agents + ')', 'Eight agents I built, most running on local models. {agents}'],
+        ['[ai-agents/](/projects/ai-agents/)', 'Ten agents I built, most running on local models. {agents}'],
       ],
     },
     play: {

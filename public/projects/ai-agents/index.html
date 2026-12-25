@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!--
+    .-''''-.
+   / o    o \
+  |    __    |               Hi, you opened the source. Nice.
+   \  \__/  /
+    '.    .'                 I'm Sanath. This is Vasuki, king of
+      |  |                   the serpents and the rope the devas
+      |  '.___________       and asuras pulled to churn the ocean.
+       '.___________  '.     He stars in Churn of Ages too.
+                    )   )
+       .___________.  .'     No framework, no build step: what you
+     .'  ____________.'      see here is what I wrote. All of it:
+    (  .'                    https://github.com/sanath-upadhya/personal-website
+     '.'
+                             A secret for source readers only:
+                             press ` and type vasuki.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents: how I built it | Sanath Upadhya</title>
+<meta name="description" content="How Sanath Upadhya built ten AI agent projects in Java, most on a local model: code that checks every answer, tests that can't be weakened, a review swarm with a lead, and a model eval.">
+<link rel="canonical" href="https://sanathupadhya.com/projects/ai-agents/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/projects/ai-agents/">
+<meta property="og:title" content="AI Agents: how I built it">
+<meta property="og:description" content="Ten projects in Java, most on a local model: code that checks every answer, tests that can't be weakened, a review swarm with a lead, and a model eval.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "AI Agents",
+  "programmingLanguage": "Java",
+  "codeRepository": "https://github.com/sanath-upadhya/ai-agents",
+  "mainEntityOfPage": "https://sanathupadhya.com/projects/ai-agents/",
+  "author": {"@type": "Person", "@id": "https://sanathupadhya.com/#person", "name": "Sanath Upadhya", "url": "https://sanathupadhya.com/"}
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/footer.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/projects/texas-holdem-poker/">Hold'em</a>
+      <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="/projects/ai-agents/" aria-current="page">AI Agents</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Project</div>
+      <div>
+        <a class="crumb" href="/#apps">&larr; All apps</a>
+        <h1>AI Agents <span class="pill">Runs locally</span></h1>
+        <p class="lede">Ten small Java projects for the chores around code: reviewing it, testing it, upgrading it and working out why it broke. Nine of them run on a model on my own Mac.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://github.com/sanath-upadhya/ai-agents">Source on GitHub</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>December 21 to 23, 2026</dd></div>
+          <div><dt>Projects</dt><dd>10, one folder each</dd></div>
+          <div><dt>Automated tests</dt><dd>323</dd></div>
+          <div><dt>Default model</dt><dd>Qwen 3.8 27B</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">What it is</div>
+      <div>
+        <div class="body">
+          <h2>One folder per chore</h2>
+          <p>Each project is a small program with its own README and tests. The nine that use a local model reach it through Ollama, so <b>no code or log is sent to a cloud model</b>. The tenth, the MongoDB server, plugs into AI apps such as Claude Desktop instead.</p>
+        </div>
+        <div class="stack" style="margin-top:30px">
+          <div><b>Review</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/pr-reviewer">PR reviewer</a>, <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/pr-review-swarm">PR review swarm</a>, and <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/model-eval">model eval</a>, which scores models as reviewers</span></div>
+          <div><b>Change code</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/test-writer">Test writer</a> and <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/dependency-upgrader">dependency upgrader</a>, which fixes what a new library version breaks</span></div>
+          <div><b>Find answers</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/codebase-qa">Codebase Q&amp;A</a>, <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/incident-triage">incident triage</a> from server logs, and the <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/mongo-mcp-server">MongoDB MCP server</a></span></div>
+          <div><b>Write it up</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/release-notes">Release notes</a> from merged pull requests, and <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/docs-sync">docs sync</a>, which fixes docs a code change made stale</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sky">
+    <div class="wrap row">
+      <div class="lab">How it fits together</div>
+      <div>
+        <h2>The model suggests, the program checks</h2>
+        <div class="diagram" tabindex="0">
+          <svg viewBox="0 40 720 250" role="img" aria-label="Your code, logs or diffs go to the program, which gathers what matters and asks the local model. The model's answer goes through checks written in plain code. What passes becomes a report or patch. What fails is refused, and some agents send it back to the model with the reason.">
+            <g fill="none" stroke="#8fd3ff" stroke-width="2">
+              <path d="M130 110 H160"/>
+              <path d="M290 110 H320"/>
+              <path d="M440 110 H470"/>
+              <path d="M590 110 H620"/>
+            </g>
+            <path d="M530 136 V206 H380 V146" fill="none" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M374 150 L380 138 L386 150 Z" fill="#ff5c8a"/>
+            <g fill="none" stroke="#8fd3ff" stroke-width="1.5">
+              <rect x="10" y="84" width="120" height="52" rx="10"/>
+              <rect x="160" y="84" width="130" height="52" rx="10"/>
+              <rect x="470" y="84" width="120" height="52" rx="10"/>
+            </g>
+            <text x="70" y="115" text-anchor="middle">Your files</text>
+            <text class="sm" x="70" y="62" text-anchor="middle">code, logs, diffs</text>
+            <text x="225" y="115" text-anchor="middle">Program</text>
+            <text class="sm" x="225" y="62" text-anchor="middle">gathers what matters</text>
+            <rect x="320" y="84" width="120" height="52" rx="26" fill="#ff5c8a"/>
+            <text class="dk" x="380" y="115" text-anchor="middle">Local model</text>
+            <text class="sm" x="380" y="62" text-anchor="middle">reads and answers</text>
+            <text x="530" y="115" text-anchor="middle">Checks</text>
+            <text class="sm" x="530" y="62" text-anchor="middle">plain Java code</text>
+            <rect x="620" y="84" width="90" height="52" rx="10" fill="#ffffff"/>
+            <text class="dk" x="665" y="115" text-anchor="middle">Result</text>
+            <text class="sm" x="665" y="62" text-anchor="middle">report or patch</text>
+            <text class="sm" x="455" y="228" text-anchor="middle">refused, with the reason</text>
+            <line x1="10" y1="250" x2="710" y2="250" stroke="#1f4366" stroke-width="2"/>
+            <text class="sm" x="10" y="278">Checked in code:</text>
+            <text class="sm" x="122" y="278">line numbers</text>
+            <text class="sm" x="222" y="278">log lines</text>
+            <text class="sm" x="290" y="278">file paths</text>
+            <text class="sm" x="374" y="278">edits</text>
+            <text class="sm" x="430" y="278">test results</text>
+          </svg>
+        </div>
+        <p class="cap">A prompt is a request that a model can ignore, so the rules that matter are in code. Not every agent retries: some drop what fails a check, or mark it to check by hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">The hard parts</div>
+      <div>
+        <h2>What took the most thought</h2>
+        <ol class="parts">
+          <li><div>
+            <h3>Not trusting a confident answer</h3>
+            <p>A model can cite a line that doesn't exist and sound sure of it. So incident triage looks up every log line the model cites and <b>quotes the real one</b>, and codebase Q&amp;A checks that each file and line it points to is there.</p>
+            <p>Docs sync goes further, because it edits files. After a Javadoc fix, the program strips the comments out and checks that <b>the code is identical to what it was before</b>. If it isn't, the edit is refused.</p>
+          </div></li>
+          <li><div>
+            <h3>Tests that can't be weakened to pass</h3>
+            <p>The easiest way to get a green build is to delete the failing test. The test writer can save only one file, and <b>every version is checked first</b>: no disabled tests, no swallowed failures, no assertions that are always true. Any test it drops along the way is listed in the report. It gets six runs by default, and can't finish until the latest version has passed.</p>
+            <p>When a class contradicts its own Javadoc, the agent can report a bug. That test is set aside and listed at the top of the report for me to check.</p>
+          </div></li>
+          <li><div>
+            <h3>Deciding who drives</h3>
+            <p>A pull request review needs the diff, and the program knows that before it starts, so the reviewer is a <b>fixed pipeline</b> with one focused question per piece. An incident is different: you don't know which service or minute matters until you look.</p>
+            <p>So triage, codebase Q&amp;A and the test writer are <b>real tool-calling loops</b>, where the model picks the next step. The program still decides what each tool may touch and how many steps there are.</p>
+          </div></li>
+          <li><div>
+            <h3>A review team with a lead</h3>
+            <p>Asked to review everything, a small model tends to report the obvious and stop. The swarm gives security, performance, test coverage and correctness an agent each, and a lead agent merges what they found into one verdict.</p>
+            <p>The lead can refer to findings only by number, so it <b>can't invent one or move it to another line</b>. A finding it forgets is kept, and everything it drops is listed with the reason.</p>
+          </div></li>
+          <li><div>
+            <h3>Fitting it all on one Mac</h3>
+            <p>The model is about 19 GB, so on a 32 GB Mac the agents in the review swarm take turns by default. The four reviewers get <b>the same prompt up to the last few lines</b>, which lets Ollama reuse its reading of the diff instead of starting over each time.</p>
+            <p>Long investigations have a limit too. Ollama quietly drops the oldest text when a conversation outgrows the model's memory, and that's where the instructions are. Triage swaps old tool results for a one-line note before that happens.</p>
+          </div></li>
+          <li><div>
+            <h3>Testing agents without a model</h3>
+            <p>All 323 tests run with no model at all. Small fake servers play Ollama and GitHub, and the scripted answers <b>include the mistakes a real model makes</b>, so the checks get tested too. Some tests run real Maven builds or real git.</p>
+            <p>That shows the program works, not that a model is any good. For that I built model eval: 13 test pull requests, 11 with bugs planted in them and 2 clean, scored on bugs caught, false alarms and speed.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">The stack</div>
+      <div>
+        <div class="stack">
+          <div><b>Language</b><span>Java 21 and Maven, with no agent framework</span></div>
+          <div><b>Models</b><span>Qwen 3.8 27B through Ollama by default, with Nemotron Cascade 3 as the faster option</span></div>
+          <div><b>Code search</b><span>BM25 keywords and nomic-embed-text embeddings, merged with reciprocal rank fusion</span></div>
+          <div><b>Database tools</b><span>The official MCP Java SDK and MongoDB driver, read-only</span></div>
+          <div><b>Checks</b><span>JUnit 5, JaCoCo for coverage, JavaParser to confirm a doc fix leaves the code alone</span></div>
+        </div>
+        <p class="note" style="margin-top:36px">I built it with Claude Code as a coding partner, and it's the author on many of the commits.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
+      <div class="cta">
+        <a class="btn write" id="contact-open" href="/contact/" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me a message</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+
+      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 16 movie lines · 0 of 20 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
+
+      <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
+           in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
+           the page. Without the script, the button above opens /contact/ instead. -->
+      <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
+        <div class="cb-in">
+          <form class="contact" id="contact-form" action="/api/contact" method="post">
+            <div class="cb-top full">
+              <h2 id="cb-title">Send me a message</h2>
+              <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div>
+              <label for="cb-name">Name</label>
+              <input id="cb-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cb-name-err">
+              <span class="err" id="cb-name-err"></span>
+            </div>
+            <div>
+              <label for="cb-email">Email</label>
+              <input id="cb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cb-email-err">
+              <span class="err" id="cb-email-err"></span>
+            </div>
+            <div class="full">
+              <label for="cb-message">Message</label>
+              <textarea id="cb-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cb-message-err"></textarea>
+              <span class="err" id="cb-message-err"></span>
+            </div>
+            <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="cb-website">Leave this empty</label>
+              <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="elapsed" value="">
+            <div class="full cb-acts">
+              <button class="cb-send" type="submit">Send message</button>
+              <button class="cb-ghost" type="button" data-close>Cancel</button>
+            </div>
+            <p class="full formstatus" role="status" aria-live="polite"></p>
+            <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
+          </form>
+          <div class="cb-done" id="contact-done" hidden>
+            <div class="cb-tick"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="cb-done-title" tabindex="-1">Message sent</h2>
+            <p>Thanks, your message is on its way. I'll be back, by email.</p>
+            <p class="count" id="contact-count">This closes in 3 seconds</p>
+            <button class="cb-ghost" type="button" data-close>Close now</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</footer>
+
+<script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
+<script src="/contact/box.js" defer></script>
+<script src="/extras/extras.js" defer></script>
+</body>
+</html>
