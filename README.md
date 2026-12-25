@@ -4,16 +4,27 @@ My personal website: static pages, no build step. The one piece of code that run
 
 ## X-ray Mode
 
-On the homepage, choose **Toggle X-ray Mode** from the jump menu or type
-`xray` in the terminal. The floating control turns it off. The choice is kept
-for the current tab and applies when returning to the homepage.
+On any page, choose **Toggle X-ray Mode** from the jump menu or type
+`xray` in the terminal. The sticky control turns it off. The choice is kept
+for the current tab and follows navigation between pages. Quiet visits hide
+the corner buttons as usual, while the keyboard shortcuts remain available.
 
-`public/xray/annotations.js` describes the sections and their source files.
+`public/xray/annotations.js` describes the homepage sections and
+`public/xray/pages.js` supplies the inner-page annotations and source files.
+The old `/how-its-built/` address immediately redirects to `/server-map/`.
 `xray.js` adds the labels and native detail dialog only when enabled, and
 `xray.css` styles the explorer. The normal page remains usable without the
 enhancement. Run `design/check-xray.mjs` against a local static server with
 the Playwright setup described in `visual-baseline/README.md`. Set
 `XRAY_SHOTS` to a directory to save viewport screenshots.
+
+For the full-site sweep, run `node design/check-xray-site.mjs`. The
+`design/capture-xray-site.mjs` script saves full-page normal and X-ray shots
+and compares them with the saved visual baselines. Set `XRAY_SHOTS` to the
+output directory. `design/check-xray-normal.mjs` compares normal pages with
+`origin/main` under reduced motion and quiet-visit conditions. Set
+`XRAY_REF` to compare with another Git reference and `XRAY_REPORT` to save
+the results.
 
 - `public/` is everything the site serves. Edit `public/index.html` and open it in a browser to check it.
 - It's served by the Caddy on the VPS (`caddy/sites/personal-site.caddy` in my `server-edge` repo, checked out at `/opt/server-edge`), which reads this folder from `/opt/personal-website/public`.

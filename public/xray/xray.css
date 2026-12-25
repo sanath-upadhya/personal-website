@@ -1,4 +1,4 @@
-/* All styling is confined to the optional homepage explorer. */
+/* All styling is confined to the optional explorer. */
 .xr-region {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sky) 45%, transparent);
 }
@@ -28,15 +28,24 @@ svg.xr-region { outline: 1px solid var(--sky); outline-offset: -1px; }
   outline: 3px solid var(--pink);
   outline-offset: 3px;
 }
+.xr-toolbar {
+  position: sticky;
+  top: var(--xr-header, 0px);
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 4px 12px;
+  background: var(--sea);
+  border-bottom: 1px solid var(--line);
+}
 .xr-control {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: max(12px, env(safe-area-inset-bottom));
-  z-index: 31;
   border-color: var(--pink);
 }
-.xr-control[hidden] { display: none; }
+.xr-toolbar[hidden] { display: none; }
+html.xr-active { scroll-padding-top: calc(var(--xr-scroll-header, 72px) + 60px); }
+@media (max-width: 640px) {
+  html.xr-active { scroll-padding-top: 60px; }
+}
 .xr-dialog {
   box-sizing: border-box;
   position: fixed;

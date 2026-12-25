@@ -1,9 +1,10 @@
-/* Optional homepage structure explorer. The normal page remains usable without it. */
+/* Shared structure explorer. The normal page remains usable without it. */
 (() => {
   'use strict';
-  if (!Array.isArray(window.xrayAnnotations) || !HTMLDialogElement.prototype.showModal) return;
+  const annotations = window.xrayPageAnnotations || window.xrayAnnotations;
+  if (!Array.isArray(annotations) || !HTMLDialogElement.prototype.showModal) return;
 
-  const entries = window.xrayAnnotations.map(item => ({ ...item, node: document.querySelector(item.target) }))
+  const entries = annotations.map(item => ({ ...item, node: document.querySelector(item.target) }))
     .filter(item => item.node);
   if (!entries.length) return;
 
@@ -16,6 +17,20 @@
   const control = make('button', 'xr-control', 'X-ray Mode · On');
   control.type = 'button';
   control.setAttribute('aria-label', 'Turn off X-ray Mode');
+  const toolbar = make('div', 'xr-toolbar');
+  let enabled = false, opener = null;
+  toolbar.hidden = true;
+  toolbar.append(control);
+  const header = document.querySelector('header.top');
+  if (header) header.after(toolbar); else document.body.prepend(toolbar);
+  function measureHeader() {
+    const sticky = header && getComputedStyle(header).position === 'sticky';
+    const height = (sticky ? header.getBoundingClientRect().height : 0) + 'px';
+    toolbar.style.setProperty('--xr-header', height);
+    if (enabled) document.documentElement.style.setProperty('--xr-scroll-header', height);
+  }
+  window.addEventListener('resize', measureHeader);
+  if (header && 'ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
   const dialog = make('dialog', 'xr-dialog');
   dialog.setAttribute('aria-labelledby', 'xr-title');
   const title = make('h2', 'xr-title');
@@ -30,8 +45,7 @@
   close.type = 'button';
   details.append(summary, detail);
   dialog.append(title, tech, purpose, details, source, close);
-  document.body.append(control, dialog);
-  let enabled = false, opener = null;
+  document.body.append(dialog);
   const labels = [];
 
   function position() {
@@ -47,8 +61,9 @@
     const left = Math.max(margin, Math.min(r.left, innerWidth - box.width - margin));
     const below = r.bottom + gap;
     const above = r.top - box.height - gap;
-    const top = below + box.height <= innerHeight - margin ? below
-      : above >= margin ? above : Math.max(margin, Math.min(below, innerHeight - box.height - margin));
+    const preferred = below + box.height <= innerHeight - margin ? below
+      : above >= margin ? above : below;
+    const top = Math.max(margin, Math.min(preferred, innerHeight - box.height - margin));
     dialog.style.left = left + 'px';
     dialog.style.top = top + 'px';
   }
@@ -64,19 +79,26 @@
     position();
     close.focus({ preventScroll: true });
   }
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  function hide() {
+    const back = opener;
     opener = null;
-  });
-  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.close();
+    if (back?.isConnected) back.focus({ preventScroll: true });
+  }
+  close.addEventListener('click', hide);
+  dialog.addEventListener('cancel', e => { e.preventDefault(); hide(); });
+  dialog.addEventListener('click', e => { if (e.target === dialog) hide(); });
   details.addEventListener('toggle', position);
+  if ('ResizeObserver' in window) new ResizeObserver(position).observe(dialog);
   window.addEventListener('resize', position);
 
   function setMode(on, remember = true) {
     if (enabled === on) return;
     enabled = on;
     if (on) {
+      measureHeader();
+      toolbar.hidden = false;
+      document.documentElement.classList.add('xr-active');
       entries.forEach(item => {
         const row = make('div', 'xr-label-row');
         const button = make('button', 'xr-label', item.label + ' · ' + item.tech);
@@ -92,21 +114,21 @@
         item.node.classList.add('xr-region');
         labels.push(row);
       });
-      control.hidden = false;
       if (remember) requestAnimationFrame(() => {
         if (enabled && !document.querySelector('dialog[open]')) control.focus({ preventScroll: true });
       });
     } else {
-      if (dialog.open) dialog.close();
+      if (dialog.open) hide();
       labels.splice(0).forEach(row => row.remove());
       entries.forEach(item => item.node.classList.remove('xr-region'));
-      control.hidden = true;
+      toolbar.hidden = true;
+      document.documentElement.classList.remove('xr-active');
+      document.documentElement.style.removeProperty('--xr-scroll-header');
     }
     if (remember) {
       try { sessionStorage.setItem('xray-home', on ? '1' : '0'); } catch (_) { /* storage unavailable */ }
     }
   }
-  control.hidden = true;
   control.addEventListener('click', () => {
     setMode(false);
     const fallback = document.querySelector('.cmdk-hint') || document.querySelector('.term-btn');

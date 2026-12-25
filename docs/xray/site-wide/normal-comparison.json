@@ -1,0 +1,221 @@
+[
+  {
+    "device": "desktop",
+    "path": "/experience/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/about/",
+    "differentPixels": 30615,
+    "over8": 30549,
+    "over32": 30466,
+    "totalPixels": 6986880,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/resume/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/highlights/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/server-map/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/built-with-ai/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/accessibility/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/status/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/contact/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/credits/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/contact/sent/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/contact/not-sent/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/projects/ai-agents/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/projects/churn-of-ages/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/404.html",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/projects/texas-holdem-poker/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/about/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/experience/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/highlights/",
+    "differentPixels": 4,
+    "over8": 0,
+    "over32": 0,
+    "totalPixels": 899730,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/resume/",
+    "differentPixels": 14,
+    "over8": 0,
+    "over32": 0,
+    "totalPixels": 2483910,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/server-map/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/built-with-ai/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/accessibility/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/status/",
+    "differentPixels": 13,
+    "over8": 4,
+    "over32": 0,
+    "totalPixels": 1250340,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/credits/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/contact/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/contact/sent/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/contact/not-sent/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/projects/ai-agents/",
+    "differentPixels": 27,
+    "over8": 6,
+    "over32": 0,
+    "totalPixels": 2566980,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/404.html",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/projects/churn-of-ages/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/projects/texas-holdem-poker/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  }
+]

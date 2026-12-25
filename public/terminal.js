@@ -18,20 +18,18 @@
 
   // Output lines use two marks: [words](address) is a link, and {words} is a command you can tap.
   const COMMANDS = {
-    ...(location.pathname === '/' || location.pathname === '/index.html' ? {
-      xray: {
-        about: 'toggle the homepage technology explorer',
-        run: (arg) => {
-          if (!window.siteXray) return ['X-ray Mode is unavailable.'];
-          if (arg === 'off' && !window.siteXray.enabled || arg === 'on' && window.siteXray.enabled) {
-            return ['X-ray Mode is already ' + (window.siteXray.enabled ? 'on.' : 'off.')];
-          }
-          close();
-          window.siteXray.toggle();
-          return null;
-        },
+    xray: {
+      about: 'toggle the technology explorer',
+      run: (arg) => {
+        if (!window.siteXray) return ['X-ray Mode is unavailable.'];
+        if (arg === 'off' && !window.siteXray.enabled || arg === 'on' && window.siteXray.enabled) {
+          return ['X-ray Mode is already ' + (window.siteXray.enabled ? 'on.' : 'off.')];
+        }
+        close();
+        window.siteXray.toggle();
+        return null;
       },
-    } : {}),
+    },
     help: {
       about: 'what you can type here',
       run: () => [
