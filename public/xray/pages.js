@@ -97,7 +97,10 @@
         'The write-up uses a labeled row and readable body text for the game rules and progression.', 'public/projects/project.css'),
       entry(3, 'Rules diagram', 'Inline SVG, CSS', 'Illustrates the inputs and outputs of the rules.',
         'The inline SVG connects state, command and time to the rules and their outputs. The diagram has a text description for assistive technology.', 'public/projects/project.css'),
-      entry(4, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
+      entry('[aria-labelledby="state-explorer-title"]', 'State explorer', 'HTML, CSS, JavaScript',
+        'Illustrates the states and conditions in a fixed game example.',
+        'The explorer follows one field through placement and upgrade. Its fixed data describes when settlement completes each job.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
+      entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
         'The parts list uses shared numbered write-up styles.', 'public/projects/project.css')
     ],
     '/projects/texas-holdem-poker/': [
@@ -105,7 +108,10 @@
         'The write-up uses a labeled row and body text for the overview.', 'public/projects/project.css'),
       entry(3, 'Server diagram', 'Inline SVG, CSS', 'Illustrates the relationship between the browser and game servers.',
         'An inline SVG draws the connections and includes an accessible description. The diagram frame allows horizontal scrolling on phones.', 'public/projects/project.css'),
-      entry(4, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
+      entry('[aria-labelledby="state-explorer-title"]', 'State explorer', 'HTML, CSS, JavaScript',
+        'Illustrates the states and conditions in a fixed game example.',
+        'The explorer shows betting streets, fold endings and automatic board runout using fixed transition data.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
+      entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
         'The parts list uses shared numbered write-up styles.', 'public/projects/project.css')
     ]
   };
