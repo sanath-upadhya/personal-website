@@ -43,6 +43,31 @@ svg.xr-region { outline: 1px solid var(--sky); outline-offset: -1px; }
 }
 .xr-toolbar[hidden] { display: none; }
 html.xr-active { scroll-padding-top: calc(var(--xr-scroll-header, 72px) + 60px); }
+/* The About illustrations pin beneath the header and the enabled toolbar. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 521px) {
+  html.xr-active.js .trip .pic { top: max(var(--xr-sticky-top), calc(50vh - 240px)); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 521px) and (max-width: 820px) {
+  html.xr-active.js .trip .pic { top: var(--xr-sticky-top); }
+}
+html.xr-active .trek.live .stage {
+  top: var(--xr-sticky-top);
+  height: calc(100vh - var(--xr-sticky-top));
+  height: calc(100svh - var(--xr-sticky-top));
+}
+.xr-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.xr-quiet:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; border-radius: 4px; }
 @media (max-width: 640px) {
   html.xr-active { scroll-padding-top: 60px; }
 }

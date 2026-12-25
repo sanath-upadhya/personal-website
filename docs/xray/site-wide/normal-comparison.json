@@ -8,21 +8,18 @@
   {
     "device": "desktop",
     "path": "/about/",
-    "differentPixels": 30615,
-    "over8": 30549,
-    "over32": 30466,
-    "totalPixels": 6986880,
-    "layoutDifferences": 0
-  },
-  {
-    "device": "desktop",
-    "path": "/resume/",
     "differentPixels": 0,
     "layoutDifferences": 0
   },
   {
     "device": "desktop",
     "path": "/highlights/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/resume/",
     "differentPixels": 0,
     "layoutDifferences": 0
   },
@@ -40,14 +37,17 @@
   },
   {
     "device": "desktop",
-    "path": "/accessibility/",
+    "path": "/status/",
     "differentPixels": 0,
     "layoutDifferences": 0
   },
   {
     "device": "desktop",
-    "path": "/status/",
-    "differentPixels": 0,
+    "path": "/accessibility/",
+    "differentPixels": 27,
+    "over8": 0,
+    "over32": 0,
+    "totalPixels": 6778080,
     "layoutDifferences": 0
   },
   {
@@ -58,14 +58,17 @@
   },
   {
     "device": "desktop",
-    "path": "/contact/",
+    "path": "/credits/",
     "differentPixels": 0,
     "layoutDifferences": 0
   },
   {
     "device": "desktop",
-    "path": "/credits/",
-    "differentPixels": 0,
+    "path": "/contact/",
+    "differentPixels": 264,
+    "over8": 0,
+    "over32": 0,
+    "totalPixels": 1903680,
     "layoutDifferences": 0
   },
   {
@@ -83,12 +86,24 @@
   {
     "device": "desktop",
     "path": "/projects/ai-agents/",
-    "differentPixels": 0,
+    "differentPixels": 1252,
+    "over8": 167,
+    "over32": 0,
+    "totalPixels": 7045920,
     "layoutDifferences": 0
   },
   {
     "device": "desktop",
     "path": "/projects/churn-of-ages/",
+    "differentPixels": 222,
+    "over8": 0,
+    "over32": 0,
+    "totalPixels": 7303680,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "desktop",
+    "path": "/projects/texas-holdem-poker/",
     "differentPixels": 0,
     "layoutDifferences": 0
   },
@@ -99,9 +114,12 @@
     "layoutDifferences": 0
   },
   {
-    "device": "desktop",
-    "path": "/projects/texas-holdem-poker/",
-    "differentPixels": 0,
+    "device": "mobile",
+    "path": "/experience/",
+    "differentPixels": 33,
+    "over8": 33,
+    "over32": 31,
+    "totalPixels": 786630,
     "layoutDifferences": 0
   },
   {
@@ -112,38 +130,73 @@
   },
   {
     "device": "mobile",
-    "path": "/experience/",
+    "path": "/resume/",
     "differentPixels": 0,
     "layoutDifferences": 0
   },
   {
     "device": "mobile",
     "path": "/highlights/",
-    "differentPixels": 4,
-    "over8": 0,
-    "over32": 0,
-    "totalPixels": 899730,
-    "layoutDifferences": 0
-  },
-  {
-    "device": "mobile",
-    "path": "/resume/",
-    "differentPixels": 14,
-    "over8": 0,
-    "over32": 0,
-    "totalPixels": 2483910,
-    "layoutDifferences": 0
+    "original": [
+      390,
+      2307
+    ],
+    "current": [
+      390,
+      2328
+    ],
+    "layoutDifferences": 2,
+    "layoutChanges": [
+      {
+        "before": [
+          "FOOTER.",
+          0,
+          1846.1,
+          390,
+          460.7
+        ],
+        "after": [
+          "FOOTER.",
+          0,
+          1846.1,
+          390,
+          482.3
+        ]
+      },
+      {
+        "before": [
+          "DIV.wrap row",
+          0,
+          1886.1,
+          390,
+          380.7
+        ],
+        "after": [
+          "DIV.wrap row",
+          0,
+          1886.1,
+          390,
+          402.3
+        ]
+      }
+    ]
   },
   {
     "device": "mobile",
     "path": "/server-map/",
-    "differentPixels": 0,
+    "differentPixels": 288,
+    "over8": 9,
+    "over32": 0,
+    "totalPixels": 2186340,
     "layoutDifferences": 0
   },
   {
     "device": "mobile",
     "path": "/built-with-ai/",
-    "differentPixels": 0,
+    "differentPixels": 292,
+    "over8": 82,
+    "over32": 4,
+    "totalPixels": 2590770,
     "layoutDifferences": 0
   },
   {
@@ -155,15 +208,6 @@
   {
     "device": "mobile",
     "path": "/status/",
-    "differentPixels": 13,
-    "over8": 4,
-    "over32": 0,
-    "totalPixels": 1250340,
-    "layoutDifferences": 0
-  },
-  {
-    "device": "mobile",
-    "path": "/credits/",
     "differentPixels": 0,
     "layoutDifferences": 0
   },
@@ -175,8 +219,17 @@
   },
   {
     "device": "mobile",
-    "path": "/contact/",
+    "path": "/credits/",
     "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/contact/",
+    "differentPixels": 27,
+    "over8": 0,
+    "over32": 0,
+    "totalPixels": 629850,
     "layoutDifferences": 0
   },
   {
@@ -188,22 +241,19 @@
   {
     "device": "mobile",
     "path": "/contact/not-sent/",
-    "differentPixels": 0,
+    "differentPixels": 2,
+    "over8": 0,
+    "over32": 0,
+    "totalPixels": 429000,
     "layoutDifferences": 0
   },
   {
     "device": "mobile",
     "path": "/projects/ai-agents/",
-    "differentPixels": 27,
-    "over8": 6,
+    "differentPixels": 28,
+    "over8": 18,
     "over32": 0,
-    "totalPixels": 2566980,
-    "layoutDifferences": 0
-  },
-  {
-    "device": "mobile",
-    "path": "/404.html",
-    "differentPixels": 0,
+    "totalPixels": 2609490,
     "layoutDifferences": 0
   },
   {
@@ -215,6 +265,12 @@
   {
     "device": "mobile",
     "path": "/projects/texas-holdem-poker/",
+    "differentPixels": 0,
+    "layoutDifferences": 0
+  },
+  {
+    "device": "mobile",
+    "path": "/404.html",
     "differentPixels": 0,
     "layoutDifferences": 0
   }

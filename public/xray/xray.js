@@ -27,10 +27,30 @@
     const sticky = header && getComputedStyle(header).position === 'sticky';
     const height = (sticky ? header.getBoundingClientRect().height : 0) + 'px';
     toolbar.style.setProperty('--xr-header', height);
-    if (enabled) document.documentElement.style.setProperty('--xr-scroll-header', height);
+    if (enabled) {
+      const root = document.documentElement.style;
+      root.setProperty('--xr-scroll-header', height);
+      root.setProperty('--xr-sticky-top', (parseFloat(height) + toolbar.getBoundingClientRect().height + 8) + 'px');
+    }
   }
   window.addEventListener('resize', measureHeader);
-  if (header && 'ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
+  if ('ResizeObserver' in window) {
+    const sizes = new ResizeObserver(measureHeader);
+    if (header) sizes.observe(header);
+    sizes.observe(toolbar);
+  }
+  // Quiet visits hide the corner controls. Keep a plain, in-page entry in the
+  // existing footer so touch visitors can still open the explorer.
+  let quietControl;
+  try {
+    const footer = document.querySelector('footer small');
+    if (sessionStorage.getItem('quiet') === '1' && matchMedia('(hover: none) and (pointer: coarse)').matches && footer) {
+      quietControl = make('button', 'xr-quiet', 'X-ray Mode');
+      quietControl.type = 'button';
+      quietControl.setAttribute('aria-pressed', 'false');
+      footer.append(' · ', quietControl);
+    }
+  } catch (_) { /* storage unavailable */ }
   const dialog = make('dialog', 'xr-dialog');
   dialog.setAttribute('aria-labelledby', 'xr-title');
   const title = make('h2', 'xr-title');
@@ -95,9 +115,10 @@
   function setMode(on, remember = true) {
     if (enabled === on) return;
     enabled = on;
+    quietControl?.setAttribute('aria-pressed', String(on));
     if (on) {
-      measureHeader();
       toolbar.hidden = false;
+      measureHeader();
       document.documentElement.classList.add('xr-active');
       entries.forEach(item => {
         const row = make('div', 'xr-label-row');
@@ -124,6 +145,7 @@
       toolbar.hidden = true;
       document.documentElement.classList.remove('xr-active');
       document.documentElement.style.removeProperty('--xr-scroll-header');
+      document.documentElement.style.removeProperty('--xr-sticky-top');
     }
     if (remember) {
       try { sessionStorage.setItem('xray-home', on ? '1' : '0'); } catch (_) { /* storage unavailable */ }
@@ -131,9 +153,10 @@
   }
   control.addEventListener('click', () => {
     setMode(false);
-    const fallback = document.querySelector('.cmdk-hint') || document.querySelector('.term-btn');
+    const fallback = quietControl || document.querySelector('.cmdk-hint') || document.querySelector('.term-btn');
     fallback?.focus({ preventScroll: true });
   });
+  quietControl?.addEventListener('click', () => setMode(!enabled));
   window.siteXray = {
     toggle: () => setMode(!enabled),
     enable: () => setMode(true),

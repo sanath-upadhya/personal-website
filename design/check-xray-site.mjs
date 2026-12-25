@@ -30,8 +30,15 @@ try {
       assert.equal(await page.locator('.xr-label').count(), 0, path + ' starts normal');
       if (shots) await page.screenshot({ path: shots + '/' + device + '-' + name + '-normal.png',
         fullPage: true, animations: 'disabled' });
-      // Use keyboard activation on desktop and the existing terminal on touch.
-      if (device === 'desktop' || path === '/highlights/') {
+      // Quiet touch visits use the footer action without a keyboard shortcut.
+      if (device === 'mobile' && path === '/highlights/') {
+        if (process.env.XRAY_FIX_SHOTS) {
+          mkdirSync(process.env.XRAY_FIX_SHOTS, { recursive: true });
+          await page.locator('.xr-quiet').scrollIntoViewIfNeeded();
+          await page.screenshot({ path: process.env.XRAY_FIX_SHOTS + '/mobile-quiet-footer.png' });
+        }
+        await page.locator('.xr-quiet').tap();
+      } else if (device === 'desktop') {
         await page.keyboard.press('Control+k');
         await page.locator('#cmdk-input').fill('X-ray');
         await page.keyboard.press('Enter');
@@ -82,7 +89,15 @@ try {
       if (device === 'mobile') await page.locator('.xr-control').tap();
       else await page.locator('.xr-control').click();
       assert.equal(await page.locator('.xr-label').count(), 0);
-      if (path === '/highlights/') await page.evaluate(() => sessionStorage.removeItem('quiet'));
+      if (path === '/highlights/') {
+        if (device === 'mobile') {
+          await page.goto(base + '/about/');
+          await page.locator('.xr-quiet').tap();
+          await page.locator('.xr-control').tap();
+          assert.equal(await page.locator('.xr-quiet').getAttribute('aria-pressed'), 'false');
+        }
+        await page.evaluate(() => sessionStorage.removeItem('quiet'));
+      }
       console.log(device, path, 'passed');
     }
     // Exercise the existing controls in both modes without submitting a form.

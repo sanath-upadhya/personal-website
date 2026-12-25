@@ -7,7 +7,8 @@ My personal website: static pages, no build step. The one piece of code that run
 On any page, choose **Toggle X-ray Mode** from the jump menu or type
 `xray` in the terminal. The sticky control turns it off. The choice is kept
 for the current tab and follows navigation between pages. Quiet visits hide
-the corner buttons as usual, while the keyboard shortcuts remain available.
+the corner buttons. Touch visitors can use the X-ray Mode action in the
+footer, and keyboard shortcuts remain available.
 
 `public/xray/annotations.js` describes the homepage sections and
 `public/xray/pages.js` supplies the inner-page annotations and source files.
@@ -22,9 +23,10 @@ For the full-site sweep, run `node design/check-xray-site.mjs`. The
 `design/capture-xray-site.mjs` script saves full-page normal and X-ray shots
 and compares them with the saved visual baselines. Set `XRAY_SHOTS` to the
 output directory. `design/check-xray-normal.mjs` compares normal pages with
-`origin/main` under reduced motion and quiet-visit conditions. Set
+`origin/main` under reduced motion using the complete reference public tree. Set
 `XRAY_REF` to compare with another Git reference and `XRAY_REPORT` to save
-the results.
+the results. `node design/check-xray-stories.mjs` checks the About illustrations
+with and without the toolbar.
 
 - `public/` is everything the site serves. Edit `public/index.html` and open it in a browser to check it.
 - It's served by the Caddy on the VPS (`caddy/sites/personal-site.caddy` in my `server-edge` repo, checked out at `/opt/server-edge`), which reads this folder from `/opt/personal-website/public`.
