@@ -1,0 +1,85 @@
+/* Guess the place, the game on the About page. guess.js adds this stylesheet when the game opens. */
+.gp{width:min(1080px,calc(100vw - 32px),max(660px,(100dvh - 370px)*2.8));max-width:none;max-height:calc(100dvh - 16px);border:0;border-radius:22px;padding:0;background:var(--sea);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain}
+.gp::backdrop{background:rgba(7,26,46,.8)}
+.gp [hidden]{display:none}
+.gp button{font-family:inherit;cursor:pointer}
+.gp :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.gp h3:focus{outline:0}
+.gp p{margin:0}
+.gp .btn{border:0}
+.gp .btn.ghost{border:1.5px solid var(--sky);background:none}
+.gp .btn.ghost:hover{background:var(--sky)}
+
+.gp-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px 20px;padding:12px 14px 12px 24px;background:var(--sea);border-bottom:1px solid var(--line)}
+.gp-top h2{font-size:26px}
+.gp-count{margin-left:auto!important;color:var(--soft);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gp-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center}
+
+/* laptop: the drawing with the words beside it, and both maps below */
+.gp-round{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;padding:20px 24px 24px}
+.gp-art{display:block;width:288px;height:auto;aspect-ratio:8/5;border-radius:16px;background:var(--sky)}
+.gp-tabs{display:none}
+.gp-maps{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:719fr 353fr;gap:20px}
+.gp-side h3{font-size:16px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.gp-say{grid-row:1;grid-column:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.gp-big{font-size:clamp(26px,3.4vw,38px);font-weight:300;line-height:1.1;text-wrap:balance}
+.gp-small{color:var(--soft);margin-top:8px!important}
+.gp-go:disabled{background:var(--line);color:var(--soft);cursor:default}
+
+.gp-map{position:relative;aspect-ratio:var(--wide);background:var(--deep);border-radius:16px;overflow:hidden;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gp-over .gp-map{cursor:default}
+.gp-land :is(img,svg){display:block;width:100%;height:auto}
+.gp-line{position:absolute;inset:0;width:100%;height:100%}
+.gp-line line{stroke:#fff;stroke-width:3;stroke-dasharray:.1 8;stroke-linecap:round}
+.gp-pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;box-shadow:0 0 0 3px var(--deep)}
+.gp-pin.mine{background:#fff}
+.gp-pin.real{background:var(--pink);z-index:1}
+
+/* the score */
+.gp-end{padding:28px 24px 32px;text-align:center}
+.gp-score{color:var(--soft);font-size:18px}
+.gp-score b{color:var(--ink);font-size:clamp(60px,9vw,88px);font-weight:300;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gp-end h3{font-size:clamp(28px,4vw,40px);color:var(--pink);margin:10px 0 8px}
+.gp-line2{color:var(--soft);max-width:44ch;margin-inline:auto!important;text-wrap:balance}
+.gp-end ol{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.gp-end li img{display:block;width:100%;height:auto;border-radius:12px;background:var(--sky)}
+.gp-end li b{display:block;font-size:16px;font-weight:600;line-height:1.25;margin-top:10px}
+.gp-end li span{color:var(--soft);font-size:15px}
+.gp-end .cta{justify-content:center}
+
+@media(prefers-reduced-motion:no-preference){
+  .gp-pin.mine{animation:gp-drop .18s ease-out}
+  .gp-pin.real{animation:gp-pop .35s ease-out}
+  @keyframes gp-drop{from{transform:translateY(-14px);opacity:0}}
+  @keyframes gp-pop{from{transform:scale(0)}60%{transform:scale(1.4)}}
+}
+
+/* phones: one map at a time, picked with the two buttons above it */
+@media(max-width:700px){
+  .gp{width:calc(100vw - 16px)}
+  .gp-top{padding:8px 8px 8px 16px}
+  .gp-top h2{font-size:20px;white-space:nowrap}
+  .gp-count{font-size:15px}
+  .gp-count span{display:none}
+  .gp-round{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px 16px}
+  .gp-art{width:min(100%,19dvh*1.6);margin:0 auto}
+  .gp-tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--deep)}
+  .gp-tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:var(--soft);font-size:15px;font-weight:600}
+  .gp-tabs [aria-pressed=true]{background:var(--sky);color:var(--sea)}
+  .gp-maps,.gp-say{grid-row:auto;grid-column:auto}
+  .gp-maps{grid-template-columns:minmax(0,1fr);gap:0}
+  .gp-side{display:none;width:min(100%,33dvh*var(--wide));margin:0 auto}
+  .gp-side.on{display:block}
+  .gp-side h3{display:none}
+  /* the button is a row of its own, and stays in sight on the shortest phones */
+  .gp-say{display:contents}
+  .gp-say .btn{justify-content:center;position:sticky;bottom:10px;z-index:2}
+  .gp-say [role=status]{min-height:52px;text-align:center}
+  .gp-big{font-size:24px}
+  .gp-small{margin-top:4px!important;font-size:16px;line-height:1.4}
+  .gp-end{padding:20px 16px 24px}
+  .gp-end ol{grid-template-columns:minmax(0,1fr);gap:10px;text-align:left;margin:20px 0}
+  .gp-end li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:12px}
+  .gp-end li b{margin:0}
+}
+@media(max-width:359px){.gp-top{padding-left:12px}.gp-top h2{font-size:17px}.gp-count{font-size:13px}.gp-top{gap:8px}}

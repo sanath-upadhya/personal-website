@@ -17,6 +17,9 @@
       (/extras/boss.js and boss.css, loaded only when someone presses "Face Svarbhanu"), and
       beating him fills in the line after the credits on /credits/.
 
+   Guess the place, the game on the About page (/about/guess.js), isn't hidden, but a score of 400
+   or more earns "Local guide" the same way.
+
    Sounds come from /extras/sound.js, and play only for visitors who turn on its footer switch.
 
    Progress is kept only in this browser (localStorage, key "extras"). Nothing is sent anywhere.
@@ -67,6 +70,7 @@
     ['raid', 'Held the camp', 'Won the raid on the not-found page'],
     ['drill', 'Put out the fire', 'Fixed the pretend outage on the status page'],
     ['source', 'Read the source', 'Found Vasuki in the page source and typed his name'],
+    ['guess', 'Local guide', 'Scored 400 or more in Guess the place'],
     // from the calendar (/calendar/effects.js), on their own days
     ['kite', 'Kite cutter', "Cut a kite's string on Makar Sankranti"],
     ['pot', 'Pot breaker', 'Broke the dahi handi on Janmashtami'],
