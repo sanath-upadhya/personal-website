@@ -406,7 +406,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
         svg.style.setProperty('--gray', mix('#1f3249', '#8495a8', light));
         svg.style.setProperty('--pale', mix('#33475f', '#c3ced9', light));
         svg.querySelectorAll('.gray,.pale').forEach((el) => { el.style.opacity = over * 0.9; });
-        svg.querySelectorAll('.haze').forEach((el) => { el.style.opacity = now.fog ? 0.38 : 0; });
+        svg.querySelectorAll('.haze').forEach((el) => { el.style.opacity = !now.fog ? 0 : over ? 0.2 : 0.38; });
         part('.snowcaps').style.opacity = now.fall === 'snow' ? 0.95 : 0;
 
         // the sun and the moon each cross from left to right, kept near the middle so a phone sees them
