@@ -18,6 +18,61 @@
     el.addEventListener('click', click);
     return el;
   };
+  // A disclosure of ordinary buttons keeps the popup styled and keyboard accessible.
+  let pickerId = 0;
+  const closePicker = root => {
+    root.classList.remove('se-open');
+    root.querySelector('.se-picker-trigger').setAttribute('aria-expanded', 'false');
+    root.querySelector('.se-picker-options').hidden = true;
+  };
+  document.addEventListener('pointerdown', event => {
+    for (const root of document.querySelectorAll('.se-picker.se-open')) {
+      if (!root.contains(event.target)) closePicker(root);
+    }
+  });
+  function makePicker(label, options, value, change) {
+    const root = element('div', 'se-picker');
+    const id = 'se-options-' + ++pickerId;
+    const trigger = button('', 'se-picker-trigger', () => {
+      if (trigger.getAttribute('aria-expanded') === 'true') return closePicker(root);
+      root.classList.add('se-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      list.hidden = false;
+      list.querySelector('[aria-pressed="true"]')?.focus();
+    });
+    trigger.setAttribute('aria-label', label + ': ' + options.find(([key]) => String(key) === String(value))[1]);
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', id);
+    trigger.append(element('span', '', options.find(([key]) => String(key) === String(value))[1]),
+      element('span', 'se-picker-chevron', '⌄'));
+    trigger.lastChild.setAttribute('aria-hidden', 'true');
+    const list = element('div', 'se-picker-options');
+    list.id = id;
+    list.hidden = true;
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', label);
+    for (const [key, text] of options) {
+      const option = button(text, 'se-picker-option', () => {
+        closePicker(root);
+        change(String(key));
+      });
+      option.dataset.value = key;
+      option.setAttribute('aria-pressed', String(String(key) === String(value)));
+      list.append(option);
+    }
+    root.append(trigger, list);
+    root.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !list.hidden) {
+        event.preventDefault();
+        closePicker(root);
+        trigger.focus();
+      }
+    });
+    root.addEventListener('focusout', event => {
+      if (!root.contains(event.relatedTarget)) closePicker(root);
+    });
+    return root;
+  }
   for (const host of document.querySelectorAll('[data-state-explorer]')) {
     const example = window.stateExplorerExamples?.[host.dataset.stateExplorer];
     if (!example) continue;
@@ -37,11 +92,9 @@
     const status = element('div', 'sr');
     status.setAttribute('role', 'status');
     const guide = element('div', 'se-guide');
-    const guideLabel = element('label', 'se-label', 'Follow a path');
-    const picker = element('select', 'se-picker');
-    // Each explorer lives on its own page.
-    picker.id = 'se-path';
-    guideLabel.htmlFor = picker.id;
+    const guideLabel = element('p', 'se-label', 'Follow a path');
+    const pickerSlot = element('div', 'se-path-picker');
+    let pathChoice = 0;
     const controls = element('div', 'se-controls');
     const count = element('span', 'se-count');
     const last = element('p', 'se-count');
@@ -57,7 +110,7 @@
       render();
     });
     controls.append(previous, count, next);
-    guide.append(guideLabel, picker, controls, last);
+    guide.append(guideLabel, pickerSlot, controls, last);
     side.append(panel, guide);
     graph.append(graphTitle, canvas, legend);
     layout.append(graph, side);
@@ -66,7 +119,7 @@
     let current, view, selected, step = 0, context = 'facing', action = '';
     let lastWidth = 0;
     const tabButtons = new Map();
-    const pathIndex = () => Number(picker.value) || 0;
+    const pathIndex = () => pathChoice;
     const stateMap = () => new Map(current.states.map(s => [s.id, s]));
     const focusNode = id => canvas.querySelector('[data-state="' + id + '"]')?.focus({ preventScroll: true });
 
@@ -174,24 +227,16 @@
     function actionPanel() {
       const box = element('div', 'se-actions');
       box.append(element('p', 'se-label', 'Betting actions'));
-      const label = element('label', 'se-action-label', 'Example decision');
-      const choices = element('select', 'se-picker');
+      const label = element('p', 'se-action-label', 'Example decision');
       const contexts = Object.entries(example.betting).filter(([, c]) => !c.postFlop || selected !== 'pre');
       if (!contexts.some(([key]) => key === context)) context = 'facing';
-      for (const [key, c] of contexts) {
-        const option = element('option', '', c.label);
-        option.value = key;
-        choices.append(option);
-      }
-      choices.value = context;
-      choices.addEventListener('change', () => {
-        context = choices.value;
+      const choices = makePicker('Example decision', contexts.map(([key, c]) => [key, c.label]), context, key => {
+        context = key;
         action = '';
         render();
-        panel.querySelector('.se-actions select').focus();
+        panel.querySelector('.se-picker-trigger').focus();
       });
-      label.append(choices);
-      box.append(label);
+      box.append(label, choices);
       const row = element('div', 'se-controls');
       for (const name of example.betting[context].actions) {
         const choice = button(name, 'se-action', () => {
@@ -238,6 +283,17 @@
       }
       last.textContent = edge ? 'Last transition · ' + edge.label : '';
     }
+    function refreshPathPicker() {
+      pickerSlot.replaceChildren(makePicker('Follow a path', current.paths.map(([label], i) => [i, label]), pathChoice, key => {
+        pathChoice = Number(key);
+        step = 0;
+        selected = current.paths[pathIndex()][1][0];
+        action = '';
+        refreshPathPicker();
+        render();
+        pickerSlot.querySelector('.se-picker-trigger').focus();
+      }));
+    }
     function setView(key) {
       view = key;
       current = views.find(([id]) => id === key)[2];
@@ -255,13 +311,8 @@
         item.append(element('i', 'se-line se-line-' + kind), document.createTextNode(text));
         legend.append(item);
       }
-      picker.replaceChildren();
-      current.paths.forEach(([label], i) => {
-        const option = element('option', '', label);
-        option.value = i;
-        picker.append(option);
-      });
-      picker.value = '0';
+      pathChoice = 0;
+      refreshPathPicker();
       render();
     }
     for (const [key, label] of views) {
@@ -269,12 +320,6 @@
       tabs.append(tab);
       tabButtons.set(key, tab);
     }
-    picker.addEventListener('change', () => {
-      step = 0;
-      selected = current.paths[pathIndex()][1][0];
-      action = '';
-      render();
-    });
     setView(views[0][0]);
     host.hidden = false;
     draw();
