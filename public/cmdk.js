@@ -116,6 +116,7 @@
       const li = el('li', { id: it.id, role: 'option', 'data-i': i, 'aria-selected': 'false' }, it.label);
       if (it.newTab) li.append(el('span', { class: 'sr' }, ' (opens in a new tab)'));
       if (/^https?:/.test(it.href)) li.append(el('span', { class: 'cmdk-ext', 'aria-hidden': 'true' }, '↗'));
+      if (it.href === 'terminal:') li.append(el('kbd', { class: 'cmdk-key', 'aria-hidden': 'true' }, '`')); // its own key, from /terminal.js
       list.append(li);
     });
     status.textContent = matches.length ? (input.value.trim() ? matches.length + (matches.length === 1 ? ' result' : ' results') : '') : 'Nothing matches that. Just keep searching.';
