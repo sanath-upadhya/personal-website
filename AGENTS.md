@@ -69,6 +69,28 @@ system) and `visual-baseline/README.md` (how to compare screenshots) before you 
 4. Include before/after screenshots (desktop and phone) in the PR for any UI change.
 5. Update `README.md` (and `DESIGN_GUIDELINES.md` if you added a reusable pattern) in the same PR.
 
+## Pull Request Requirements
+
+Every pull request must follow the repository's `.github/PULL_REQUEST_TEMPLATE.md`.
+
+Before creating a pull request, the coding agent must:
+
+1. Read and follow `AGENTS.md`.
+2. Read and follow `DESIGN_GUIDELINES.md`.
+3. Complete the PR Compliance Checklist in the pull request description.
+4. Describe the implementation and any relevant design or architectural decisions.
+5. Document the tests performed and their results.
+6. Include desktop and mobile screenshots for UI changes.
+
+### Important Rules
+
+- Do not mark checklist items as complete unless they have actually been verified.
+- If a checklist item is not applicable, explicitly state why.
+- Do not introduce unauthorized redesigns or visual changes.
+- Do not modify unrelated files or perform unrelated refactoring.
+- Preserve existing functionality unless the task explicitly requires changing it.
+- Do not merge pull requests automatically. The repository owner is responsible for reviewing and merging them.
+
 ## Merging and deploying
 
 Never merge, deploy, push to `main` or run anything on the server without explicit approval from
