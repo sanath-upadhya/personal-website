@@ -5,7 +5,9 @@
        python3 design/build-place-art.py
        node design/build-places.mjs
    It works out where each dot goes, nudges dots that would sit on top of each other, and writes
-   the lists between the "places" markers in public/about/index.html.
+   the lists between the "places" markers in public/about/index.html. Each place also gets data-at,
+   its true spot before any nudge (percent from the left and top), which the Guess the place game
+   (public/about/guess.js) scores against.
 
    The two dotted maps (public/about/map-*.svg) only need rebuilding if MAPS changes:
        npm install --no-save world-atlas@2 us-atlas@3 topojson-client@3
@@ -84,6 +86,9 @@ const spot = (id, lat, lon) => {
   const { box, squeeze } = MAPS[id];
   return [(lon - box[0]) * squeeze * sizes[id].unit, (box[3] - lat) * sizes[id].unit];
 };
+const percent = (id, x, y) => [x / sizes[id].width * 100, y / HEIGHT * 100];
+// how many miles a map covers from top to bottom, for scoring in Guess the place
+const miles = (id) => Math.round((MAPS[id].box[3] - MAPS[id].box[2]) * 69);
 // a drawing is named after its place, such as st-louis.svg
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -93,7 +98,7 @@ function pins(id) {
     const [x, y] = spot(id, lat, lon);
     if (x < 0 || x > sizes[id].width || y < 0 || y > HEIGHT) throw new Error(`${name} is off the ${MAPS[id].title} map`);
     if (!existsSync(new URL(`places/${slug(name)}.svg`, ABOUT))) throw new Error(`${name} has no drawing yet, see design/build-place-art.py`);
-    return { name, area, lived, x, y };
+    return { name, area, lived, x, y, at: percent(id, x, y) };
   });
   // push dots that are too close apart, a little at a time
   for (let round = 0; round < 200; round++) {
@@ -105,16 +110,16 @@ function pins(id) {
       a.x -= dx / d * push; a.y -= dy / d * push; b.x += dx / d * push; b.y += dy / d * push;
     }
   }
-  return list.map(({ name, area, lived, x, y }) => {
-    const left = x / sizes[id].width * 100, top = y / HEIGHT * 100;
+  return list.map(({ name, area, lived, x, y, at }) => {
+    const [left, top] = percent(id, x, y);
     const cls = [lived && 'lived', top < 50 && 'under'].filter(Boolean).join(' ');
-    return `              <li${cls ? ` class="${cls}"` : ''} style="left:${left.toFixed(1)}%;top:${top.toFixed(1)}%"><button type="button"><span class="tip"><img data-src="/about/places/${slug(name)}.svg" width="480" height="300" alt=""><b>${esc(name)}</b><span class="sr">${area ? `, ${esc(area)}` : ''}. ${lived ? 'Lived there' : 'Visited'}.</span></span></button></li>`;
+    return `              <li${cls ? ` class="${cls}"` : ''} style="left:${left.toFixed(1)}%;top:${top.toFixed(1)}%" data-at="${at.map((n) => n.toFixed(1)).join(' ')}"><button type="button"><span class="tip"><img data-src="/about/places/${slug(name)}.svg" width="480" height="300" alt=""><b>${esc(name)}</b><span class="sr">${area ? `, ${esc(area)}` : ''}. ${lived ? 'Lived there' : 'Visited'}.</span></span></button></li>`;
   }).join('\n');
 }
 
 const block = Object.entries(MAPS).map(([id, m]) => `          <div class="place-${id}">
             <h3 id="places-${id}">${m.title}</h3>
-            <div class="map">
+            <div class="map" data-miles="${miles(id)}">
               <img src="/about/${m.file}" width="${sizes[id].width}" height="${HEIGHT}" alt="" loading="lazy">
               <ul aria-labelledby="places-${id}">
 ${pins(id)}
