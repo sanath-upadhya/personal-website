@@ -99,7 +99,7 @@
         'The inline SVG connects state, command and time to the rules and their outputs. The diagram has a text description for assistive technology.', 'public/projects/project.css'),
       entry('[aria-labelledby="state-explorer-title"]', 'State explorer', 'HTML, CSS, JavaScript',
         'Illustrates the states and conditions in a fixed game example.',
-        'The explorer follows one field through placement and upgrade. Its fixed data describes when settlement completes each job.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
+        'The explorer shows the chapter-one treasure lifecycle, independent rope shifts and separate camp and raid resumption examples.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
       entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
         'The parts list uses shared numbered write-up styles.', 'public/projects/project.css')
     ],
@@ -110,7 +110,7 @@
         'An inline SVG draws the connections and includes an accessible description. The diagram frame allows horizontal scrolling on phones.', 'public/projects/project.css'),
       entry('[aria-labelledby="state-explorer-title"]', 'State explorer', 'HTML, CSS, JavaScript',
         'Illustrates the states and conditions in a fixed game example.',
-        'The explorer shows betting streets, fold endings and automatic board runout using fixed transition data.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
+        'The explorer shows betting streets, actions, early endings and a separate shared-table recovery example.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
       entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
         'The parts list uses shared numbered write-up styles.', 'public/projects/project.css')
     ]

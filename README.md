@@ -128,27 +128,31 @@ Each app has a write-up page at `public/projects/<name>/index.html` (served as `
 ### Interactive state explorer
 
 The Hold’em and Churn of Ages write-ups include an **Interactive state explorer** immediately
-after the architecture diagram. Select any state to see its explanation and outlined next
-states, then use the transition buttons to follow a condition. The examples are fixed and
-run entirely in the page. Without JavaScript, a short explanation remains visible.
+after the architecture diagram. Select a box to highlight its outgoing arrows and read their
+conditions, follow a transition, or step through a fixed path. Hold’em also offers sample betting
+decisions and a separate recovery map. Churn separates the chapter-one treasure lifecycle,
+each side’s rope shift, camp settlement and raid resumption. The maps run entirely in the
+page and use no live data. Static explanations remain available without JavaScript.
 
 The shared renderer and scoped styles live in `public/state-explorer/explorer.js` and
-`explorer.css`. Edit `data.js` to maintain each example's states, descriptions and outgoing
-conditions. Hold’em shows the normal streets, automatic all-in runout and a fold ending.
-“Hand complete” represents the end event after the engine clears the hand. Recovery is
-explained separately. Sources include [TableEngine](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/backend/holdem-engine/src/main/java/com/poker/holdem/engine/TableEngine.java),
-[BettingRound](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/backend/holdem-engine/src/main/java/com/poker/holdem/model/BettingRound.java)
-and [architecture](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/docs/architecture.md).
+`explorer.css`. Edit `data.js` for states, edges, example paths and betting decisions.
+The layout code routes the arrows for each diagram type. Hold’em’s action choices can leave
+the hand on the same street; the engine decides when to advance or end it. Hand complete
+is a display state. Shared-table recovery restores the starting snapshot and replays commands.
+Practice tables run in memory. Sources include [TableEngine](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/bcf95f8fc1feba498100126f9c2afb1b965a42eb/backend/holdem-engine/src/main/java/com/poker/holdem/engine/TableEngine.java),
+[LegalActions](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/bcf95f8fc1feba498100126f9c2afb1b965a42eb/backend/holdem-engine/src/main/java/com/poker/holdem/engine/LegalActions.java),
+[TableActor](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/bcf95f8fc1feba498100126f9c2afb1b965a42eb/backend/app/src/main/java/com/poker/holdem/table/TableActor.java)
+and [architecture](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/bcf95f8fc1feba498100126f9c2afb1b965a42eb/docs/architecture.md).
 
-Churn illustrates one field's placement and upgrade. A finish time alone does not run a
-game loop. Settlement applies due work when the camp is read or a command is applied.
-Other camp jobs and raids progress separately. Sources include
-[Rules](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/Rules.java),
-[Settler](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/Settler.java),
-[Building](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/model/Building.java),
-[BuildingCatalog](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/catalog/BuildingCatalog.java),
-[CampService](https://github.com/sanath-upadhya/churn-of-ages/blob/main/server/src/main/java/com/churnofages/server/camp/CampService.java)
-and [RaidRules](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/raid/RaidRules.java).
+Churn’s treasure map illustrates Kamadhenu in chapter one. Other chapters have different
+rules, including events and the finale countdown. Rope shifts and resource production have
+independent timing. Settlement uses recorded times when the camp is read or a command is
+applied. Active raids can be rebuilt from their stored setup, seed and inputs. Sources include
+[ChapterRules](https://github.com/sanath-upadhya/churn-of-ages/blob/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd/rules/src/main/java/com/churnofages/rules/chapter/ChapterRules.java),
+[ChurnRules](https://github.com/sanath-upadhya/churn-of-ages/blob/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd/rules/src/main/java/com/churnofages/rules/churn/ChurnRules.java),
+[Settler](https://github.com/sanath-upadhya/churn-of-ages/blob/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd/rules/src/main/java/com/churnofages/rules/Settler.java),
+[ChurnService](https://github.com/sanath-upadhya/churn-of-ages/blob/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd/server/src/main/java/com/churnofages/server/churn/ChurnService.java)
+and [RaidService](https://github.com/sanath-upadhya/churn-of-ages/blob/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd/server/src/main/java/com/churnofages/server/raid/RaidService.java).
 
 Run `node design/check-state-explorer.mjs` against the local static server using the
 Playwright setup in `visual-baseline/README.md`.
