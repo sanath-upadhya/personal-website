@@ -38,6 +38,19 @@
         ...HELP.map(([c, d]) => ['{' + c + '}', d]),
       ],
     },
+    challenge: {
+      about: 'start a three-round site exploration challenge',
+      run: (arg) => {
+        if (arg === 'exit') return ['No challenge is active.'];
+        if (challengeRound) return ['The challenge is already in progress. Continue this round, or type {challenge exit} to leave.'];
+        challengeRound = 1;
+        return [
+          'Welcome to the three-round site challenge. Find the commands that explore this site.',
+          ...challengePrompt(),
+        ];
+      },
+    },
+    hint: { about: 'reveal the current challenge answer', run: () => ['Start {challenge} to get a hint.'] },
     whoami: {
       about: 'who runs this place',
       run: () => [
@@ -100,9 +113,9 @@
     exit: { about: 'close this (or press Esc)', run: () => { setTimeout(close, 700); return ["I'll be back."]; } },
   };
   const ALIASES = { ls: 'projects', '?': 'help', man: 'help', quit: 'exit', cv: 'resume', about: 'whoami' };
-  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'making', 'status', 'today', ...(COMMANDS.xray ? ['xray'] : []), 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
+  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'making', 'status', 'today', ...(COMMANDS.xray ? ['xray'] : []), 'challenge', 'hint', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
     .map((c) => [c, c === 'play poker' ? "open Texas Hold'em Poker" : c === 'play churn' ? 'open Churn of Ages' : COMMANDS[c].about]);
-  const CHIPS = ['help', 'projects', 'play poker', 'resume', 'contact', 'exit'];
+  const CHIPS = ['help', 'challenge', 'projects', 'play poker', 'resume', 'contact', 'exit'];
 
   // A few extras that help doesn't list.
   function extra(cmd, arg, raw) {
@@ -131,7 +144,37 @@
     return ['command not found: ' + raw.split(/\s+/)[0] + '. Type {help} to see what works here.'];
   }
 
-  let dialog, out, input, opener, built = false, history = [], back = 0;
+  let dialog, out, input, opener, built = false, history = [], back = 0, challengeRound = 0;
+
+  const CHALLENGE = [
+    { answer: 'help', clue: 'Find the command that lists the commands available here.' },
+    { answer: 'projects', clue: "Find the command that lists Sanath's projects." },
+    { answer: 'xray', clue: "Find the command that opens this site's technology explorer." },
+  ];
+
+  function challengePrompt() {
+    const round = CHALLENGE[challengeRound - 1];
+    return ['Round ' + challengeRound + ' of 3', round.clue, 'Type {hint} if you need a nudge. Type {challenge exit} to leave.'];
+  }
+
+  function challengeAnswer(raw) {
+    const answer = raw.trim().toLowerCase().split(/\s+/).join(' ');
+    if (answer === 'challenge exit') {
+      challengeRound = 0;
+      return ['Challenge ended. The terminal is back to normal.'];
+    }
+    if (answer === 'challenge') return ['The challenge is already in progress. Continue this round, or type {challenge exit} to leave.'];
+    if (answer === 'hint') return ['The command is {' + CHALLENGE[challengeRound - 1].answer + '}.'];
+    if (answer === CHALLENGE[challengeRound - 1].answer) {
+      challengeRound++;
+      if (challengeRound > CHALLENGE.length) {
+        challengeRound = 0;
+        return ['You found all three commands. Challenge complete. The terminal is back to normal.'];
+      }
+      return ['That is right.'].concat(challengePrompt());
+    }
+    return ["Not quite. Try another command, or type {hint} for a nudge."];
+  }
 
   function el(tag, attrs, text) {
     const n = document.createElement(tag);
@@ -240,6 +283,10 @@
     const [word, ...rest] = raw.split(/\s+/);
     const cmd = ALIASES[word.toLowerCase()] || word.toLowerCase();
     const arg = rest.join(' ').toLowerCase();
+    if (challengeRound) {
+      say(challengeAnswer(raw));
+      return;
+    }
     const c = COMMANDS[cmd];
     say(c ? c.run(arg) : extra(cmd, arg, raw), c ? '' : 'err');
   }

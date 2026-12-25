@@ -255,4 +255,20 @@ The home page's card for it ("One server to run them all, and in the containers 
 
 ## Terminal mode and the console note
 
+### Terminal Challenge
+
+Type `challenge` in the terminal or select its quick command to start three
+rounds. Follow each clue and submit the command you think it describes. Use
+`hint` to reveal the answer or `challenge exit` to leave. Commands accept
+capitalization and surrounding whitespace. Answers are checked without running
+their usual actions, including `xray`. Incorrect answers can be retried.
+
+Typing `challenge` during a round keeps your current progress. Closing and
+reopening the terminal resumes the same round. Completing or exiting returns
+the terminal to normal commands. Progress lives only in the current page's
+memory and resets on navigation or reload. The help output lists the challenge
+and hint commands, and the command buttons and on-screen input work with touch.
+
+### Terminal opening and commands
+
 `public/terminal.js` (with `public/terminal.css`) is a small command line on every page. Visitors open it with the backtick key, the `>_` button in the bottom corner, "Open the terminal" in the Cmd+K menu, or Terminal in the footer. The corner button shows the backtick key on devices with a keyboard (the Cmd+K row shows it too), a tip on hover or keyboard focus ("Open the terminal (try help)", which Escape hides), and a small pink dot until the terminal has been opened once in that browser (localStorage key `term-seen`; nothing is sent anywhere). On phones it stays a plain circle with no key or tip. If the button's width changes, move `.cmdk-hint`'s `right` in `public/cmdk.css` to match. Commands are in `COMMANDS` near the top of the file; a few extra replies that `help` doesn't list are in `extra()`. The same file prints a short hello in the browser's developer console, at its end. Like everything else here it loads only this site's own files, so the content policy needs no change.
