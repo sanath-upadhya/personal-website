@@ -8,9 +8,9 @@
       "description": "Personal website for sanathupadhya.com",
       "language": "HTML",
       "commit": {
-        "message": "Server map card on the home page, and rename How it's built to Server map",
-        "url": "https://github.com/sanath-upadhya/personal-website/commit/a22f7912f6ebc447d6bffa795b9c5c846794f2d4",
-        "date": "2026-12-24T12:01:05Z"
+        "message": "Built with AI page: count merged pull requests daily",
+        "url": "https://github.com/sanath-upadhya/personal-website/commit/a75572e541184136a69a9d324e927652887d6a84",
+        "date": "2026-12-25T04:41:21Z"
       }
     },
     {
@@ -19,9 +19,9 @@
       "description": "Caddy (HTTPS) for every site on the VPS",
       "language": "Shell",
       "commit": {
-        "message": "Route the contact form to its sender",
-        "url": "https://github.com/sanath-upadhya/server-edge/commit/6e43db1571b73acb3622a53cfc12b99ea9d7ca92",
-        "date": "2026-12-24T07:22:11Z"
+        "message": "Live New York weather for the skyline",
+        "url": "https://github.com/sanath-upadhya/server-edge/commit/f9ef9a070b3909e38d7ff0e9f8cd3d4e2aa76739",
+        "date": "2026-12-25T03:35:45Z"
       }
     },
     {
