@@ -108,9 +108,19 @@ nav a:hover{color:var(--ink);background:var(--line)}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:12px}}
 
 /* hero */
-.hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px)}
+.hero{padding:clamp(40px,4vw,48px) 0 0}
 .hero .row{align-items:center}
-.hero h1{font-size:clamp(48px,8.4vw,112px);letter-spacing:-.02em}
+.hero h1{font-size:clamp(48px,6.6vw,84px);letter-spacing:-.02em}
+/* the New York skyline: drawn by design/build-skyline.py, colored by the script beside it.
+   These are its night colors, for when that script can't run. */
+.skyline{--mid:#0d2f52;--low:#14406b;--back:#1a4470;--front:#071a2e;--crown:#b9cde0;display:block;width:100%;height:clamp(150px,15vw,288px);margin-top:clamp(8px,1vw,14px)}
+.skyline .mid{stop-color:var(--mid)}.skyline .low{stop-color:var(--low)}
+.skyline .back{fill:var(--back)}.skyline .front{fill:var(--front)}
+.skyline .stars{stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:.7}
+.skyline .sun{fill:#ffe9b8;opacity:0}.skyline .moon{fill:#fff4d6;transform:translate(690px,70px)}
+.skyline .clouds{fill:#fff;opacity:0}
+.skyline .top{fill:var(--pink)}.skyline .crown{fill:var(--crown)}.skyline .ribs{fill:none;stroke:var(--front);stroke-width:2.2}
+.skyline .lit{fill:#ffd27a}.skyline .lit:last-child{fill:var(--sky)}
 /* the quick view for recruiters: a one-screen summary with every extra off (/highlights/) */
 .quick{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;margin-top:18px;border:1px solid var(--line);border-radius:999px;color:var(--sky);font-size:15px;font-weight:600;text-decoration:none}
 .quick:hover{border-color:var(--sky);color:var(--ink)}
@@ -323,6 +333,80 @@ nav a:hover{color:var(--ink);background:var(--line)}
         <text class="t2" x="372" y="393">delivered</text>
       </svg>
     </div>
+    <!-- skyline: written by design/build-skyline.py -->
+    <svg class="skyline" id="skyline" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The New York skyline">
+      <defs><linearGradient id="nysky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2540"/><stop class="mid" offset=".5"/><stop class="low" offset="1"/></linearGradient></defs>
+      <path fill="url(#nysky)" d="M0 0h1600v240H0z"/>
+      <path class="stars" d="M936 57h0M1293 72h0M898 98h0M145 102h0M1287 14h0M259 95h0M1365 104h0M1080 29h0M1107 78h0M1118 18h0M306 39h0M1100 21h0M64 29h0M895 63h0M906 93h0M71 92h0M925 63h0M98 36h0M726 21h0M418 65h0M223 48h0M1381 95h0M1137 49h0M783 85h0M394 101h0M812 40h0M665 45h0M232 34h0M435 76h0M1244 72h0M404 34h0M1292 28h0M1117 21h0M197 87h0M310 69h0M1557 62h0M769 29h0M1043 63h0M1237 84h0M1026 92h0M1379 69h0M125 100h0M463 32h0M554 75h0M926 29h0M1401 56h0M595 14h0M429 44h0M1421 78h0M870 92h0M1268 30h0M187 18h0M840 17h0M1063 96h0M570 53h0M482 33h0M99 15h0M1276 71h0M1559 91h0M1260 75h0"/>
+      <circle class="sun" r="22"/>
+      <g class="moon"><circle r="17"/></g>
+      <path class="clouds" d="M330 74a13 13 0 0 1 15-13a19 19 0 0 1 35-2a12 12 0 0 1 18 15zM880 52a13 13 0 0 1 15-13a19 19 0 0 1 35-2a12 12 0 0 1 18 15zM1290 84a13 13 0 0 1 15-13a19 19 0 0 1 35-2a12 12 0 0 1 18 15z"/>
+      <path class="back" d="M-10 240V167h41V240zM39 240V142h42V240zM84 240V160h30V240zM112 240V154h37V240zM151 240V133h46V240zM202 240V170h45V240zM253 240V142h26V240zM286 240V122h30V240zM321 240V174h37V240zM361 240V181h32V240zM400 240V180h32V240zM438 240V141h36V240zM478 240V183h28V240zM504 240V170h42V240zM545 240V124h39V240zM589 240V142h29V240zM622 240V150h30V240zM655 240V149h45V240zM700 240V149h27V240zM727 240V132h42V240zM768 240V146h38V240zM810 240V154h45V240zM860 240V160h45V240zM911 240V143h26V240zM936 240V122h32V240zM976 240V162h34V240zM1013 240V141h38V240zM1053 240V168h29V240zM1083 240V161h36V240zM1122 240V148h42V240zM1170 240V183h31V240zM1205 240V182h39V240zM1250 240V170h26V240zM1284 240V182h39V240zM1327 240V135h32V240zM1366 240V136h29V240zM1401 240V173h33V240zM1433 240V182h34V240zM1471 240V153h34V240zM1508 240V144h45V240zM1551 240V155h42V240zM1596 240V163h32V240z"/>
+      <path class="front" d="M-10 240V178h42V240zM35 240V176h44V240zM88 240V160h36V240zM136 240V177h45V240zM182 240V208h35V240zM228 240V198h38V240zM273 240V202h29V240zM307 240V189h48V240zM356 240V175h36V240zM403 240V196h37V240zM452 240V176h40V240zM495 240V201h28V240zM630 240V168h43V240zM683 240V169h45V240zM868 240V166h38V240zM913 240V178h32V240zM1045 240V188h46V240zM1103 240V202h45V240zM1158 240V181h29V240zM1195 240V174h40V240zM1243 240V197h33V240zM1288 240V190h28V240zM1320 240V175h45V240zM1375 240V166h38V240zM1424 240V199h42V240zM1477 240V168h38V240zM1519 240V183h30V240zM1549 240V201h28V240zM1585 240V176h30V240zM556 240V96L566 62H596L606 96V240zM579.5 62V18h3V62zM764 240V136h76V240zM774 240V102h56V240zM784 240V72h36V240zM790 72V60h24V72zM800 48V8h4V48zM956 240V132h44V240zM962 240V112h32V240z"/>
+      <path class="back" opacity=".5" d="M581 62L606 240H556z"/>
+      <path class="top" d="M795 60V46h14V60z"/>
+      <path class="crown" d="M962 112C963 91 972 77 978 38C984 77 993 91 994 112z"/><path class="ribs" d="M966 109A12 12 0 0 1 990 109M969 99A9 9 0 0 1 987 99M972 90A6 6 0 0 1 984 90"/>
+      <path class="lit" d="M13 186h4v5h-4zM13 208h4v5h-4zM-5 219h4v5h-4zM22 230h4v5h-4zM49 217h4v5h-4zM102 190h4v5h-4zM93 201h4v5h-4zM93 223h4v5h-4zM150 207h4v5h-4zM150 218h4v5h-4zM196 216h4v5h-4zM251 217h4v5h-4zM330 208h4v5h-4zM339 208h4v5h-4zM339 230h4v5h-4zM361 216h4v5h-4zM370 227h4v5h-4zM379 227h4v5h-4zM408 215h4v5h-4zM475 195h4v5h-4zM475 217h4v5h-4zM457 228h4v5h-4zM475 228h4v5h-4zM662 176h4v5h-4zM653 209h4v5h-4zM688 177h4v5h-4zM715 188h4v5h-4zM706 221h4v5h-4zM882 207h4v5h-4zM873 218h4v5h-4zM882 218h4v5h-4zM936 219h4v5h-4zM1059 196h4v5h-4zM1050 207h4v5h-4zM1077 207h4v5h-4zM1059 218h4v5h-4zM1068 229h4v5h-4zM1077 229h4v5h-4zM1209 182h4v5h-4zM1218 182h4v5h-4zM1200 226h4v5h-4zM1209 226h4v5h-4zM1218 226h4v5h-4zM1266 205h4v5h-4zM1257 216h4v5h-4zM1257 227h4v5h-4zM1293 209h4v5h-4zM1325 194h4v5h-4zM1334 205h4v5h-4zM1343 205h4v5h-4zM1352 227h4v5h-4zM1398 196h4v5h-4zM1438 207h4v5h-4zM1447 207h4v5h-4zM1447 218h4v5h-4zM1491 176h4v5h-4zM1500 187h4v5h-4zM1524 213h4v5h-4zM1599 184h4v5h-4zM1608 195h4v5h-4zM787 155h4v5h-4zM796 155h4v5h-4zM787 166h4v5h-4zM796 166h4v5h-4zM787 177h4v5h-4zM787 188h4v5h-4zM823 188h4v5h-4zM787 199h4v5h-4zM796 199h4v5h-4zM778 210h4v5h-4zM832 210h4v5h-4zM787 221h4v5h-4zM779 110h4v5h-4zM788 110h4v5h-4zM797 110h4v5h-4zM815 110h4v5h-4zM807 80h4v5h-4zM798 91h4v5h-4zM970 162h4v5h-4zM970 184h4v5h-4zM988 217h4v5h-4zM988 228h4v5h-4z"/><path class="lit" d="M22 197h4v5h-4zM-5 230h4v5h-4zM58 184h4v5h-4zM40 195h4v5h-4zM58 195h4v5h-4zM67 206h4v5h-4zM67 217h4v5h-4zM49 228h4v5h-4zM93 168h4v5h-4zM111 179h4v5h-4zM111 223h4v5h-4zM150 196h4v5h-4zM141 207h4v5h-4zM233 217h4v5h-4zM287 221h4v5h-4zM312 197h4v5h-4zM330 197h4v5h-4zM339 197h4v5h-4zM348 219h4v5h-4zM417 215h4v5h-4zM466 184h4v5h-4zM484 184h4v5h-4zM466 195h4v5h-4zM466 228h4v5h-4zM635 176h4v5h-4zM653 198h4v5h-4zM662 198h4v5h-4zM662 209h4v5h-4zM662 220h4v5h-4zM697 177h4v5h-4zM706 188h4v5h-4zM697 210h4v5h-4zM706 210h4v5h-4zM882 174h4v5h-4zM873 196h4v5h-4zM873 207h4v5h-4zM918 186h4v5h-4zM927 186h4v5h-4zM927 219h4v5h-4zM936 230h4v5h-4zM1050 196h4v5h-4zM1068 196h4v5h-4zM1077 196h4v5h-4zM1068 207h4v5h-4zM1163 189h4v5h-4zM1172 189h4v5h-4zM1218 193h4v5h-4zM1218 215h4v5h-4zM1293 220h4v5h-4zM1302 220h4v5h-4zM1293 231h4v5h-4zM1352 216h4v5h-4zM1398 229h4v5h-4zM1491 209h4v5h-4zM1524 191h4v5h-4zM1563 209h4v5h-4zM1590 184h4v5h-4zM1590 195h4v5h-4zM1590 206h4v5h-4zM1608 206h4v5h-4zM787 144h4v5h-4zM814 144h4v5h-4zM823 144h4v5h-4zM769 155h4v5h-4zM805 155h4v5h-4zM805 177h4v5h-4zM814 188h4v5h-4zM832 188h4v5h-4zM769 199h4v5h-4zM814 210h4v5h-4zM769 221h4v5h-4zM832 221h4v5h-4zM788 121h4v5h-4zM815 121h4v5h-4zM961 195h4v5h-4zM985 120h4v5h-4z"/><path class="lit" d="M4 197h4v5h-4zM13 197h4v5h-4zM67 228h4v5h-4zM111 190h4v5h-4zM150 185h4v5h-4zM159 196h4v5h-4zM168 196h4v5h-4zM159 218h4v5h-4zM141 229h4v5h-4zM187 227h4v5h-4zM242 206h4v5h-4zM233 228h4v5h-4zM251 228h4v5h-4zM278 221h4v5h-4zM321 197h4v5h-4zM348 197h4v5h-4zM321 208h4v5h-4zM330 219h4v5h-4zM466 217h4v5h-4zM635 187h4v5h-4zM662 231h4v5h-4zM715 177h4v5h-4zM688 199h4v5h-4zM706 199h4v5h-4zM715 199h4v5h-4zM697 221h4v5h-4zM873 185h4v5h-4zM927 197h4v5h-4zM918 230h4v5h-4zM1059 207h4v5h-4zM1068 218h4v5h-4zM1117 210h4v5h-4zM1163 200h4v5h-4zM1200 182h4v5h-4zM1227 193h4v5h-4zM1227 215h4v5h-4zM1227 226h4v5h-4zM1266 216h4v5h-4zM1302 231h4v5h-4zM1343 183h4v5h-4zM1343 194h4v5h-4zM1429 207h4v5h-4zM1456 207h4v5h-4zM1438 218h4v5h-4zM1456 218h4v5h-4zM1447 229h4v5h-4zM1533 202h4v5h-4zM1542 202h4v5h-4zM1563 220h4v5h-4zM1599 217h4v5h-4zM1608 228h4v5h-4zM769 166h4v5h-4zM814 166h4v5h-4zM787 210h4v5h-4zM823 221h4v5h-4zM779 121h4v5h-4zM789 91h4v5h-4zM988 140h4v5h-4zM961 162h4v5h-4zM961 173h4v5h-4zM988 173h4v5h-4zM961 206h4v5h-4zM988 206h4v5h-4zM979 228h4v5h-4zM976 120h4v5h-4z"/>
+    </svg>
+    <!-- /skyline -->
+    <script>
+    /* Colors the skyline for the time of day in New York. The sun's height comes from the date and
+       New York's position (no request to anyone), so it follows the seasons too. */
+    (() => {
+      const svg = document.getElementById('skyline'), part = (c) => svg.querySelector(c);
+      const RAD = Math.PI / 180, LAT = 40.71 * RAD, LON = -74.01;
+      // sun height in degrees, then: middle of the sky, horizon, back row, front row, Chrysler crown
+      const LOOKS = [
+        [-14, '#0d2f52', '#14406b', '#1a4470', '#071a2e', '#b9cde0'],
+        [-5, '#33386b', '#b8628c', '#4a4678', '#0e1c38', '#d9b6c6'],
+        [1, '#7a4a78', '#ff8f8a', '#7d5a86', '#1a2648', '#ffc9b5'],
+        [9, '#5d7ba8', '#ffcfae', '#7f8fb4', '#1b3254', '#f3dccb'],
+        [20, '#3f7fae', '#8fd3ff', '#5f97c2', '#16395c', '#d6e6f2'],
+      ];
+      const between = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+      const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => {
+        const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16);
+        return Math.round(x + (y - x) * t).toString(16).padStart(2, '0');
+      }).join('');
+
+      const paint = () => {
+        const days = Date.now() / 864e5 - 10957.5; // since noon UTC on 1 January 2000
+        const g = (357.529 + 0.98560028 * days) * RAD;
+        const lon = (280.459 + 0.98564736 * days + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD;
+        const tilt = 23.437 * RAD, dec = Math.asin(Math.sin(tilt) * Math.sin(lon));
+        const ra = Math.atan2(Math.cos(tilt) * Math.sin(lon), Math.cos(lon)) / RAD;
+        const turn = 280.46062 + 360.98564737 * days + LON - ra;
+        const hour = ((turn % 360) + 540) % 360 - 180; // 0 at midday, negative in the morning
+        const high = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(hour * RAD)) / RAD;
+        const half = Math.acos(-Math.tan(LAT) * Math.tan(dec)) / RAD; // from sunrise to midday
+
+        let i = 0;
+        while (i < LOOKS.length - 2 && high > LOOKS[i + 1][0]) i++;
+        const t = between(high, LOOKS[i][0], LOOKS[i + 1][0]);
+        ['--mid', '--low', '--back', '--front', '--crown'].forEach((name, k) => svg.style.setProperty(name, mix(LOOKS[i][k + 1], LOOKS[i + 1][k + 1], t)));
+
+        // the sun and the moon each cross from left to right, kept near the middle so a phone sees them
+        const place = (el, x, y) => { part(el).style.transform = `translate(${x}px,${y}px)`; };
+        place('.sun', 700 + 200 * hour / half, 150 - between(high, 0, 40) * 104);
+        part('.sun').style.opacity = between(high, -6, -3);
+        const night = (hour > 0 ? hour - 180 : hour + 180) / (180 - half);
+        place('.moon', 700 + 330 * night, 58 + 70 * night * night);
+        const dark = 1 - between(high, -9, -3);
+        part('.moon').style.opacity = dark;
+        part('.stars').style.opacity = dark * 0.7;
+        part('.clouds').style.opacity = between(high, 4, 14);
+        // lights come on from sunset, and most people are asleep after midnight
+        const late = hour > -170 && hour < -100;
+        svg.querySelectorAll('.lit').forEach((el, n) => {
+          el.style.opacity = late && n === 1 ? 0 : 1 - between(high, -4 + n * 4, n * 4);
+        });
+        svg.setAttribute('aria-label', 'The New York skyline ' + (high > 6 ? 'by day' : high < -6 ? 'at night' : hour < 0 ? 'at sunrise' : 'at sunset'));
+      };
+      paint();
+      setInterval(paint, 60000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+    })();
+    </script>
   </section>
 
   <section class="apps" id="apps">
