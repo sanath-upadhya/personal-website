@@ -270,7 +270,7 @@ section = f'''<section class="trek" data-base="{BASE + 5}" data-low="{LOW}" data
         <div aria-hidden="true"><p class="alt"><span>{top:,}</span><small>m</small></p><p class="at">Everest Base Camp, {end:,} m above Lukla</p></div>
       </div>
       <div class="pan"><img src="/about/trek.svg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-      <div class="wrap"><ol class="stops">{"".join(f"<li><b>{a}</b>{m:,} m</li>" for a, _, m in STOPS)}</ol></div>
+      <div class="wrap"><ol class="trail">{"".join(f"<li><b>{a}</b>{m:,} m</li>" for a, _, m in STOPS)}</ol></div>
     </div>
   </section>'''
 
