@@ -61,7 +61,9 @@ try {
           }
         }
         for (const [pathIndex, [, path]] of graph.paths.entries()) {
-          await explorer.locator('.se-guide select').selectOption(String(pathIndex));
+          const pathPicker = explorer.locator('.se-path-picker');
+          await pathPicker.locator('.se-picker-trigger').click();
+          await pathPicker.locator('[data-value="' + pathIndex + '"]').click();
           for (const [i, stateId] of path.entries()) {
             assert.equal(await detail.locator('h3').innerText(), graph.states.find(s => s.id === stateId).label);
             if (i < path.length - 1) await activate(explorer.getByRole('button', { name: 'Next', exact: true }));
@@ -73,15 +75,25 @@ try {
       if (key === 'holdem') {
         await activate(explorer.getByRole('button', { name: 'Hand lifecycle', exact: true }));
         await activate(explorer.getByRole('button', { name: 'Flop', exact: true }));
-        const decision = detail.getByLabel('Example decision');
-        await decision.selectOption('open');
+        const decision = detail.locator('.se-picker');
+        const chooseDecision = async key => {
+          await decision.locator('.se-picker-trigger').click();
+          await decision.locator('[data-value="' + key + '"]').click();
+        };
+        await decision.locator('.se-picker-trigger').focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await decision.locator('.se-picker-options').isVisible(), true);
+        await page.keyboard.press('Escape');
+        assert.equal(await decision.locator('.se-picker-options').isVisible(), false);
+        assert.equal(await decision.locator('.se-picker-trigger').evaluate(el => el === document.activeElement), true);
+        await chooseDecision('open');
         await activate(detail.getByRole('button', { name: 'Bet', exact: true }));
         assert.match(await detail.locator('.se-action-result').innerText(), /bet sets/i);
-        await decision.selectOption('short');
+        await chooseDecision('short');
         assert.equal(await detail.getByRole('button', { name: 'Raise', exact: true }).count(), 0);
         await activate(detail.getByRole('button', { name: 'Call', exact: true }));
         assert.match(await detail.locator('.se-action-result').innerText(), /amount owed/i);
-        await decision.selectOption('facing');
+        await chooseDecision('facing');
         await activate(detail.getByRole('button', { name: 'Raise', exact: true }));
         await activate(detail.getByRole('button', { name: 'Fold', exact: true }));
         await activate(detail.getByRole('button', { name: 'All-in', exact: true }));

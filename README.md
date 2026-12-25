@@ -136,6 +136,8 @@ page and use no live data. Static explanations remain available without JavaScri
 
 The shared renderer and scoped styles live in `public/state-explorer/explorer.js` and
 `explorer.css`. Edit `data.js` for states, edges, example paths and betting decisions.
+Path and betting choices use site-styled disclosures. Open them with the keyboard, use Tab
+to move between choices, and press Escape to close.
 The layout code routes the arrows for each diagram type. Hold’em’s action choices can leave
 the hand on the same street; the engine decides when to advance or end it. Hand complete
 is a display state. Shared-table recovery restores the starting snapshot and replays commands.
