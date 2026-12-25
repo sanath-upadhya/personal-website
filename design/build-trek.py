@@ -3,9 +3,11 @@
 
 Run it after changing the drawing or a stop:
     python3 design/build-trek.py
-It writes the section between the "trek" markers in public/about/index.html. The page shows it as a
-still picture of the finished climb; public/about/trek.js walks the hiker up the trail as the page
-scrolls, and public/about/trek.css lays it out.
+It writes the drawing to public/about/trek.svg and the section around it between the "trek"
+markers in public/about/index.html. The page shows the drawing as a picture of the finished climb.
+public/about/trek.js, once the section comes near, puts the drawing itself into the page and walks
+the hiker up the trail as the page scrolls; public/about/trek.css lays it out. The drawing is kept
+out of the page's HTML so the page stays small and quick to load.
 
 The trail's height follows the real altitudes: a stop's y comes from its height in metres, and
 trek.js turns the hiker's y back into metres with the same numbers (data-base, data-low, data-per).
@@ -16,7 +18,8 @@ import random
 import re
 from pathlib import Path
 
-PAGE = Path(__file__).resolve().parent.parent / 'public' / 'about' / 'index.html'
+ABOUT = Path(__file__).resolve().parent.parent / 'public' / 'about'
+PAGE, ART = ABOUT / 'index.html', ABOUT / 'trek.svg'
 
 SEA, SKY, PINK = '#0a2540', '#8fd3ff', '#ff5c8a'
 GRASS, LEAF, PINE = '#57ab8d', '#3f8f7a', '#2f7566'
@@ -249,7 +252,11 @@ hiker = (f'<g class="hiker" transform="translate(1480 {f(at(1480) + 5)})">' + le
          + '<rect x="-9" y="-54" width="18" height="32" rx="8" fill="#ff5c8a"/>' + L('M1-46L15-36', '#d83a6b', 6, ' stroke-linecap="round"')
          + '<circle cx="2" cy="-63" r="9" fill="#a9714b"/><path d="M-8-63Q-8-75 2-75Q12-75 12-65Z" fill="#0a2540"/><circle cx="2" cy="-76" r="3" fill="#ff5c8a"/></g>')
 
-svg = ('<svg viewBox="0 0 1600 900" aria-hidden="true">' + ''.join(out) + ''.join(front)
+# Only for the picture shown before trek.js puts the drawing in the page (or with no script);
+# trek.js drops it, and public/about/trek.css styles the drawing from then on.
+style = (f'<style>text{{font-family:"Hanken Grotesk",Arial,sans-serif;fill:{SEA};font-size:20px}}.n{{font-weight:700}}'
+         f'.stop circle{{fill:{PINK};stroke:{SEA};stroke-width:3}}</style>')
+svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" aria-hidden="true">' + style + ''.join(out) + ''.join(front)
        + f'<path d="{trail}" fill="none" stroke="{SEA}" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>'
        + f'<path class="walked" d="{trail}" fill="none" stroke="{PINK}" stroke-width="7" stroke-linejoin="round"/>'
        + marks + hiker + f'<path d="M-20 899H1620V1200H-20Z" fill="{PINE}"/></svg>')
@@ -262,7 +269,7 @@ section = f'''<section class="trek" data-base="{BASE + 5}" data-low="{LOW}" data
         <h2 id="trek-h">The walk to <span>Everest Base Camp</span></h2>
         <div aria-hidden="true"><p class="alt"><span>{top:,}</span><small>m</small></p><p class="at">Everest Base Camp, {end:,} m above Lukla</p></div>
       </div>
-      <div class="pan">{svg}</div>
+      <div class="pan"><img src="/about/trek.svg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
       <div class="wrap"><ol class="stops">{"".join(f"<li><b>{a}</b>{m:,} m</li>" for a, _, m in STOPS)}</ol></div>
     </div>
   </section>'''
@@ -272,4 +279,5 @@ new, count = re.subn(r'(<!-- trek: [^>]*-->\n).*?( *<!-- /trek -->)', lambda m: 
 if count != 1:
     raise SystemExit('No trek markers in public/about/index.html')
 PAGE.write_text(new)
-print(f'trek: {len(section):,} bytes')
+ART.write_text(svg + '\n')
+print(f'trek: {len(section):,} bytes in the page, {len(svg):,} in trek.svg')
