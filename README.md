@@ -102,6 +102,8 @@ Each app has a write-up page at `public/projects/<name>/index.html` (served as `
 
 The "What I build with" section on the home page (`#stack`) lists the tools from the Skills part of the resume and from the app repos, grouped as Backend, Front end, Infra, and AI and ML, with the rest on the "Also" line. Each tool has a small icon from `public/stack/icons/`, made by `design/build-stack-icons.py` from [Simple Icons](https://simpleicons.org) (CC0, so no notice is needed) and recoloured to the site's blue. Tools that Simple Icons doesn't have, or whose icon comes under a licence of its own, get a letter badge instead. The icons are decorative (`alt=""`), since each chip shows the tool's name. To add a tool, add its icon to the script, rebuild, and add a chip in `public/index.html`.
 
+Tapping a tool opens a one-line note on where I used it, usually with a link. The note is in `data-note` on the tool's chip, and the link, if any, in `data-href` and `data-link`, and a small script at the end of the page turns each chip that has a note into a button. Only one note is open at a time. Without JavaScript the chips are plain labels. The facts come from the write-ups, the server map and the resume, so update a note when one of those changes.
+
 ## Accessibility page
 
 `public/accessibility/index.html` (served as `/accessibility/`, linked from the footer's small print) says how the site works with a keyboard, screen readers, reduced motion, contrast and zoom, and lists what doesn't work yet. Everything on it was checked against the site, so when a change adds or removes one of those things (a new animation, a picture, new colours), update the matching line and the "Last reviewed" month.

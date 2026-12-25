@@ -261,7 +261,19 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .sgroup h3{font-size:21px;font-weight:600;line-height:1.25;margin-bottom:14px}
 .sgroup h3 span{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:2px}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 14px 4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--deep);font-size:15px;line-height:1.2}
+.chips li,.chips button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 14px 4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--deep);font-size:15px;line-height:1.2}
+.chips li:has(button){padding:0;border:0;background:none}
+.chips button{color:inherit;font-family:inherit;padding-right:12px;cursor:pointer}
+.chips button:focus-visible{border-radius:999px}
+.chips button::after{content:"+";content:"+"/"";width:10px;color:var(--sky);font-size:17px;line-height:1;text-align:center}
+.chips button:hover{border-color:var(--sky)}
+.chips button[aria-expanded=true]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.chips button[aria-expanded=true]::after{content:"\2212";content:"\2212"/"";color:var(--pink)}
+.tnote{margin:14px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--pink);font-size:17px;line-height:1.5}
+.tnote:empty{display:none}
+.tnote a{color:var(--sky);white-space:nowrap}
+.stack h2:has(+.shint:not([hidden])){margin-bottom:10px}
+.shint{color:var(--soft);font-size:17px;margin:0 0 26px}
 .chips img{width:20px;height:20px;flex:none}
 .also{color:var(--soft);font-size:16px;margin:18px 0 0}
 .also b{color:var(--sky);font-weight:600}
@@ -620,56 +632,57 @@ nav a:hover{color:var(--ink);background:var(--line)}
       <div class="lab">Stack</div>
       <div>
         <h2>What I build with</h2>
+        <p class="shint" hidden>Tap a tool to see where I used it.</p>
         <div class="sgroups">
           <div class="sgroup">
             <h3>Backend<span>Services, data and real-time updates</span></h3>
             <ul class="chips">
-              <li><img src="/stack/icons/java.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Java</li>
-              <li><img src="/stack/icons/spring-boot.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Spring Boot</li>
-              <li><img src="/stack/icons/python.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Python</li>
-              <li><img src="/stack/icons/mongodb.svg" alt="" width="20" height="20" loading="lazy" decoding="async">MongoDB</li>
-              <li><img src="/stack/icons/postgresql.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PostgreSQL</li>
-              <li><img src="/stack/icons/kafka.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Kafka</li>
-              <li><img src="/stack/icons/valkey.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Valkey</li>
-              <li><img src="/stack/icons/websockets.svg" alt="" width="20" height="20" loading="lazy" decoding="async">WebSockets</li>
+              <li data-note="The poker rules, the Churn of Ages server and all ten of my AI agents are written in it." data-href="/projects/ai-agents/" data-link="AI Agents"><img src="/stack/icons/java.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Java</li>
+              <li data-note="Runs the servers behind both games, from sign-in to live tables." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/spring-boot.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Spring Boot</li>
+              <li data-note="Trains the neural-network poker bot, and draws every building and troop in Churn of Ages." data-href="/projects/churn-of-ages/" data-link="Churn of Ages"><img src="/stack/icons/python.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Python</li>
+              <li data-note="Stores every camp in Churn of Ages, and the orders I work with at Goldman Sachs." data-href="/projects/churn-of-ages/" data-link="Churn of Ages"><img src="/stack/icons/mongodb.svg" alt="" width="20" height="20" loading="lazy" decoding="async">MongoDB</li>
+              <li data-note="Logs every poker action before anyone sees it, so a hand survives a server crash." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/postgresql.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PostgreSQL</li>
+              <li data-note="Carries order changes from MongoDB to a firm-wide data feed at Goldman Sachs." data-href="#work" data-link="My work"><img src="/stack/icons/kafka.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Kafka</li>
+              <li data-note="Passes moves and table updates between the two poker servers." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/valkey.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Valkey</li>
+              <li data-note="Pushes a raid to your browser five times a second in Churn of Ages." data-href="/projects/churn-of-ages/" data-link="Churn of Ages"><img src="/stack/icons/websockets.svg" alt="" width="20" height="20" loading="lazy" decoding="async">WebSockets</li>
             </ul>
           </div>
           <div class="sgroup">
             <h3>Front end<span>Web apps and the Churn of Ages map</span></h3>
             <ul class="chips">
-              <li><img src="/stack/icons/typescript.svg" alt="" width="20" height="20" loading="lazy" decoding="async">TypeScript</li>
-              <li><img src="/stack/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" decoding="async">JavaScript</li>
-              <li><img src="/stack/icons/react.svg" alt="" width="20" height="20" loading="lazy" decoding="async">React</li>
-              <li><img src="/stack/icons/vite.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Vite</li>
-              <li><img src="/stack/icons/tailwind-css.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Tailwind CSS</li>
-              <li><img src="/stack/icons/phaser.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Phaser 3</li>
+              <li data-note="The front ends of both games are written in it." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/typescript.svg" alt="" width="20" height="20" loading="lazy" decoding="async">TypeScript</li>
+              <li data-note="Runs this site, with no framework and no build step." data-href="/built-with-ai/" data-link="How this site was built"><img src="/stack/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" decoding="async">JavaScript</li>
+              <li data-note="Draws the poker table, and five pieces of it are published on npm for other apps." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/react.svg" alt="" width="20" height="20" loading="lazy" decoding="async">React</li>
+              <li data-note="Bundles the front ends of both games." data-href="/projects/churn-of-ages/" data-link="Churn of Ages"><img src="/stack/icons/vite.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Vite</li>
+              <li data-note="Styles the poker site, from the lobby to the table." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/tailwind-css.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Tailwind CSS</li>
+              <li data-note="Draws the tilted 2.5D map in Churn of Ages, in six art styles." data-href="/projects/churn-of-ages/" data-link="Churn of Ages"><img src="/stack/icons/phaser.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Phaser 3</li>
             </ul>
           </div>
           <div class="sgroup">
             <h3>Infra<span>Running my own server, and knowing when it breaks</span></h3>
             <ul class="chips">
-              <li><img src="/stack/icons/docker.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Docker</li>
-              <li><img src="/stack/icons/linux.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Linux</li>
-              <li><img src="/stack/icons/caddy.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Caddy</li>
-              <li><img src="/stack/icons/nginx.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Nginx</li>
-              <li><img src="/stack/icons/github-actions.svg" alt="" width="20" height="20" loading="lazy" decoding="async">GitHub Actions</li>
-              <li><img src="/stack/icons/aws.svg" alt="" width="20" height="20" loading="lazy" decoding="async">AWS</li>
-              <li><img src="/stack/icons/google-cloud.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Google Cloud</li>
-              <li><img src="/stack/icons/prometheus.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Prometheus</li>
-              <li><img src="/stack/icons/grafana.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Grafana</li>
-              <li><img src="/stack/icons/loki.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Loki</li>
-              <li><img src="/stack/icons/pagerduty.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PagerDuty</li>
+              <li data-note="Runs 21 containers on one server: this site's contact form, both games and their monitoring." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/docker.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Docker</li>
+              <li data-note="One rented Linux server runs this site and both games." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/linux.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Linux</li>
+              <li data-note="The front door to my server: it handles HTTPS for this site and both games." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/caddy.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Caddy</li>
+              <li data-note="Sends poker players to one of two game servers, and tries the other if one doesn't answer." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/nginx.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Nginx</li>
+              <li data-note="Tests every pull request, and builds both games' images for each release." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/github-actions.svg" alt="" width="20" height="20" loading="lazy" decoding="async">GitHub Actions</li>
+              <li data-note="Amazon's cloud. I've trained on it, and I'm working with it now." data-href="#work" data-link="My work"><img src="/stack/icons/aws.svg" alt="" width="20" height="20" loading="lazy" decoding="async">AWS</li>
+              <li data-note="Google's cloud. I've trained on it, and I'm working with it now." data-href="#work" data-link="My work"><img src="/stack/icons/google-cloud.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Google Cloud</li>
+              <li data-note="Collects metrics for the alerts I set up on our order system at Goldman Sachs." data-href="#work" data-link="My work"><img src="/stack/icons/prometheus.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Prometheus</li>
+              <li data-note="Shows logs and metrics for my whole server, and alerts me by email and Telegram." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/grafana.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Grafana</li>
+              <li data-note="Keeps the logs from every container on my server, searchable in Grafana." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/loki.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Loki</li>
+              <li data-note="Alerts the right people first when our order system at Goldman Sachs has a problem." data-href="#work" data-link="My work"><img src="/stack/icons/pagerduty.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PagerDuty</li>
             </ul>
           </div>
           <div class="sgroup">
             <h3>AI and ML<span>Agents, coding partners and game bots</span></h3>
             <ul class="chips">
-              <li><img src="/stack/icons/claude.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Claude</li>
-              <li><img src="/stack/icons/codex.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Codex</li>
-              <li><img src="/stack/icons/ollama.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Ollama</li>
-              <li><img src="/stack/icons/pytorch.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PyTorch</li>
-              <li><img src="/stack/icons/onnx.svg" alt="" width="20" height="20" loading="lazy" decoding="async">ONNX Runtime</li>
-              <li><img src="/stack/icons/numpy.svg" alt="" width="20" height="20" loading="lazy" decoding="async">NumPy</li>
+              <li data-note="My coding partner on this site, both games and the AI agents." data-href="/built-with-ai/" data-link="How this site was built"><img src="/stack/icons/claude.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Claude</li>
+              <li data-note="Reviews the merge requests Claude writes, in a loop I built at Goldman Sachs." data-href="#work" data-link="My work"><img src="/stack/icons/codex.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Codex</li>
+              <li data-note="Runs the model behind nine of my AI agents on my own Mac, so no code goes to the cloud." data-href="/projects/ai-agents/" data-link="AI Agents"><img src="/stack/icons/ollama.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Ollama</li>
+              <li data-note="Trained my neural-network poker bot by having it play against itself." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/pytorch.svg" alt="" width="20" height="20" loading="lazy" decoding="async">PyTorch</li>
+              <li data-note="Runs my neural-network poker bot inside the Java game server." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/onnx.svg" alt="" width="20" height="20" loading="lazy" decoding="async">ONNX Runtime</li>
+              <li data-note="Does the number work in training the small neural network behind my poker bot." data-href="/projects/texas-holdem-poker/" data-link="Texas Hold'em"><img src="/stack/icons/numpy.svg" alt="" width="20" height="20" loading="lazy" decoding="async">NumPy</li>
             </ul>
           </div>
         </div>
@@ -818,6 +831,46 @@ nav a:hover{color:var(--ink);background:var(--line)}
     label();
     btn.hidden = false;
   });
+
+  // Tech stack: each tool becomes a button that opens its note (the data- attributes on its chip)
+  // under its group, one at a time. Without this script the chips stay plain labels.
+  let openTool = null;
+  const closeTool = () => {
+    if (!openTool) return;
+    openTool.setAttribute('aria-expanded', 'false');
+    document.getElementById(openTool.getAttribute('aria-controls')).replaceChildren();
+    openTool = null;
+  };
+  document.querySelectorAll('.stack .chips').forEach((list, i) => {
+    const note = document.createElement('p');
+    note.className = 'tnote';
+    note.id = `tool-note-${i}`;
+    note.setAttribute('aria-live', 'polite');
+    list.after(note);
+    list.querySelectorAll('li[data-note]').forEach(li => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', note.id);
+      btn.append(...li.childNodes);
+      li.append(btn);
+      btn.addEventListener('click', () => {
+        const wasOpen = btn === openTool;
+        closeTool();
+        if (wasOpen) return;
+        note.append(li.dataset.note);
+        if (li.dataset.href) {
+          const link = document.createElement('a');
+          link.href = li.dataset.href;
+          link.textContent = `${li.dataset.link} \u2192`;
+          note.append(' ', link);
+        }
+        btn.setAttribute('aria-expanded', 'true');
+        openTool = btn;
+      });
+    });
+  });
+  document.querySelector('.shint').hidden = false;
 
   // Live or Down on the app cards, from the shared checker in /status/check.js (also used by the
   // /status/ page). No clear answer within 8 seconds leaves the card as it was before the check.
