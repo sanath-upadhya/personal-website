@@ -1,0 +1,18 @@
+/* the section label is a real heading here, but looks like the labels on the other pages */
+.sec h2.lab{font-size:16px;font-weight:600;line-height:1.6;margin:0}
+/* The timeline on /experience/, on top of /projects/project.css. */
+.axis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;align-items:center}
+.axis .who{padding:12px 0}
+.axis .who b{display:block;font-weight:600;font-size:18px}
+.axis .who span{color:var(--soft);font-size:15px}
+.track{position:relative;height:14px;background:var(--line);border-radius:7px}
+.track i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--sky)}
+.track i.now{background:var(--pink)}
+.track i.edu{background:transparent;border:2px solid var(--sky)}
+.years{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;grid-column:2}
+.key{display:flex;gap:20px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:18px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:10px;border-radius:5px;background:var(--sky);display:inline-block}
+.key i.now{background:var(--pink)}
+.key i.edu{background:transparent;border:2px solid var(--sky)}
+@media(max-width:640px){.axis{grid-template-columns:minmax(0,1fr)}.axis .who{padding:14px 0 4px}.years{grid-column:1}}
