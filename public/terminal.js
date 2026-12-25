@@ -1,4 +1,4 @@
-/* Terminal mode: press ` (or ~) anywhere, tap the >_ button in the corner, pick "Open the
+/* Terminal mode: press ` (or ~) anywhere, tap the >_ button in the corner (it shows the ` key, a tip on hover, and a dot until first use), pick "Open the
    terminal" in the Cmd+K menu or press Terminal in the footer, to open a small command line for
    getting around the site. Loaded with <script src="/terminal.js" defer> on every page; it adds
    its own stylesheet (/terminal.css). To add or change a command, edit COMMANDS. The hello in the
@@ -307,6 +307,7 @@
 
   function open(from) {
     if (!built) build();
+    seen();
     if (dialog.open) { input.focus(); return; }
     opener = from instanceof Element ? from : document.activeElement;
     document.documentElement.classList.add('term-on');
@@ -334,11 +335,31 @@
   window.openTerminal = open; // for the jump menu's "Open the terminal" entry
 
   const css = el('link', { rel: 'stylesheet', href: '/terminal.css' });
+  // The corner button: >_ and, where there's a keyboard, the ` key it answers to. Hovering or
+  // focusing it shows a small tip, and a quiet pink dot sits on it until the terminal has been
+  // opened once in this browser (localStorage key "term-seen"; nothing is sent anywhere). The
+  // tip and the key are aria-hidden: the button's name and aria-keyshortcuts already say both.
+  let btn;
+  function seen() {
+    try { localStorage.setItem('term-seen', '1'); } catch (e) { /* fine */ }
+    btn?.classList.remove('term-new');
+  }
   const addButton = () => {
-    const b = el('button', { type: 'button', class: 'term-btn', 'aria-label': 'Open the terminal', 'aria-keyshortcuts': '`', title: 'Terminal (press `)' });
-    b.textContent = '>_';
-    b.addEventListener('click', open);
-    document.body.append(b);
+    btn = el('button', { type: 'button', class: 'term-btn', 'aria-label': 'Open the terminal', 'aria-keyshortcuts': '`' });
+    btn.append(el('span', { class: 'term-glyph', 'aria-hidden': 'true' }, '>_'), el('kbd', { class: 'term-key', 'aria-hidden': 'true' }, '`'));
+    const tip = el('span', { class: 'term-tip', 'aria-hidden': 'true' }, 'Open the terminal ');
+    tip.append(el('span', {}, '(try '), el('code', {}, 'help'), el('span', {}, ')'));
+    btn.append(tip, el('span', { class: 'term-dot', 'aria-hidden': 'true' }));
+    let isSeen = false;
+    try { isSeen = localStorage.getItem('term-seen') === '1'; } catch (e) { /* fine */ }
+    if (!isSeen) btn.classList.add('term-new');
+    btn.addEventListener('click', open);
+    // Escape hides the tip until the pointer or focus leaves (WCAG 1.4.13)
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.matches(':hover, :focus-visible')) btn.classList.add('term-tip-off'); });
+    const back = () => btn.classList.remove('term-tip-off');
+    btn.addEventListener('mouseleave', back);
+    btn.addEventListener('blur', back);
+    document.body.append(btn);
   };
   if (!quiet) css.addEventListener('load', () => {
     addButton();
