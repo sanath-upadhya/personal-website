@@ -17,7 +17,8 @@ try {
       [path.includes('churn') ? 'Game overview' : 'Poker overview', overview],
       [path.includes('churn') ? 'Rules diagram' : 'Server diagram', diagram],
       ['State explorer', 'Interactive state explorer'],
-      ['Implementation notes', 'What took the most thought']
+      ['Implementation notes', 'What took the most thought'],
+      ['Decision log', 'Why this choice?']
     ];
     const targets = await page.evaluate(() => window.xrayPageAnnotations.slice(0, -1)
       .map(({ label, target }) => {

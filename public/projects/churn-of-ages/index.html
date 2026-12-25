@@ -54,6 +54,7 @@
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/projects/project.css">
 <link rel="stylesheet" href="/state-explorer/explorer.css">
+<link rel="stylesheet" href="/decision-log.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/xray/xray.css">
 </head>
@@ -195,6 +196,46 @@
             <p>It runs as its own Docker Compose project beside the poker app on one 8 GB server, with its own databases, deploys and encrypted nightly backups. I trimmed both apps' memory limits from real use so they fit together.</p>
           </div></li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep dl-log" id="decision-log" aria-labelledby="decision-log-title">
+    <div class="wrap row">
+      <div class="lab">Decision log</div>
+      <div class="body">
+        <h2 id="decision-log-title">Why this choice?</h2>
+        <p>These comparisons explain the current design and its trade-offs.</p>
+        <details class="dl-record">
+          <summary>Settle elapsed time on demand</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Builds and resources advance even when nobody opens the game.</dd></div>
+            <div><dt>Decision</dt><dd>On reads and commands, settle completed work in time order using the rates in effect.</dd></div>
+            <div><dt>Alternative</dt><dd>Run a background tick for every camp.</dd></div>
+            <div><dt>Trade-off</dt><dd>Idle camps need no continuous ticking, but settlement must account for each rate change.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/Settler.java">Read the source<span class="sr"> for Settle elapsed time on demand</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>Shared rules for the rival</summary>
+          <dl>
+            <div><dt>Context</dt><dd>A computer rival needs to play under the same constraints as the player.</dd></div>
+            <div><dt>Decision</dt><dd>Send both sides through the same rule functions.</dd></div>
+            <div><dt>Alternative</dt><dd>Give the rival a separate simulation of the rules.</dd></div>
+            <div><dt>Trade-off</dt><dd>Shared validation keeps the sides consistent, but the rival must handle rejected moves.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/churn-of-ages/blob/main/README.md">Read the source<span class="sr"> for Shared rules for the rival</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>Reconstruct raids from inputs</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Reloading a raid should show the same outcome.</dd></div>
+            <div><dt>Decision</dt><dd>Store the setup, seed and ticked inputs, then replay them to the requested time.</dd></div>
+            <div><dt>Alternative</dt><dd>Store every rendered frame of the raid.</dd></div>
+            <div><dt>Trade-off</dt><dd>Inputs can reconstruct the sequence without storing every frame, at the cost of replaying the rules.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/raid/RaidRules.java">Read the source<span class="sr"> for Reconstruct raids from inputs</span></a></p>
+        </details>
       </div>
     </div>
   </section>

@@ -52,6 +52,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/decision-log.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/xray/xray.css">
 </head>
@@ -193,6 +194,46 @@
             <p>That shows the program works, not that a model is any good. For that I built model eval: 13 test pull requests, 11 with bugs planted in them and 2 clean, scored on bugs caught, false alarms and speed.</p>
           </div></li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep dl-log" id="decision-log" aria-labelledby="decision-log-title">
+    <div class="wrap row">
+      <div class="lab">Decision log</div>
+      <div class="body">
+        <h2 id="decision-log-title">Why this choice?</h2>
+        <p>These comparisons explain the current design and its trade-offs.</p>
+        <details class="dl-record">
+          <summary>Java for local programs</summary>
+          <dl>
+            <div><dt>Context</dt><dd>The agents work with Java projects and Maven as well as local models.</dd></div>
+            <div><dt>Decision</dt><dd>The programs use Java 21 and Maven, with Ollama for local model calls.</dd></div>
+            <div><dt>Alternative</dt><dd>Use a scripting language for orchestration.</dd></div>
+            <div><dt>Trade-off</dt><dd>Java fits the JUnit and Maven workflows, while small scripts could require less setup.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/test-writer">Read the source<span class="sr"> for Java for local programs</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>Pipelines and tool loops</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Some tasks have known inputs while others need feedback from a run.</dd></div>
+            <div><dt>Decision</dt><dd>Release notes uses a fixed pipeline; test writer lets the model choose tools within limits.</dd></div>
+            <div><dt>Alternative</dt><dd>Use a tool loop for every task.</dd></div>
+            <div><dt>Trade-off</dt><dd>A pipeline is easier to follow, while a loop can respond to test failures and needs limits.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/ai-agents/blob/main/release-notes/README.md">Read the source<span class="sr"> for Pipelines and tool loops</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>Test behavior without a model</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Model responses vary and local inference adds time to a test run.</dd></div>
+            <div><dt>Decision</dt><dd>Test program logic with controlled inputs and responses.</dd></div>
+            <div><dt>Alternative</dt><dd>Run the model for every behavior check.</dd></div>
+            <div><dt>Trade-off</dt><dd>Deterministic tests are repeatable, but they cannot establish the quality of a real model response.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/ai-agents/blob/main/pr-reviewer/src/test/java/reviewer/OllamaClientTest.java">Read the source<span class="sr"> for Test behavior without a model</span></a></p>
+        </details>
       </div>
     </div>
   </section>

@@ -55,6 +55,7 @@
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/projects/project.css">
 <link rel="stylesheet" href="/state-explorer/explorer.css">
+<link rel="stylesheet" href="/decision-log.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/xray/xray.css">
 </head>
@@ -192,6 +193,46 @@
             <p>I split sign-in, chat, friends, the poker rules and the UI kit out of the game, one small step at a time, without changing how it plays. They're published under the MIT license: <b>seven Java libraries on Maven Central and five React packages on npm</b>. My second game, <a href="/projects/churn-of-ages/">Churn of Ages</a>, signs players in with the same auth module as a dependency rather than a copy.</p>
           </div></li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep dl-log" id="decision-log" aria-labelledby="decision-log-title">
+    <div class="wrap row">
+      <div class="lab">Decision log</div>
+      <div class="body">
+        <h2 id="decision-log-title">Why this choice?</h2>
+        <p>These comparisons explain the current design and its trade-offs.</p>
+        <details class="dl-record">
+          <summary>Command-log replay</summary>
+          <dl>
+            <div><dt>Context</dt><dd>A running hand must survive a backend restart.</dd></div>
+            <div><dt>Decision</dt><dd>Record commands in order and replay the current hand on recovery.</dd></div>
+            <div><dt>Alternative</dt><dd>Persist a full table snapshot after every action.</dd></div>
+            <div><dt>Trade-off</dt><dd>A compact history can also explain a hand, but recovery needs compatible rules and a complete log.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/blob/main/docs/architecture.md">Read the source<span class="sr"> for Command-log replay</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>A deterministic engine</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Recovery and simulations need the same rules as live play.</dd></div>
+            <div><dt>Decision</dt><dd>Keep poker rules in a plain Java engine with no clock, I/O or randomness of its own.</dd></div>
+            <div><dt>Alternative</dt><dd>Implement rules separately in the live service and simulation code.</dd></div>
+            <div><dt>Trade-off</dt><dd>The shared engine makes repeated inputs reproducible, while callers must supply the shuffled cards.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/tree/main/backend/holdem-engine">Read the source<span class="sr"> for A deterministic engine</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>One owner per table</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Two backends can receive actions for the same table.</dd></div>
+            <div><dt>Decision</dt><dd>A leased owner applies commands serially; other backends forward them.</dd></div>
+            <div><dt>Alternative</dt><dd>Coordinate every action across servers against shared state.</dd></div>
+            <div><dt>Trade-off</dt><dd>A single owner gives actions a clear order, while leases and handoff add coordination work.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/blob/main/docs/architecture.md">Read the source<span class="sr"> for One owner per table</span></a></p>
+        </details>
       </div>
     </div>
   </section>

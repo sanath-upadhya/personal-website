@@ -1,0 +1,12 @@
+/* Decision records on project write-ups. */
+.dl-log .dl-record{border-top:1px solid var(--line)}
+.dl-log .dl-record:last-child{border-bottom:1px solid var(--line)}
+.dl-log .dl-record summary{cursor:pointer;color:var(--ink);font-weight:600;padding:14px 4px;min-height:44px}
+.dl-log .dl-record summary::marker{color:var(--sky)}
+.dl-log .dl-record summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.dl-log .dl-record dl{margin:0 0 12px}
+.dl-log .dl-record dl div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 16px;margin:0 0 8px}
+.dl-log .dl-record dt{color:var(--sky);font-weight:600}
+.dl-log .dl-record dd{margin:0;color:var(--soft)}
+.dl-log .dl-record p{margin:0 0 16px}
+@media(max-width:560px){.dl-log .dl-record dl div{grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:12px}}

@@ -1,5 +1,6 @@
 // Public HTML pages with an X-ray experience. The legacy redirect is tested separately.
 export const pages = [
+  ['/readme/', 'readme/index.html'],
   ['/', 'index.html'], ['/about/', 'about/index.html'], ['/experience/', 'experience/index.html'],
   ['/resume/', 'resume/index.html'], ['/highlights/', 'highlights/index.html'],
   ['/built-with-ai/', 'built-with-ai/index.html'], ['/server-map/', 'server-map/index.html'],

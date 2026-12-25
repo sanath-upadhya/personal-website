@@ -365,3 +365,11 @@ or settings that live outside `public/`:
 - Fonts used inside illustrations and games were not catalogued.
 - The live site's byte-for-byte parity with `main` could not be checked from this environment
   (the shell can't reach the site); parity was judged visually and from the GitHub activity list.
+
+### Project decision records
+
+The `.dl-log` section uses the shared project row and section styles.
+Each `details.dl-record` has a visible summary and a definition list for
+context, decision, alternative and trade-off. `decision-log.css` scopes
+the record borders, spacing and focus ring to this section. The records
+work without JavaScript and stack their labels on narrow screens.
