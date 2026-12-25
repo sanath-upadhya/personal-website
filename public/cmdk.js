@@ -28,7 +28,7 @@
     ['Pages', 'Server map', '/server-map/', "how it's built server architecture docker containers caddy infrastructure diagram"],
     ['Apps', "Play Texas Hold'em Poker", 'https://poker.sanathupadhya.com', 'holdem cards app'],
     ['Apps', 'Play Churn of Ages', 'https://churn.sanathupadhya.com', 'game strategy app'],
-    ['Pages', 'About me', '/about/', 'story photo bio who books games movies favorites shelf'],
+    ['Pages', 'About me', '/about/', 'story photo bio who books games movies favorites shelf places travel map'],
     ['Pages', 'Resume', '/resume/', 'cv'],
     ['Pages', 'Just the highlights', '/highlights/', 'recruiter quick view summary short one page overview'],
     ['Files', 'Resume (PDF)', '/sanath-upadhya-resume.pdf', 'cv download', true],
