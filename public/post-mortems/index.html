@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+    .-''''-.
+   / o    o \
+  |    __    |               Hi, you opened the source. Nice.
+   \  \__/  /
+    '.    .'                 I'm Sanath. This is Vasuki, king of
+      |  |                   the serpents and the rope the devas
+      |  '.___________       and asuras pulled to churn the ocean.
+       '.___________  '.     He stars in Churn of Ages too.
+                    )   )
+       .___________.  .'     No framework, no build step: what you
+     .'  ____________.'      see here is what runs. All of it:
+    (  .'                    https://github.com/sanath-upadhya/personal-website
+     '.'
+                             A secret for source readers only:
+                             press ` and type vasuki.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Post-mortems | Sanath Upadhya</title>
+<meta name="description" content="Blameless reliability case studies from Texas Hold’em Poker and Churn of Ages.">
+<link rel="canonical" href="https://sanathupadhya.com/post-mortems/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/post-mortems/">
+<meta property="og:title" content="Production Post-mortems">
+<meta property="og:description" content="Blameless engineering case studies from two game projects.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/post-mortems/post-mortems.css">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/xray/xray.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/readme/">Engineering README</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="pm-page">
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Engineering notes</div>
+      <div>
+        <a class="crumb" href="/readme/">&larr; Engineering README</a>
+        <h1>Production Post-mortems</h1>
+        <p class="lede">Two case studies about reliability, the conditions that contributed to failures, and what the projects learned.</p>
+        <nav class="pm-jumps" aria-label="Case studies">
+          <a href="#texas-holdem">Texas Hold’em Poker</a>
+          <a href="#churn-of-ages">Churn of Ages</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+  <section class="sec deep" id="texas-holdem" aria-labelledby="pm-poker-title">
+    <div class="wrap row">
+      <div class="lab">Case study 01</div>
+      <div class="body">
+        <h2 id="pm-poker-title">Texas Hold’em Poker</h2>
+        <p>Closing a tab could leave a player sitting in at a table. They could be dealt into hands, miss turns and continue posting blinds. Friends could also see stale playing or practicing presence. The public records do not establish how many players were affected or how many chips were lost.</p>
+        <h3>Timeline</h3>
+        <ol class="pm-timeline">
+          <li><time datetime="2026-12-11T04:38:00Z">Dec 11, 04:38 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/releases/tag/v1.0.0">v1.0.0</a> was published.</span></li>
+          <li><time datetime="2026-12-12T18:56:39Z">Dec 12, 18:56 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/pull/107">PR #107</a> merged with presence and missed-turn changes.</span></li>
+          <li><time datetime="2026-12-13T00:04:17Z">Dec 13, 00:04 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/releases/tag/v1.1.1">v1.1.1</a> was published.</span></li>
+          <li><time datetime="2026-12-14T05:38:55Z">Dec 14, 05:38 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/pull/114">PR #114</a> merged with time-based handling for absent players.</span></li>
+          <li><time datetime="2026-12-14T05:59:29Z">Dec 14, 05:59 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/pull/115">PR #115</a> merged with a test-clock correction.</span></li>
+          <li><time datetime="2026-12-14T06:07:20Z">Dec 14, 06:07 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/releases/tag/v1.2.2">v1.2.2</a> was published.</span></li>
+        </ol>
+        <p class="note">These are GitHub publication and merge times in 2026. The release window does not measure any individual player’s experience. The initial detection time is unknown.</p>
+        <h3>Contributing factors</h3>
+        <figure class="pm-figure">
+          <div class="pm-flow" aria-hidden="true">
+            <div>Seat at an open table</div><span>↓</span>
+            <div>Presence relied on ordinary signed-in requests while the table used a WebSocket</div><span>↓</span>
+            <div>A disconnected player could remain sitting in</div>
+          </div>
+          <figcaption>A seat at an open table counted as presence even after the browser disconnected. The table used a WebSocket while presence updates had depended on ordinary signed-in requests.</figcaption>
+        </figure>
+        <h3>Resolution</h3>
+        <p>PR #107 counted table socket activity toward recent presence and allowed consecutive missed turns to sit a player out. PR #114 added a time limit for players who remained away, including tables without a turn clock. Their seats could be released after the hand ended.</p>
+        <h3>Permanent guardrails</h3>
+        <p>Regression tests cover closed tabs, socket activity, missed turns and players who are away between or during hands. The missed-turn and away limits are configurable. PR #115 aligned the tests with the application clock.</p>
+        <h3>Lessons learned</h3>
+        <p>Presence should reflect recent activity across the channels a player actually uses. Time-based behavior also needs tests that use a consistent clock.</p>
+        <p><a href="/projects/texas-holdem-poker/">Back to the poker write-up</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="churn-of-ages" aria-labelledby="pm-churn-title">
+    <div class="wrap row">
+      <div class="lab">Case study 02</div>
+      <div class="body">
+        <h2 id="pm-churn-title">Churn of Ages</h2>
+        <p>The owner reports that nightly backups failed after the initial hosting setup. The first alert appeared to name Hold’em, which initially drew attention to the wrong app. The first successful backup time and whether any data was at risk remain unconfirmed.</p>
+        <h3>Timeline</h3>
+        <ol class="pm-timeline">
+          <li><time datetime="2026-12-19">Dec 19, 2026</time><span>Initial Churn hosting release, per the owner’s timeline.</span></li>
+          <li><time datetime="2026-12-20">Dec 20, 2026</time><span>The first nightly backup failed. The alert appeared to name Hold’em, according to the owner.</span></li>
+          <li><time datetime="2026-12-21">Dec 21, 2026</time><span>A fix was merged. The deployment and first successful backup times are unconfirmed.</span></li>
+        </ol>
+        <h3>Contributing factors</h3>
+        <p class="pm-placeholder">Owner to add the technical explanation and a static diagram.</p>
+        <h3>Resolution</h3>
+        <p class="pm-placeholder">Owner to add the technical resolution and verification.</p>
+        <h3>Permanent guardrails</h3>
+        <p class="pm-placeholder">Owner to add the regression checks and changes to failure visibility.</p>
+        <h3>Lessons learned</h3>
+        <p class="pm-placeholder">Owner to add the lessons and any confirmed follow-up details.</p>
+        <p><a href="https://github.com/sanath-upadhya/churn-of-ages/pull/29">Public fix PR</a> · <a href="/projects/churn-of-ages/">Back to the Churn write-up</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
+      <div class="cta">
+        <a class="btn write" id="contact-open" href="/contact/" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me a message</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/about/">About</a> · <a href="/built-with-ai/">Built with AI</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+
+      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 17 movie lines · 0 of 21 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
+
+      <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
+           in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
+           the page. Without the script, the button above opens /contact/ instead. -->
+      <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
+        <div class="cb-in">
+          <form class="contact" id="contact-form" action="/api/contact" method="post">
+            <div class="cb-top full">
+              <h2 id="cb-title">Send me a message</h2>
+              <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div>
+              <label for="cb-name">Name</label>
+              <input id="cb-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cb-name-err">
+              <span class="err" id="cb-name-err"></span>
+            </div>
+            <div>
+              <label for="cb-email">Email</label>
+              <input id="cb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cb-email-err">
+              <span class="err" id="cb-email-err"></span>
+            </div>
+            <div class="full">
+              <label for="cb-message">Message</label>
+              <textarea id="cb-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cb-message-err"></textarea>
+              <span class="err" id="cb-message-err"></span>
+            </div>
+            <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="cb-website">Leave this empty</label>
+              <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="elapsed" value="">
+            <div class="full cb-acts">
+              <button class="cb-send" type="submit">Send message</button>
+              <button class="cb-ghost" type="button" data-close>Cancel</button>
+            </div>
+            <p class="full formstatus" role="status" aria-live="polite"></p>
+            <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
+          </form>
+          <div class="cb-done" id="contact-done" hidden>
+            <div class="cb-tick"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="cb-done-title" tabindex="-1">Message sent</h2>
+            <p>Thanks, your message is on its way. I'll be back, by email.</p>
+            <p class="count" id="contact-count">This closes in 3 seconds</p>
+            <button class="cb-ghost" type="button" data-close>Close now</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</footer>
+<script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
+<script src="/contact/box.js" defer></script>
+<script src="/extras/extras.js" defer></script>
+<script src="/xray/pages.js" defer></script>
+<script src="/xray/xray.js" defer></script>
+</body>
+</html>

@@ -18,7 +18,8 @@ try {
       [path.includes('churn') ? 'Rules diagram' : 'Server diagram', diagram],
       ['State explorer', 'Interactive state explorer'],
       ['Implementation notes', 'What took the most thought'],
-      ['Decision log', 'Why this choice?']
+      ['Decision log', 'Why this choice?'],
+      ['Post-mortem', 'A production lesson']
     ];
     const targets = await page.evaluate(() => window.xrayPageAnnotations.slice(0, -1)
       .map(({ label, target }) => {
