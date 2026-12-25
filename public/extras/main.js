@@ -255,7 +255,9 @@
     if (fresh) { st.lines.push(id); save(); }
     snd(fresh ? 'line' : 'again');
     const n = st.lines.length;
-    if (near) {
+    // one movie name at a time: a press while it still shows leaves it to vanish on its own
+    const shown = near && near.nextElementSibling && near.nextElementSibling.classList.contains('x-film');
+    if (near && !shown) {
       const tag = el('span', { class: 'x-film', 'aria-hidden': 'true' }, l[2].split(',')[0].replace(/^the /, ''));
       near.after(tag);
       setTimeout(() => tag.remove(), 3500);
