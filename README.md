@@ -2,6 +2,19 @@
 
 My personal website: static pages, no build step. The one piece of code that runs on the server is the contact form's sender, in `contact-sender/`.
 
+## X-ray Mode
+
+On the homepage, choose **Toggle X-ray Mode** from the jump menu or type
+`xray` in the terminal. The floating control turns it off. The choice is kept
+for the current tab and applies when returning to the homepage.
+
+`public/xray/annotations.js` describes the sections and their source files.
+`xray.js` adds the labels and native detail dialog only when enabled, and
+`xray.css` styles the explorer. The normal page remains usable without the
+enhancement. Run `design/check-xray.mjs` against a local static server with
+the Playwright setup described in `visual-baseline/README.md`. Set
+`XRAY_SHOTS` to a directory to save viewport screenshots.
+
 - `public/` is everything the site serves. Edit `public/index.html` and open it in a browser to check it.
 - It's served by the Caddy on the VPS (`caddy/sites/personal-site.caddy` in my `server-edge` repo, checked out at `/opt/server-edge`), which reads this folder from `/opt/personal-website/public`.
 

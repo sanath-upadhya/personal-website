@@ -18,6 +18,20 @@
 
   // Output lines use two marks: [words](address) is a link, and {words} is a command you can tap.
   const COMMANDS = {
+    ...(location.pathname === '/' || location.pathname === '/index.html' ? {
+      xray: {
+        about: 'toggle the homepage technology explorer',
+        run: (arg) => {
+          if (!window.siteXray) return ['X-ray Mode is unavailable.'];
+          if (arg === 'off' && !window.siteXray.enabled || arg === 'on' && window.siteXray.enabled) {
+            return ['X-ray Mode is already ' + (window.siteXray.enabled ? 'on.' : 'off.')];
+          }
+          close();
+          window.siteXray.toggle();
+          return null;
+        },
+      },
+    } : {}),
     help: {
       about: 'what you can type here',
       run: () => [
@@ -88,7 +102,7 @@
     exit: { about: 'close this (or press Esc)', run: () => { setTimeout(close, 700); return ["I'll be back."]; } },
   };
   const ALIASES = { ls: 'projects', '?': 'help', man: 'help', quit: 'exit', cv: 'resume', about: 'whoami' };
-  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'making', 'status', 'today', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
+  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'making', 'status', 'today', ...(COMMANDS.xray ? ['xray'] : []), 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
     .map((c) => [c, c === 'play poker' ? "open Texas Hold'em Poker" : c === 'play churn' ? 'open Churn of Ages' : COMMANDS[c].about]);
   const CHIPS = ['help', 'projects', 'play poker', 'resume', 'contact', 'exit'];
 

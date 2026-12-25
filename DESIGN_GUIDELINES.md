@@ -322,6 +322,11 @@ Headings use `clamp()` so they scale smoothly between breakpoints.
    (or on demand), class and keyframe prefix of its own, reduced-motion path, no layout shift,
    no requests to other sites, and a visible label if it is a simulation.
 
+X-ray Mode uses `.xr-label` buttons in separate rows and a native dialog for
+section explanations. The labels and section accents appear only while the
+mode is enabled. The dialog follows its label on larger screens and sits near
+the bottom of the viewport on phones.
+
 ## 11. Differences between source and the live site (checked Dec 25 2026)
 
 The live site matched the source layout at 1440 px (header, hero, buttons, skyline, app cards,
