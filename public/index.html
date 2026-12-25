@@ -666,8 +666,8 @@ nav a:hover{color:var(--ink);background:var(--line)}
               <li data-note="The front door to my server: it handles HTTPS for this site and both games." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/caddy.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Caddy</li>
               <li data-note="Sends poker players to one of two game servers, and tries the other if one doesn't answer." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/nginx.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Nginx</li>
               <li data-note="Tests every pull request, and builds both games' images for each release." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/github-actions.svg" alt="" width="20" height="20" loading="lazy" decoding="async">GitHub Actions</li>
-              <li data-note="Amazon's cloud, which I've used in my work." data-href="#work" data-link="My work"><img src="/stack/icons/aws.svg" alt="" width="20" height="20" loading="lazy" decoding="async">AWS</li>
-              <li data-note="Google's cloud, which I've used in my work." data-href="#work" data-link="My work"><img src="/stack/icons/google-cloud.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Google Cloud</li>
+              <li data-note="Up next for me: working on Amazon's cloud in the coming year."><img src="/stack/icons/aws.svg" alt="" width="20" height="20" loading="lazy" decoding="async">AWS</li>
+              <li data-note="Up next for me: working on Google's cloud in the coming year."><img src="/stack/icons/google-cloud.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Google Cloud</li>
               <li data-note="Collects metrics for the alerts I set up on our order system at Goldman Sachs." data-href="#work" data-link="My work"><img src="/stack/icons/prometheus.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Prometheus</li>
               <li data-note="Shows logs and metrics for my whole server, and alerts me by email and Telegram." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/grafana.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Grafana</li>
               <li data-note="Keeps the logs from every container on my server, searchable in Grafana." data-href="/server-map/" data-link="Server map"><img src="/stack/icons/loki.svg" alt="" width="20" height="20" loading="lazy" decoding="async">Loki</li>
@@ -858,10 +858,13 @@ nav a:hover{color:var(--ink);background:var(--line)}
         const wasOpen = btn === openTool;
         closeTool();
         if (wasOpen) return;
-        const link = document.createElement('a');
-        link.href = li.dataset.href;
-        link.textContent = `${li.dataset.link} \u2192`;
-        note.append(li.dataset.note + ' ', link);
+        note.append(li.dataset.note);
+        if (li.dataset.href) {
+          const link = document.createElement('a');
+          link.href = li.dataset.href;
+          link.textContent = `${li.dataset.link} \u2192`;
+          note.append(' ', link);
+        }
         btn.setAttribute('aria-expanded', 'true');
         openTool = btn;
       });
