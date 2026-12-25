@@ -1,0 +1,59 @@
+/* The About page (/about/): the photo beside the intro, and the bookcase of favorites.
+   Everything else comes from /projects/project.css. */
+/* five menu links on one line on phones, as on the home page */
+@media(max-width:640px){nav{margin-left:-8px;gap:0}nav a{padding:10px 8px}}
+
+.hi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px clamp(28px,5vw,72px);align-items:center}
+.hi .lede{max-width:38ch}
+.hi img{display:block;width:100%;height:auto;border-radius:20px}
+@media(max-width:760px){.hi{grid-template-columns:minmax(0,1fr)}.hi img{max-width:400px}}
+
+.story p{max-width:62ch;text-wrap:pretty}
+.story p:last-child{margin-bottom:0}
+.story a{color:var(--sky)}
+.story a:hover{color:var(--ink)}
+
+/* the bookcase: each shelf is a list standing on a board that carries its name */
+.case{display:flex;flex-wrap:wrap;align-items:flex-end;gap:44px 0}
+.shelf{flex:1 1 400px;min-width:min(100%,288px)}
+.shelf:first-child{flex-basis:440px}
+.shelf.full{flex-basis:100%}
+.shelf ul{list-style:none;margin:0;padding:0 clamp(4px,1vw,16px)}
+.shelf h3{background:var(--sea);color:var(--sky);font-size:16px;font-weight:600;line-height:1.3;padding:7px 16px 8px}
+.shelf svg{display:block;width:100%;height:auto}
+.on-pink{background:var(--pink);color:var(--deep)}
+.on-sea{background:var(--sea);color:var(--ink)}
+.on-white{background:#fff;color:var(--sea)}
+.on-line{background:var(--line);color:var(--ink)}
+.on-deep{background:var(--deep);color:var(--ink)}
+
+/* books: spines, with the title and author reading downwards */
+.books{display:flex;align-items:flex-end;gap:4px}
+.books li{flex:1 1 0;min-width:44px;max-width:104px;padding:18px 0;border-radius:6px 6px 0 0;writing-mode:vertical-rl;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.2;white-space:nowrap}
+.books b{font-size:18px;font-weight:600}
+.books span{font-size:14px}
+.books .on-deep{color:var(--sky)}
+
+/* games: cartridges, with grip ridges at the top and a label */
+.games{display:flex;justify-content:center;gap:10px}
+.games li{flex:1 1 0;max-width:150px;padding:12px 10px 0;border-radius:14px 14px 0 0;display:flex;flex-direction:column;gap:12px}
+.games li::before{content:"";height:10px;margin:0 8px;background:repeating-linear-gradient(90deg,var(--grip) 0 calc(20% - 4px),transparent calc(20% - 4px) 20%);--grip:rgba(10,37,64,.55)}
+.games .on-deep::before{--grip:var(--line)}
+.games li div{flex:1;padding:12px 6px 16px;border-radius:8px 8px 0 0;display:flex;flex-direction:column;gap:10px;text-align:center}
+.games .on-line div{background:#fff;color:var(--sea)}
+.games .on-white div{background:var(--sea);color:var(--ink)}
+.games .on-deep div{background:var(--pink);color:var(--deep)}
+.games svg{width:76%;margin:0 auto}
+.games span{margin:auto 0;font-size:15px;font-weight:600;line-height:1.2}
+
+/* movies: small posters, five across on a laptop and three on a tablet or phone */
+.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.movies{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.movies li{padding:8px 8px 14px;border-radius:4px 4px 0 0;display:flex;flex-direction:column;gap:10px}
+.movies span{margin:auto 0;font-size:clamp(14px,1.35vw,17px);font-weight:600;line-height:1.2;text-align:center}
+
+/* the narrowest phones: a little less padding, so the longest words stay inside */
+@media(max-width:360px){
+  .games li{padding-inline:6px}.games li div{padding-inline:2px}.games span{font-size:14px}
+  .movies{gap:8px}.movies li{padding-inline:4px}.movies span{font-size:13px}
+}
