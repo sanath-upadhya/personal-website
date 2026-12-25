@@ -49,6 +49,13 @@ python3 design/build-resume.py /tmp/resume && cp /tmp/resume/sanath-upadhya-resu
 
 The web page is written by hand, so make the same text change in `public/resume/index.html` too.
 
+## About page
+
+`public/about/index.html` (served as `/about/`, linked from the home page's menu and the Cmd+K menu) has a photo, a short story from Bengaluru to New York, and a bookcase of favorite books, games and movies. Its styles are in `public/about/about.css`, on top of `/projects/project.css`. The places and jobs in the story match `/resume/`, so when one changes, check the other.
+
+- **Photo:** `public/about/sanath-upadhya.webp`, 720 by 900 with no camera data in it. To replace it, crop the new one to the same 4:5 shape and update the `alt` text.
+- **Bookcase:** each book, game and movie is one `<li>`. A book is a spine with its height in `style`; a game is a cartridge and a movie is a poster, each with a small SVG drawn for this site (no studio artwork or logos). The five books are also in `window.CAL_BOOKS` in `public/calendar/moments.js`, for World Book Day.
+
 ## Just the highlights
 
 The small "Just the highlights" link under the buttons at the top of the home page opens `public/highlights/index.html` (served as `/highlights/`, also in the Cmd+K menu): a calm summary for recruiters that fits on one laptop screen, with the role, experience, education, a Download resume (PDF) button, a See the full site button back to the home page, four lines on Goldman Sachs work, the three apps, the stack and earlier roles. Nothing on it moves. The facts come from the home page and `/resume/`, so when one of those changes, change this page too. Like the resume page, it has no phone number or email.
