@@ -306,3 +306,44 @@ and hint commands, and the command buttons and on-screen input work with touch.
 ### Terminal opening and commands
 
 `public/terminal.js` (with `public/terminal.css`) is a small command line on every page. Visitors open it with the backtick key, the `>_` button in the bottom corner, "Open the terminal" in the Cmd+K menu, or Terminal in the footer. The corner button shows the backtick key on devices with a keyboard (the Cmd+K row shows it too), a tip on hover or keyboard focus ("Open the terminal (try help)", which Escape hides), and a small pink dot until the terminal has been opened once in that browser (localStorage key `term-seen`; nothing is sent anywhere). On phones it stays a plain circle with no key or tip. If the button's width changes, move `.cmdk-hint`'s `right` in `public/cmdk.css` to match. Commands are in `COMMANDS` near the top of the file; a few extra replies that `help` doesn't list are in `extra()`. The same file prints a short hello in the browser's developer console, at its end. Like everything else here it loads only this site's own files, so the content policy needs no change.
+
+## Decision logs and engineering README
+
+The three project write-ups have a **Why this choice?** section at
+`/projects/texas-holdem-poker/#decision-log`,
+`/projects/churn-of-ages/#decision-log` and
+`/projects/ai-agents/#decision-log`. Each native disclosure records context,
+decision, alternative and trade-off. The alternative is a comparison unless
+the source documents a historical choice. Update the record and its source
+link when the implementation changes. The styles live in
+`public/decision-log.css` and the X-ray descriptions in `public/xray/pages.js`.
+
+Source references include the poker repository's
+[architecture](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/docs/architecture.md)
+and [engine](https://github.com/sanath-upadhya/texas-hold-em-poker/tree/master/backend/holdem-engine),
+[Churn's README](https://github.com/sanath-upadhya/churn-of-ages/blob/main/README.md)
+and [raid rules](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/raid/RaidRules.java),
+and the [AI Agents repository](https://github.com/sanath-upadhya/ai-agents).
+The individual records link to their relevant sources.
+
+`public/readme/index.html` serves **My Engineering Principles** at `/readme/`.
+Its five sections cover reviews, verification, post-mortems, architecture and
+documentation. Update the examples against the project write-ups and the
+[build notes](/built-with-ai/) when those change. The page uses the shared
+project styles and footer, with light-band text styled in `public/readme/readme.css`.
+It is listed in Cmd+K, the sitemap and X-ray Mode.
+
+With the local server and optional Playwright setup in
+`visual-baseline/README.md`, run
+
+```bash
+python3 design/check-footers.py
+node design/check-calendar.mjs
+NODE_PATH="$(npm root -g)" node design/check-xray-projects.mjs
+NODE_PATH="$(npm root -g)" node design/check-xray-site.mjs
+NODE_PATH="$(npm root -g)" node design/check-decision-logs.mjs
+git diff --check
+```
+
+Run the offline link check above after changing links. The calendar check
+requires a path without URL-encoded spaces on affected Node installations.

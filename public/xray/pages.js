@@ -6,6 +6,18 @@
   const entry = (target, label, tech, purpose, detail, files = '') =>
     ({ target: typeof target === 'number' ? section(target) : target, label, tech, purpose, detail, files });
   const pages = {
+    '/readme/': [
+      entry('#reviews', 'Code reviews', 'HTML, CSS', 'Explains review criteria.',
+        'A static section links the review principle to the AI Agents write-up.', 'public/projects/project.css'),
+      entry('#verification', 'Verification', 'HTML, CSS', 'Describes testing at several boundaries.',
+        'The section connects deterministic rules with integration and browser checks.', 'public/readme/readme.css'),
+      entry('#postmortems', 'Post-mortems', 'HTML, CSS', 'Describes learning from failures.',
+        'The example links to the documented browser issue in the site build notes.', 'public/built-with-ai/index.html'),
+      entry('#architecture', 'Architecture', 'HTML, CSS', 'Connects design principles to projects.',
+        'The links open the project decision logs.', 'public/projects/project.css'),
+      entry('#documentation', 'Documentation', 'HTML, CSS', 'Explains the role of review in AI-assisted work.',
+        'The section links to the site build notes for the documented workflow.', 'public/built-with-ai/index.html')
+    ],
     '/about/': [
       entry(2, 'Story', 'SVG, CSS, JavaScript', 'Connects the story to a moving illustration.',
         'trip.js compares paragraph positions with the picture and sets CSS properties for the illustration and place marker. Reduced motion leaves the still pictures visible.', 'public/about/trip.js · public/about/trip.svg · public/about/about.css'),
@@ -90,7 +102,9 @@
       entry(3, 'Model and program diagram', 'Inline SVG, CSS', 'Illustrates how the program and model interact.',
         'The diagram is an inline SVG with an accessible description. Its frame can scroll horizontally on narrow screens.', 'public/projects/project.css'),
       entry(4, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
-        'An ordered list with the parts class presents the notes using the shared write-up styles.', 'public/projects/project.css')
+        'An ordered list with the parts class presents the notes using the shared write-up styles.', 'public/projects/project.css'),
+      entry('#decision-log', 'Decision log', 'HTML, CSS', 'Compares architectural choices.',
+        'Native details and summary elements expand each record without JavaScript.', 'public/decision-log.css')
     ],
     '/projects/churn-of-ages/': [
       entry(2, 'Game overview', 'HTML, CSS', 'Describes the strategy game.',
@@ -101,7 +115,9 @@
         'Illustrates the states and conditions in a fixed game example.',
         'The explorer shows the chapter-one treasure lifecycle, independent rope shifts and separate camp and raid resumption examples.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
       entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
-        'The parts list uses shared numbered write-up styles.', 'public/projects/project.css')
+        'The parts list uses shared numbered write-up styles.', 'public/projects/project.css'),
+      entry('#decision-log', 'Decision log', 'HTML, CSS', 'Compares architectural choices.',
+        'Native details and summary elements expand each record without JavaScript.', 'public/decision-log.css')
     ],
     '/projects/texas-holdem-poker/': [
       entry(2, 'Poker overview', 'HTML, CSS', 'Describes the poker site and its features.',
@@ -112,7 +128,9 @@
         'Illustrates the states and conditions in a fixed game example.',
         'The explorer shows betting streets, actions, early endings and a separate shared-table recovery example.', 'public/state-explorer/data.js · public/state-explorer/explorer.js · public/state-explorer/explorer.css'),
       entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
-        'The parts list uses shared numbered write-up styles.', 'public/projects/project.css')
+        'The parts list uses shared numbered write-up styles.', 'public/projects/project.css'),
+      entry('#decision-log', 'Decision log', 'HTML, CSS', 'Compares architectural choices.',
+        'Native details and summary elements expand each record without JavaScript.', 'public/decision-log.css')
     ]
   };
   let path = location.pathname.replace(/index\.html$/, '');

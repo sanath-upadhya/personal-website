@@ -1,0 +1,3 @@
+/* The light bands need dark text against the sky background. */
+.eng-principles .sky .body p{color:var(--deep)}
+.eng-principles .sky a:focus-visible{outline-color:var(--deep)}
