@@ -140,6 +140,22 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--sky);color:var(--sea)}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+/* hello in Kannada, Hindi and English, at the top right. It sits over the empty space there
+   (position:absolute), so the name, the streams and the skyline keep their places. */
+.herogrid{position:relative}
+.hi{position:absolute;top:-24px;right:clamp(16px,4vw,40px);display:flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;color:var(--soft);font:inherit;font-size:16px;white-space:nowrap;cursor:pointer}
+.hi[hidden],.hi .say[hidden]{display:none}
+.hi .say{display:flex;align-items:center;gap:12px}
+.hi .say svg{display:block;height:44px;width:auto;fill:#ffd27a;overflow:visible}
+.hi .say b{font-size:30px;line-height:44px;font-weight:500;color:#ffd27a}
+.hi .say i{font-style:normal;color:var(--ink)}
+.hi .ear{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1.5px solid var(--line);border-radius:50%;color:var(--sky)}
+.hi:hover .ear{border-color:var(--sky)}
+.hi.on .ear{background:var(--sky);border-color:var(--sky);color:var(--sea)}
+@media(prefers-reduced-motion:no-preference){.hi .say{animation:hi .35s ease-out}}
+@keyframes hi{from{opacity:0;transform:translateY(8px)}}
+/* on phones, just the word and the button, beside the name; "in Kannada" is still read out */
+@media(max-width:640px){.hi{top:4px;gap:10px}.hi .say{gap:0}.hi .say svg{height:35px}.hi .say b{font-size:24px;line-height:35px}.hi .cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .stream{width:100%;height:auto;display:block}
 .stream text{font:600 13px "Hanken Grotesk","Hanken Grotesk Fallback",sans-serif;fill:var(--sky)}
 .stream .t2{fill:var(--soft);font-weight:400}
@@ -296,6 +312,43 @@ nav a:hover{color:var(--ink);background:var(--line)}
         </div>
         <a class="quick" href="/highlights/">Just the highlights <span aria-hidden="true">&rarr;</span></a>
       </div>
+      <!-- hello: the words are drawn by design/build-hello.py -->
+      <button class="hi" id="hi" type="button" hidden>
+        <span class="sr">Play </span>
+        <span class="say" data-voice="kannada"><svg data-word="kannada" viewBox="0 -1000 3933 1450" aria-hidden="true"><path d="M493 12Q441 12 404 -7Q368 -26 342 -57Q315 -88 291 -125Q269 -162 253 -182Q237 -201 224 -208Q210 -215 193 -215Q162 -215 146 -196Q130 -177 130 -144Q130 -113 143 -82Q156 -52 178 -20L85 17Q62 -15 46 -58Q30 -102 30 -143Q30 -191 50 -228Q71 -264 107 -285Q143 -306 190 -306Q250 -306 288 -278Q326 -251 364 -191Q386 -155 405 -130Q424 -106 446 -94Q469 -81 499 -81Q546 -81 566 -114Q587 -146 587 -195Q587 -258 560 -312Q533 -367 487 -406Q441 -444 381 -460H32V-551H459Q513 -551 535 -556Q557 -561 568 -568Q581 -578 585 -590Q589 -602 589 -617Q589 -648 574 -678Q559 -708 528 -740L606 -789Q654 -735 671 -692Q688 -649 688 -604Q688 -584 680 -556Q672 -527 646 -504Q620 -481 586 -472Q551 -462 497 -460H473L533 -472Q583 -440 618 -398Q652 -356 670 -306Q688 -256 688 -199Q688 -98 638 -43Q587 12 493 12ZM958 12Q899 12 854 -10Q809 -33 784 -74Q758 -114 758 -169Q758 -215 778 -250Q797 -286 832 -307Q868 -328 917 -328Q976 -328 1009 -302Q1042 -275 1042 -230Q1042 -214 1038 -198Q1034 -182 1028 -171L950 -177Q952 -183 954 -192Q956 -200 956 -206Q956 -226 945 -236Q934 -247 914 -247Q886 -247 868 -228Q849 -209 849 -173Q849 -132 879 -106Q909 -81 971 -81Q1037 -81 1068 -114Q1099 -148 1104 -202H1196Q1201 -139 1233 -110Q1265 -81 1309 -81Q1360 -81 1380 -114Q1401 -148 1401 -196Q1401 -247 1383 -292Q1365 -336 1334 -372Q1304 -407 1266 -430Q1227 -453 1187 -462L1347 -472Q1397 -440 1432 -398Q1466 -356 1484 -306Q1502 -256 1502 -199Q1502 -125 1477 -78Q1452 -32 1410 -10Q1369 12 1322 12Q1271 12 1238 -1Q1204 -14 1180 -40Q1155 -65 1132 -102L1172 -104Q1143 -58 1112 -33Q1081 -8 1044 2Q1006 12 958 12ZM758 -460V-551H1273Q1327 -551 1349 -556Q1371 -561 1382 -568Q1396 -578 1400 -590Q1404 -602 1404 -617Q1404 -648 1388 -678Q1373 -708 1342 -740L1420 -789Q1468 -735 1485 -692Q1502 -649 1502 -604Q1502 -584 1494 -556Q1486 -527 1460 -504Q1434 -481 1397 -470Q1360 -460 1296 -460ZM1649 12Q1572 12 1514 -26Q1455 -64 1406 -123L1466 -189Q1506 -138 1547 -110Q1588 -81 1644 -81Q1703 -81 1735 -118Q1767 -154 1767 -216Q1767 -281 1743 -330Q1719 -379 1677 -414Q1635 -450 1580 -474L1633 -565Q1701 -532 1754 -483Q1807 -434 1838 -368Q1868 -302 1868 -219Q1868 -152 1844 -100Q1820 -47 1772 -18Q1723 12 1649 12ZM2397 12Q2345 12 2308 -7Q2272 -26 2246 -57Q2219 -88 2195 -125Q2173 -162 2157 -182Q2141 -201 2128 -208Q2114 -215 2097 -215Q2066 -215 2050 -196Q2034 -177 2034 -144Q2034 -113 2047 -82Q2060 -52 2082 -20L1989 17Q1966 -15 1950 -58Q1934 -102 1934 -144Q1934 -191 1954 -228Q1975 -264 2011 -285Q2047 -306 2094 -306Q2135 -306 2164 -293Q2194 -280 2219 -254Q2244 -228 2270 -187Q2291 -154 2310 -130Q2328 -106 2350 -94Q2372 -81 2402 -81Q2447 -81 2470 -113Q2492 -145 2492 -195Q2492 -237 2476 -282Q2459 -326 2417 -375L2503 -424Q2547 -375 2570 -319Q2593 -263 2593 -200Q2593 -98 2542 -43Q2491 12 2397 12ZM2259 -301Q2231 -301 2213 -319Q2195 -337 2195 -364Q2195 -391 2214 -410Q2232 -428 2259 -428Q2287 -428 2305 -410Q2323 -391 2323 -364Q2323 -337 2305 -319Q2287 -301 2259 -301ZM1935 -460V-551H2476V-460ZM3056 -243Q3056 -162 3030 -105Q3003 -48 2954 -18Q2904 12 2834 12Q2775 12 2734 -10Q2693 -31 2672 -68Q2652 -106 2652 -154Q2652 -197 2667 -227Q2682 -257 2709 -272Q2736 -288 2769 -288Q2809 -288 2830 -268Q2851 -249 2851 -217Q2851 -188 2835 -170Q2819 -153 2793 -153Q2769 -153 2753 -166Q2737 -179 2734 -206L2744 -210Q2739 -198 2737 -187Q2735 -176 2735 -162Q2735 -130 2756 -102Q2777 -75 2830 -75Q2869 -75 2897 -94Q2925 -113 2940 -150Q2955 -187 2955 -243Q2955 -296 2942 -335Q2928 -374 2900 -401Q2881 -421 2856 -434Q2832 -447 2794 -454Q2755 -460 2695 -460H2380V-551H2716Q2786 -551 2836 -542Q2885 -532 2920 -512Q2956 -491 2983 -462Q3019 -424 3038 -369Q3056 -314 3056 -243ZM3133 370Q3054 370 3016 338Q2977 307 2977 257Q2977 228 2988 207Q3000 186 3030 167L3028 174L2957 175V105H3119L3103 113Q3120 94 3129 72Q3138 50 3138 25Q3138 4 3132 -22Q3125 -47 3109 -75L3190 -98Q3207 -67 3214 -38Q3222 -9 3222 18Q3222 52 3210 76Q3197 101 3183 118V105H3317V175L3239 174L3242 168Q3268 183 3281 204Q3294 226 3294 256Q3294 306 3256 338Q3218 370 3133 370ZM3135 300Q3179 300 3198 281Q3217 262 3217 237Q3217 208 3196 190Q3175 173 3135 173Q3094 173 3074 191Q3055 209 3055 237Q3055 265 3074 282Q3094 300 3135 300ZM3602 12Q3517 12 3451 -18Q3385 -49 3348 -108Q3310 -167 3310 -252Q3310 -306 3326 -348Q3341 -391 3370 -423Q3398 -455 3440 -477L3459 -460H3310V-551H3664Q3718 -551 3740 -556Q3762 -561 3773 -568Q3786 -578 3790 -590Q3795 -602 3795 -617Q3795 -648 3780 -678Q3764 -708 3733 -740L3812 -789Q3860 -735 3877 -692Q3894 -649 3894 -604Q3894 -583 3886 -556Q3877 -528 3853 -506Q3840 -492 3821 -482Q3802 -472 3775 -467L3778 -476Q3816 -452 3842 -420Q3867 -389 3880 -348Q3894 -306 3894 -252Q3894 -173 3859 -114Q3824 -55 3759 -22Q3694 12 3602 12ZM3603 -83Q3667 -83 3709 -108Q3751 -134 3772 -177Q3793 -220 3793 -272Q3793 -332 3768 -374Q3744 -416 3702 -438Q3659 -461 3604 -461Q3544 -461 3501 -437Q3458 -413 3434 -370Q3411 -328 3411 -272Q3411 -182 3464 -132Q3516 -83 3603 -83Z"/></svg><span class="cap"><i>namaskāra</i> in Kannada</span></span>
+        <span class="say" data-voice="hindi" hidden><svg data-word="hindi" viewBox="0 -1000 2171 1450" aria-hidden="true"><path d="M0 -622H587V-539H487V0H389V-287H218V-243Q218 -210 202 -194Q187 -178 161 -178Q141 -178 119 -190Q97 -203 78 -224Q59 -245 47 -269Q35 -293 35 -315Q35 -340 50 -355Q64 -370 101 -370H389V-539H0ZM1101 -539V0H1003V-240H793V-209Q793 -174 778 -158Q762 -142 739 -142Q718 -142 696 -155Q673 -168 654 -188Q634 -209 622 -232Q610 -256 610 -276Q610 -295 624 -309Q638 -323 675 -323H695V-539H573V-622H1201V-539ZM1003 -539H793V-323H1003ZM1471 17Q1394 -60 1338 -129Q1281 -198 1255 -246Q1240 -272 1233 -294Q1226 -317 1226 -336Q1226 -363 1242 -379Q1258 -395 1286 -395Q1316 -395 1342 -375Q1368 -355 1394 -323L1336 -330Q1378 -347 1394 -381Q1410 -415 1410 -455Q1410 -489 1402 -516Q1395 -542 1385 -558L1434 -539H1187V-622H1691V-539H1455L1485 -559Q1497 -534 1503 -506Q1509 -479 1509 -444Q1509 -404 1496 -371Q1484 -338 1461 -313L1455 -304Q1437 -283 1412 -268Q1386 -252 1349 -238L1347 -251Q1372 -218 1402 -185Q1433 -152 1469 -118Q1505 -83 1544 -46ZM1598 -229Q1553 -229 1502 -240Q1451 -252 1405 -281L1438 -346Q1479 -328 1516 -320Q1554 -313 1595 -313Q1621 -313 1646 -316Q1671 -318 1699 -322L1702 -240Q1676 -233 1652 -231Q1627 -229 1598 -229ZM2085 -539V0H1987V-317H1851Q1792 -317 1760 -296Q1727 -275 1727 -226Q1727 -181 1756 -139Q1786 -97 1843 -43L1773 17Q1704 -51 1666 -110Q1628 -170 1628 -238Q1628 -321 1684 -360Q1740 -400 1836 -400H1987V-539H1586V-622H2185V-539ZM1989 -615Q1969 -678 1954 -716Q1940 -755 1926 -776Q1911 -796 1894 -804Q1877 -811 1852 -811Q1832 -811 1810 -806Q1789 -802 1772 -795L1746 -877Q1769 -886 1796 -891Q1824 -896 1850 -896Q1895 -896 1926 -884Q1958 -871 1982 -840Q2007 -808 2029 -754Q2051 -699 2077 -615Z"/></svg><span class="cap"><i>namaste</i> in Hindi</span></span>
+        <span class="say" data-voice="english" hidden><b>Hello</b><span class="cap">in English</span></span>
+        <span class="ear" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></span>
+      </button>
+      <script>
+      /* Goes through the three greetings once, then rests on Kannada. A tap says the one on screen
+         in my voice, and each tap after that says the next. A recording loads only when it's asked for. */
+      (() => {
+        const hi = document.getElementById('hi'), says = [...hi.querySelectorAll('.say')], voices = {};
+        let at = 0, tapped = false, playing = null;
+        const show = (n) => { at = n % says.length; says.forEach((el, k) => { el.hidden = k !== at; }); };
+        const quiet = () => { if (playing) playing.pause(); playing = null; hi.classList.remove('on'); };
+        let turn = 0;
+        const cycle = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0
+          : setInterval(() => { show(++turn); if (turn === says.length) clearInterval(cycle); }, 1500);
+        hi.addEventListener('click', () => {
+          clearInterval(cycle);
+          if (tapped) show(at + 1);
+          tapped = true;
+          quiet();
+          const name = says[at].dataset.voice;
+          const voice = voices[name] = voices[name] || new Audio('/hello/' + name + '.mp3');
+          const done = () => { if (playing === voice) quiet(); };
+          voice.onended = voice.onerror = done;
+          voice.currentTime = 0;
+          playing = voice;
+          hi.classList.add('on');
+          voice.play().catch(done);
+        });
+        hi.hidden = false;
+      })();
+      </script>
+      <!-- /hello -->
       <svg class="stream" viewBox="0 0 560 420" role="img" aria-label="Three streams of data flowing left to right: orders booked, change streams into Kafka, and live poker tables">
         <defs>
           <path id="l1" d="M0 110 C 90 60, 180 160, 280 110 S 470 60, 560 110"/>
