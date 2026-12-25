@@ -53,6 +53,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/state-explorer/explorer.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/xray/xray.css">
 </head>
@@ -141,6 +142,19 @@
           </svg>
         </div>
         <p class="cap">The rules take the game state, a command and the time, and return the new state and what happened. Because they never read a clock or a database, the same code runs your moves, the rival's moves and every replay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep" aria-labelledby="state-explorer-title">
+    <div class="wrap row">
+      <div class="lab">Explore the rules</div>
+      <div class="body">
+        <h2 id="state-explorer-title">Interactive state explorer</h2>
+        <p>Explore a fixed illustration. Select a state to see its conditions and available next states. No live game data is used.</p>
+        <div class="se-explorer" data-state-explorer="churn" hidden></div>
+        <noscript><p>For a field, a successful placement records a finish time at level 0. A read or command settles the camp, completing due work and updating production rates. A valid upgrade starts another timed job while the field retains its finished level. A later settlement completes it.</p></noscript>
+        <p class="note">Raids follow a separate process. The rules can reconstruct a battle from its setup, seed and inputs at their recorded ticks. The camp example does not model raid outcomes or a single state for the whole game.</p>
       </div>
     </div>
   </section>
@@ -271,6 +285,8 @@
   </div>
 </footer>
 
+<script src="/state-explorer/data.js" defer></script>
+<script src="/state-explorer/explorer.js" defer></script>
 <script src="/cmdk.js" defer></script>
 <script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>

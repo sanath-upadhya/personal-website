@@ -125,6 +125,34 @@ python3 design/check-footers.py
 
 Each app has a write-up page at `public/projects/<name>/index.html` (served as `/projects/<name>/`), linked from its card's "How I built it" button. They share `public/projects/project.css`, which copies the home page's colours, font and layout. The facts on them come from each app's own repo (README, docs and history), so update a page when an app changes a lot.
 
+### Interactive state explorer
+
+The Hold’em and Churn of Ages write-ups include an **Interactive state explorer** immediately
+after the architecture diagram. Select any state to see its explanation and outlined next
+states, then use the transition buttons to follow a condition. The examples are fixed and
+run entirely in the page. Without JavaScript, a short explanation remains visible.
+
+The shared renderer and scoped styles live in `public/state-explorer/explorer.js` and
+`explorer.css`. Edit `data.js` to maintain each example's states, descriptions and outgoing
+conditions. Hold’em shows the normal streets, automatic all-in runout and a fold ending.
+“Hand complete” represents the end event after the engine clears the hand. Recovery is
+explained separately. Sources include [TableEngine](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/backend/holdem-engine/src/main/java/com/poker/holdem/engine/TableEngine.java),
+[BettingRound](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/backend/holdem-engine/src/main/java/com/poker/holdem/model/BettingRound.java)
+and [architecture](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/docs/architecture.md).
+
+Churn illustrates one field's placement and upgrade. A finish time alone does not run a
+game loop. Settlement applies due work when the camp is read or a command is applied.
+Other camp jobs and raids progress separately. Sources include
+[Rules](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/Rules.java),
+[Settler](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/Settler.java),
+[Building](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/model/Building.java),
+[BuildingCatalog](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/catalog/BuildingCatalog.java),
+[CampService](https://github.com/sanath-upadhya/churn-of-ages/blob/main/server/src/main/java/com/churnofages/server/camp/CampService.java)
+and [RaidRules](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/raid/RaidRules.java).
+
+Run `node design/check-state-explorer.mjs` against the local static server using the
+Playwright setup in `visual-baseline/README.md`.
+
 ## Tech stack
 
 The "What I build with" section on the home page (`#stack`) lists the tools from the Skills part of the resume and from the app repos, grouped as Backend, Front end, Infra, and AI and ML, with the rest on the "Also" line. Each tool has a small icon from `public/stack/icons/`, made by `design/build-stack-icons.py` from [Simple Icons](https://simpleicons.org) (CC0, so no notice is needed) and recoloured to the site's blue. Tools that Simple Icons doesn't have, or whose icon comes under a licence of its own, get a letter badge instead. The icons are decorative (`alt=""`), since each chip shows the tool's name. To add a tool, add its icon to the script, rebuild, and add a chip in `public/index.html`.

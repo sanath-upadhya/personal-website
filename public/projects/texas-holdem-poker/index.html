@@ -54,6 +54,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/state-explorer/explorer.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/xray/xray.css">
 </head>
@@ -139,6 +140,19 @@
           </svg>
         </div>
         <p class="cap">Any backend can take a player's connection. The one that owns the table deals the hand, and the other passes the player's actions to it and their updates back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep" aria-labelledby="state-explorer-title">
+    <div class="wrap row">
+      <div class="lab">Explore the rules</div>
+      <div class="body">
+        <h2 id="state-explorer-title">Interactive state explorer</h2>
+        <p>Explore a fixed illustration. Select a state to see its conditions and available next states. No live game data is used.</p>
+        <div class="se-explorer" data-state-explorer="holdem" hidden></div>
+        <noscript><p>Hands normally move from pre-flop through flop, turn and river to showdown. If everyone but one player folds, the last player wins immediately. When no further betting is possible, the engine deals the remaining board before showdown. Hand complete represents the end event.</p></noscript>
+        <p class="note">Server recovery is separate from the betting streets. Shared tables record commands so another backend can replay the running hand after a crash. Practice tables run in memory.</p>
       </div>
     </div>
   </section>
@@ -267,6 +281,8 @@
   </div>
 </footer>
 
+<script src="/state-explorer/data.js" defer></script>
+<script src="/state-explorer/explorer.js" defer></script>
 <script src="/cmdk.js" defer></script>
 <script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>
