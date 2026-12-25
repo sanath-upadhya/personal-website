@@ -44,7 +44,7 @@
   let quietControl;
   try {
     const footer = document.querySelector('footer small');
-    if (sessionStorage.getItem('quiet') === '1' && matchMedia('(hover: none) and (pointer: coarse)').matches && footer) {
+    if (sessionStorage.getItem('quiet') === '1' && footer) {
       quietControl = make('button', 'xr-quiet', 'X-ray Mode');
       quietControl.type = 'button';
       quietControl.setAttribute('aria-pressed', 'false');
