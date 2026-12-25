@@ -55,6 +55,10 @@ The skyline at the bottom of the home page's first section shows the time of day
 
 `public/skyline-weather.js` adds New York's real weather: clouds, rain, snow (with white rooftops), sleet, fog and storms. It reads `/weather.json` from this site, which the server refreshes every 15 minutes from the US National Weather Service (`scripts/weather.sh` in the server-edge repo). With no file, or a reading older than three hours, the skyline looks as it does without weather. Rain and snow stand still for visitors who ask for reduced motion, and stop while the skyline is off screen. To see any weather, add it to the address: `/?weather=clear`, `some`, `cloudy`, `fog`, `drizzle`, `rain`, `storm`, `sleet`, `flurries`, `snow` or `blizzard`.
 
+## Experience page
+
+`public/experience/index.html` (served as `/experience/`, linked from the home page's menu and the Cmd+K menu) is the timeline of jobs and degrees. It's plain HTML with no script; its styles are in `public/experience/experience.css`, on top of `/projects/project.css`. Each row is a `.who` (name, role, and the years for screen readers) and a `.track` whose bar is placed by `left` and `width`, percentages of 2014 to 2027. The roles match `/resume/`, so when one changes, change the other. It used to be a section of the home page, so the home page sends old `/#path` links here.
+
 ## About page
 
 `public/about/index.html` (served as `/about/`, linked from the home page's menu and the Cmd+K menu) has a photo, a short story from Bengaluru to New York, a bookcase of favorite books, games and movies, and maps of the places I've been. Its styles are in `public/about/about.css`, on top of `/projects/project.css`. The places and jobs in the story match `/resume/`, so when one changes, check the other.
