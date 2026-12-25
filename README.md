@@ -142,10 +142,10 @@ lychee --config lychee.toml --offline --root-dir "$PWD/public" \
 
 The "Lately on GitHub" section near the bottom of the home page lists the latest public commit in each of my five most recently active repos. The page reads it from `public/github-activity.json` on this site, so it needs no request to GitHub and no change to its content policy; if the file has nothing in it, the section stays hidden.
 
-A GitHub Action (`.github/workflows/github-activity.yml`) rewrites that file every day at 09:17 UTC with `design/build-github-activity.py`, and commits to `main` only when something changed, so deploy on merge publishes it like any other change. It reads public repos only (no forks, no archived repos), takes commits I made or merged (a merged pull request shows its title), and leaves out bot commits, including its own. If GitHub doesn't answer, the run fails and the file keeps its last good data. To refresh it by hand, run the workflow from the repo's Actions tab ("Run workflow"), or locally:
+A GitHub Action (`.github/workflows/github-activity.yml`) rewrites that file every day at 09:17 UTC with `design/build-github-activity.py`, and commits to `main` only when something changed, so deploy on merge publishes it like any other change. It reads public repos only (no forks, no archived repos), takes commits I made or merged (a merged pull request shows its title), and leaves out bot commits, including its own. If GitHub doesn't answer, the run fails and the file keeps its last good data. The same run counts the pull requests merged in this repo and writes the number into the Built with AI page (`<span data-merged-count>`), so that page is up to a day behind. To refresh it by hand, run the workflow from the repo's Actions tab ("Run workflow"), or locally:
 
 ```bash
-python3 design/build-github-activity.py public/github-activity.json --dry-run   # print only
+python3 design/build-github-activity.py public/github-activity.json public/built-with-ai/index.html --dry-run   # print only
 ```
 
 GitHub pauses scheduled workflows in a repo that has had no commits for 60 days; if that happens, the Actions tab says so and has a button to turn it back on.

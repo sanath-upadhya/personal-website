@@ -1,18 +1,22 @@
 """Writes public/github-activity.json: the latest public work on github.com/sanath-upadhya,
-for the "Lately on GitHub" strip on the home page.
+for the "Lately on GitHub" strip on the home page. Also writes the number of pull requests
+merged in this site's own repo into the "Built with AI" page, between the tags of its
+<span data-merged-count>.
 
-Usage: python3 design/build-github-activity.py OUT_FILE [--dry-run]
+Usage: python3 design/build-github-activity.py OUT_FILE COUNT_PAGE [--dry-run]
 
 Run every day by .github/workflows/github-activity.yml. It reads only public data: public,
 non-fork, non-archived repos owned by the account, and in each the latest commit that the
 account itself made or merged (a merged pull request shows its title; bot commits are left
-out). Any failed request stops the run with an error before anything is written, so the file
-keeps its last good data. The file is only rewritten when its content changes, so a quiet day
+out). Any failed request stops the run with an error before anything is written, so both files
+keep their last good data. A file is only rewritten when its content changes, so a quiet day
 makes no commit.
 Set GITHUB_TOKEN to raise the API rate limit; nothing private is read either way."""
-import json, os, sys, urllib.error, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 
 USER = "sanath-upadhya"
+SITE_REPO = f"{USER}/personal-website"   # the repo whose merged pull requests are counted
+COUNT = re.compile(r"(<span data-merged-count>)\d+(</span>)")
 SHOW = 5          # repos on the strip
 LOOK_AT = 12      # most recently pushed repos to check for a commit by USER
 API = "https://api.github.com"
@@ -95,19 +99,24 @@ def build():
     return {"user": USER, "profile": f"https://github.com/{USER}", "repos": out}
 
 
-def main():
-    args = [a for a in sys.argv[1:] if a != "--dry-run"]
-    if len(args) != 1:
-        raise SystemExit(__doc__)
-    text = json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
-    if "--dry-run" in sys.argv:
-        print(text, end="")
-        return
-    path = args[0]
+def merged_count():
+    total, page = 0, 1
+    while True:
+        pulls = get(f"/repos/{SITE_REPO}/pulls?state=closed&per_page=100&page={page}")
+        total += sum(1 for p in pulls if p.get("merged_at"))
+        if len(pulls) < 100:
+            break
+        page += 1
+    if not total:
+        raise SystemExit("no merged pull requests found; keeping the old files")
+    return total
+
+
+def write_if_changed(path, text):
     try:
         with open(path, encoding="utf-8") as f:
             if f.read() == text:
-                print("no change")
+                print("no change to", path)
                 return
     except FileNotFoundError:
         pass
@@ -116,6 +125,25 @@ def main():
         f.write(text)
     os.replace(tmp, path)
     print("updated", path)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--dry-run"]
+    if len(args) != 2:
+        raise SystemExit(__doc__)
+    out_file, count_page = args
+    text = json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
+    count = merged_count()
+    with open(count_page, encoding="utf-8") as f:
+        page, found = COUNT.subn(rf"\g<1>{count}\g<2>", f.read())
+    if found != 1:
+        raise SystemExit(f"{count_page} should have exactly one <span data-merged-count>")
+    if "--dry-run" in sys.argv:
+        print(text, end="")
+        print("merged pull requests:", count)
+        return
+    write_if_changed(out_file, text)
+    write_if_changed(count_page, page)
 
 
 if __name__ == "__main__":
