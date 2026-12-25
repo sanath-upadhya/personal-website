@@ -21,13 +21,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agents: how I built it | Sanath Upadhya</title>
-<meta name="description" content="How Sanath Upadhya built eleven AI agent projects in Java, most on a local model: code that checks every answer, tests that can't be weakened, a review swarm with a lead, and a model eval.">
+<meta name="description" content="How Sanath Upadhya built ten AI agent projects in Java, most on a local model: code that checks every answer, tests that can't be weakened, a review swarm with a lead, and a model eval.">
 <link rel="canonical" href="https://sanathupadhya.com/projects/ai-agents/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sanath Upadhya">
 <meta property="og:url" content="https://sanathupadhya.com/projects/ai-agents/">
 <meta property="og:title" content="AI Agents: how I built it">
-<meta property="og:description" content="Eleven projects in Java, most on a local model: code that checks every answer, tests that can't be weakened, a review swarm with a lead, and a model eval.">
+<meta property="og:description" content="Ten projects in Java, most on a local model: code that checks every answer, tests that can't be weakened, a review swarm with a lead, and a model eval.">
 <meta property="og:image" content="https://sanathupadhya.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -76,14 +76,14 @@
       <div>
         <a class="crumb" href="/#apps">&larr; All apps</a>
         <h1>AI Agents <span class="pill">Runs locally</span></h1>
-        <p class="lede">Eleven small Java projects for the chores around code: reviewing it, testing it, upgrading it and working out why it broke. Ten of them run on a model on my own Mac.</p>
+        <p class="lede">Ten small Java projects for the chores around code: reviewing it, testing it, upgrading it and working out why it broke. Nine of them run on a model on my own Mac.</p>
         <div class="cta">
           <a class="btn solid" href="https://github.com/sanath-upadhya/ai-agents">Source on GitHub</a>
         </div>
         <dl class="facts">
           <div><dt>Built</dt><dd>December 21 to 23, 2026</dd></div>
-          <div><dt>Projects</dt><dd>11, one folder each</dd></div>
-          <div><dt>Automated tests</dt><dd>351</dd></div>
+          <div><dt>Projects</dt><dd>10, one folder each</dd></div>
+          <div><dt>Automated tests</dt><dd>323</dd></div>
           <div><dt>Default model</dt><dd>Qwen 3.8 27B</dd></div>
         </dl>
       </div>
@@ -96,13 +96,13 @@
       <div>
         <div class="body">
           <h2>One folder per chore</h2>
-          <p>Each project is a small program with its own README and tests. The ten that use a local model reach it through Ollama, so <b>no code or log is sent to a cloud model</b>. The eleventh, the MongoDB server, plugs into AI apps such as Claude Desktop instead.</p>
+          <p>Each project is a small program with its own README and tests. The nine that use a local model reach it through Ollama, so <b>no code or log is sent to a cloud model</b>. The tenth, the MongoDB server, plugs into AI apps such as Claude Desktop instead.</p>
         </div>
         <div class="stack" style="margin-top:30px">
           <div><b>Review</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/pr-reviewer">PR reviewer</a>, <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/pr-review-swarm">PR review swarm</a>, and <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/model-eval">model eval</a>, which scores models as reviewers</span></div>
-          <div><b>Change code</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/test-writer">Test writer</a>, <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/dependency-upgrader">dependency upgrader</a>, and <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/docs-sync">docs sync</a>, which fixes docs a code change made stale</span></div>
+          <div><b>Change code</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/test-writer">Test writer</a> and <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/dependency-upgrader">dependency upgrader</a>, which fixes what a new library version breaks</span></div>
           <div><b>Find answers</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/codebase-qa">Codebase Q&amp;A</a>, <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/incident-triage">incident triage</a> from server logs, and the <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/mongo-mcp-server">MongoDB MCP server</a></span></div>
-          <div><b>Write it up</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/release-notes">Release notes</a> from merged pull requests, and a <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/company-research-swarm">company research swarm</a> for interview prep</span></div>
+          <div><b>Write it up</b><span><a href="https://github.com/sanath-upadhya/ai-agents/tree/main/release-notes">Release notes</a> from merged pull requests, and <a href="https://github.com/sanath-upadhya/ai-agents/tree/main/docs-sync">docs sync</a>, which fixes docs a code change made stale</span></div>
         </div>
       </div>
     </div>
@@ -114,7 +114,7 @@
       <div>
         <h2>The model suggests, the program checks</h2>
         <div class="diagram" tabindex="0">
-          <svg viewBox="0 40 720 250" role="img" aria-label="Your code, logs or pages go to the program, which gathers what matters and asks the local model. The model's answer goes through checks written in plain code. What passes becomes a report or patch. What fails is refused, and some agents send it back to the model with the reason.">
+          <svg viewBox="0 40 720 250" role="img" aria-label="Your code, logs or diffs go to the program, which gathers what matters and asks the local model. The model's answer goes through checks written in plain code. What passes becomes a report or patch. What fails is refused, and some agents send it back to the model with the reason.">
             <g fill="none" stroke="#8fd3ff" stroke-width="2">
               <path d="M130 110 H160"/>
               <path d="M290 110 H320"/>
@@ -129,7 +129,7 @@
               <rect x="470" y="84" width="120" height="52" rx="10"/>
             </g>
             <text x="70" y="115" text-anchor="middle">Your files</text>
-            <text class="sm" x="70" y="62" text-anchor="middle">code, logs, pages</text>
+            <text class="sm" x="70" y="62" text-anchor="middle">code, logs, diffs</text>
             <text x="225" y="115" text-anchor="middle">Program</text>
             <text class="sm" x="225" y="62" text-anchor="middle">gathers what matters</text>
             <rect x="320" y="84" width="120" height="52" rx="26" fill="#ff5c8a"/>
@@ -144,7 +144,7 @@
             <line x1="10" y1="250" x2="710" y2="250" stroke="#1f4366" stroke-width="2"/>
             <text class="sm" x="10" y="278">Checked in code:</text>
             <text class="sm" x="122" y="278">line numbers</text>
-            <text class="sm" x="222" y="278">quotes</text>
+            <text class="sm" x="222" y="278">log lines</text>
             <text class="sm" x="290" y="278">file paths</text>
             <text class="sm" x="374" y="278">edits</text>
             <text class="sm" x="430" y="278">test results</text>
@@ -164,7 +164,7 @@
           <li><div>
             <h3>Not trusting a confident answer</h3>
             <p>A model can cite a line that doesn't exist and sound sure of it. So incident triage looks up every log line the model cites and <b>quotes the real one</b>, and codebase Q&amp;A checks that each file and line it points to is there.</p>
-            <p>The research swarm goes further. Each fact has to come with a quote, and it's dropped unless <b>those exact words are on the page it cites</b>. The writer agent sees only the facts that passed, never the web pages.</p>
+            <p>Docs sync goes further, because it edits files. After a Javadoc fix, the program strips the comments out and checks that <b>the code is identical to what it was before</b>. If it isn't, the edit is refused.</p>
           </div></li>
           <li><div>
             <h3>Tests that can't be weakened to pass</h3>
@@ -183,12 +183,12 @@
           </div></li>
           <li><div>
             <h3>Fitting it all on one Mac</h3>
-            <p>The model is about 19 GB, so on a 32 GB Mac the agents in a swarm take turns by default. The four reviewers get <b>the same prompt up to the last few lines</b>, which lets Ollama reuse its reading of the diff instead of starting over each time.</p>
+            <p>The model is about 19 GB, so on a 32 GB Mac the agents in the review swarm take turns by default. The four reviewers get <b>the same prompt up to the last few lines</b>, which lets Ollama reuse its reading of the diff instead of starting over each time.</p>
             <p>Long investigations have a limit too. Ollama quietly drops the oldest text when a conversation outgrows the model's memory, and that's where the instructions are. Triage swaps old tool results for a one-line note before that happens.</p>
           </div></li>
           <li><div>
             <h3>Testing agents without a model</h3>
-            <p>All 351 tests run with no model at all. Small fake servers play Ollama and GitHub, and the scripted answers <b>include the mistakes a real model makes</b>, so the checks get tested too. Some tests run real Maven builds or real git.</p>
+            <p>All 323 tests run with no model at all. Small fake servers play Ollama and GitHub, and the scripted answers <b>include the mistakes a real model makes</b>, so the checks get tested too. Some tests run real Maven builds or real git.</p>
             <p>That shows the program works, not that a model is any good. For that I built model eval: 13 test pull requests, 11 with bugs planted in them and 2 clean, scored on bugs caught, false alarms and speed.</p>
           </div></li>
         </ol>
@@ -205,7 +205,6 @@
           <div><b>Models</b><span>Qwen 3.8 27B through Ollama by default, with Nemotron Cascade 3 as the faster option</span></div>
           <div><b>Code search</b><span>BM25 keywords and nomic-embed-text embeddings, merged with reciprocal rank fusion</span></div>
           <div><b>Database tools</b><span>The official MCP Java SDK and MongoDB driver, read-only</span></div>
-          <div><b>Web research</b><span>SearXNG by default, with Brave or Ollama web search as options, and jsoup to read pages</span></div>
           <div><b>Checks</b><span>JUnit 5, JaCoCo for coverage, JavaParser to confirm a doc fix leaves the code alone</span></div>
         </div>
         <p class="note" style="margin-top:36px">I built it with Claude Code as a coding partner, and it's the author on many of the commits.</p>
