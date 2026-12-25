@@ -1,0 +1,43 @@
+/* How this site was built with AI (public/built-with-ai/index.html). Everything shared with the
+   project pages is in /projects/project.css. Pink is me, blue is Claude. */
+.intro h1{font-size:clamp(42px,6.4vw,84px);max-width:13ch}
+.sub{color:var(--soft);max-width:62ch}
+.sky .sub{color:var(--sea)}
+.sec h2.wide{max-width:none}
+
+/* the five steps */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:30px 0 0;padding:0}
+.flow li{display:flex;flex-direction:column;gap:8px;background:var(--sea);color:var(--ink);border-radius:16px;padding:18px}
+.flow li.me{background:var(--deep);box-shadow:inset 0 0 0 2px var(--pink)}
+.flow h3{font-size:23px}
+.flow p{margin:0;font-size:16px;line-height:1.45;color:var(--soft)}
+.who{align-self:flex-start;font-size:14px;font-weight:600;line-height:1.5;padding:2px 11px;border-radius:999px;border:1.5px solid var(--sky);color:var(--sky)}
+.me .who{background:var(--pink);border-color:var(--pink);color:var(--deep)}
+
+/* one feature: what was said, and the picture it led to */
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 40px;align-items:center;padding:32px 0;border-top:1px solid var(--line)}
+.sub + .step{margin-top:34px}
+.step img{display:block;width:100%;height:auto;border-radius:12px}
+.time{font-size:15px;color:var(--soft);margin-bottom:10px}
+.say,.did{padding:12px 16px;line-height:1.45}
+.say{background:var(--pink);color:var(--deep);border-radius:18px 18px 4px 18px;margin:0 0 10px 28px;font-weight:500}
+.did{border:1.5px solid var(--line);border-radius:18px 18px 18px 4px;margin:0 28px 0 0;color:var(--soft)}
+.say b,.did b{display:block;font-size:14px;font-weight:700}
+.did b{color:var(--sky)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.three figure{margin:0}
+.three figcaption{font-size:15px;line-height:1.4;color:var(--soft);padding-top:8px}
+.pick img{outline:3px solid var(--pink);outline-offset:3px}
+.pick figcaption{color:var(--ink)}
+.end{border-top:1px solid var(--line);padding-top:28px;margin:0;font-size:clamp(22px,2.4vw,27px);font-weight:300;line-height:1.3}
+.end a{color:var(--pink);font-weight:600;white-space:nowrap}
+
+/* what changed, and what broke */
+.list{list-style:none;margin:28px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:6px 28px;padding:20px 0;border-top:1px solid var(--line)}
+.list h3{font-size:22px;font-weight:400;line-height:1.25}
+.list p{margin:0;color:var(--soft);max-width:62ch}
+.note{margin-top:30px}
+
+@media(max-width:900px){.flow,.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.list li{grid-template-columns:minmax(0,1fr)}}

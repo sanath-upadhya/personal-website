@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+    .-''''-.
+   / o    o \
+  |    __    |               Hi, you opened the source. Nice.
+   \  \__/  /
+    '.    .'                 I'm Sanath. This is Vasuki, king of
+      |  |                   the serpents and the rope the devas
+      |  '.___________       and asuras pulled to churn the ocean.
+       '.___________  '.     He stars in Churn of Ages too.
+                    )   )
+       .___________.  .'     No framework, no build step: what you
+     .'  ____________.'      see here is what runs. All of it:
+    (  .'                    https://github.com/sanath-upadhya/personal-website
+     '.'
+                             A secret for source readers only:
+                             press ` and type vasuki.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this site was built with AI | Sanath Upadhya</title>
+<meta name="description" content="How Sanath Upadhya directed this site and built it with Claude: one feature from question to live in 52 minutes, what was changed or cut, and what broke.">
+<link rel="canonical" href="https://sanathupadhya.com/built-with-ai/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/built-with-ai/">
+<meta property="og:title" content="How this site was built with AI">
+<meta property="og:description" content="Directed by me, built with Claude: one feature from question to live in 52 minutes, what I changed or cut, and what broke.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Shares the project pages' stylesheet: same colours, font and layout as the home page.
+     What only this page uses is in built.css. -->
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/built-with-ai/built.css">
+<link rel="stylesheet" href="/footer.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/#work">Work</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Behind the scenes</div>
+      <div>
+        <h1>How this site was built with AI</h1>
+        <p class="lede">I directed this site and built it with Claude, from the first mockup to the final merge.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://github.com/sanath-upadhya/personal-website/pulls?q=is%3Apr+is%3Amerged">Read every change on GitHub</a>
+        </div>
+        <dl class="facts">
+          <div><dt>First page written</dt><dd>December 18, 2026</dd></div>
+          <div><dt>Merged in the first week</dt><dd>Over 60 changes, all by me</dd></div>
+          <div><dt>Built with</dt><dd>Claude Code</dd></div>
+          <div><dt>Lighthouse speed score</dt><dd>100 on phone and desktop</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sky">
+    <div class="wrap row">
+      <div class="lab">How we work</div>
+      <div>
+        <h2>A picture first, then code</h2>
+        <p class="sub">New features start as a mockup. It's quicker to change a picture than a finished page, so I give my notes before there's any code.</p>
+        <ol class="flow">
+          <li class="me"><span class="who">Me</span><h3>Ask</h3><p>I describe what I want, or pick from ideas Claude suggests.</p></li>
+          <li><span class="who">Claude</span><h3>Mock it up</h3><p>A picture in the site's own style, often with a few options.</p></li>
+          <li class="me"><span class="who">Me</span><h3>Send it back</h3><p>I say what's off, and we go around again until I like it.</p></li>
+          <li><span class="who">Claude</span><h3>Build and test</h3><p>It writes the page, tries it on laptop and phone, and opens a pull request.</p></li>
+          <li class="me"><span class="who">Me</span><h3>Merge</h3><p>Nothing goes live until I press the button. About a minute later, it's here.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">One feature</div>
+      <div>
+        <h2 class="wide">From question to live in 52 minutes</h2>
+        <p class="sub">This is how the maps on my <a href="/about/">About page</a> came together on December 24. The pink words are what I typed, lightly trimmed. The early pictures use sample places.</p>
+        <div class="step">
+          <div>
+            <p class="time">9:14 PM</p>
+            <p class="say"><b>Me</b>Give me the mockups of just this section?</p>
+            <p class="did"><b>Claude</b>Three ways to show the same places, ready two minutes later.</p>
+          </div>
+          <div class="three">
+            <figure class="pick"><img src="/built-with-ai/map.webp" alt="A dotted world map with a dot on each place" width="640" height="400" loading="lazy" decoding="async"><figcaption>Map, my pick</figcaption></figure>
+            <figure><img src="/built-with-ai/passport-stamps.webp" alt="The same places as passport stamps" width="640" height="400" loading="lazy" decoding="async"><figcaption>Passport stamps</figcaption></figure>
+            <figure><img src="/built-with-ai/departures-board.webp" alt="The same places on an airport departures board" width="640" height="400" loading="lazy" decoding="async"><figcaption>Departures board</figcaption></figure>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <p class="time">9:17 PM</p>
+            <p class="say"><b>Me</b>The map is good. Problem is, I've only been to places within USA, India and Nepal.</p>
+            <p class="did"><b>Claude</b>Zoomed in, with one map of the US and one of India and Nepal.</p>
+          </div>
+          <img src="/built-with-ai/close-up-maps.webp" alt="Two close-up maps, the US and India with Nepal, with the names listed below" width="1100" height="626" loading="lazy" decoding="async">
+        </div>
+        <div class="step">
+          <div>
+            <p class="time">9:21 PM</p>
+            <p class="say"><b>Me</b>I don't want the names listed at the bottom.</p>
+            <p class="did"><b>Claude</b>Took out the list. The name now shows when you point at a dot or tap it.</p>
+          </div>
+          <img src="/built-with-ai/names-on-hover.webp" alt="The same two maps with no list, and one name showing beside its dot" width="1100" height="403" loading="lazy" decoding="async">
+        </div>
+        <div class="step">
+          <div>
+            <p class="time">9:39 PM</p>
+            <p class="say"><b>Me</b>On hovering can you also have like a mock art of the place and what its famous for?</p>
+            <p class="did"><b>Claude</b>Drew New York, Bengaluru and New Delhi first as a test, then the rest. All 44 were in by 10:04.</p>
+          </div>
+          <img src="/built-with-ai/finished-maps.webp" alt="The finished maps, with a drawing of the Taj Mahal on a card named Agra" width="1100" height="446" loading="lazy" decoding="async">
+        </div>
+        <p class="end">At 10:06 PM I merged it. <a href="/about/">See the maps</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">My calls</div>
+      <div>
+        <h2>What I changed or cut</h2>
+        <ul class="list">
+          <li><h3>A smaller name, and no clock</h3><p>The New York skyline on the home page was mocked up with a clock in the corner. I took the clock out and made my own name smaller, so the skyline shows without scrolling. <a href="https://github.com/sanath-upadhya/personal-website/pull/50">See the change<span class="sr">: the skyline</span></a></p></li>
+          <li><h3>One movie line too many</h3><p>The site has movie lines hidden across it. The server map's &ldquo;I solemnly swear I'm up to no good&rdquo; lasted nine minutes before I had it removed. <a href="https://github.com/sanath-upadhya/personal-website/pull/31">See the change<span class="sr">: the movie line</span></a></p></li>
+          <li><h3>Posters and cartridges</h3><p>On the About page, my books stood on a shelf but the movies and games were plain lists. I asked for something better, so the movies became posters and the games became cartridges. <a href="https://github.com/sanath-upadhya/personal-website/pull/47">See the change<span class="sr">: the About page</span></a></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">What broke</div>
+      <div>
+        <h2>It wasn't right every time</h2>
+        <ul class="list">
+          <li><h3>A black box on iPhones</h3><p>The Hold'em clip showed up black on iPhones, because the video was saved in a color format Safari can't play. It was saved again in one it can. <a href="https://github.com/sanath-upadhya/personal-website/pull/28">See the change<span class="sr">: the clip</span></a></p></li>
+          <li><h3>Buttons that did nothing</h3><p>Tapping a command in the terminal had no effect, because the code had already forgotten which command it was. <a href="https://github.com/sanath-upadhya/personal-website/pull/39">See the change<span class="sr">: the terminal</span></a></p></li>
+          <li><h3>Worked in testing, failed on the server</h3><p>The uptime counter looked for its data at an address that isn't open on the real server. Now it asks Docker where to look. <a href="https://github.com/sanath-upadhya/server-edge/pull/11">See the change<span class="sr">: the uptime counter</span></a></p></li>
+        </ul>
+        <p class="note">Every change also runs automatic checks for broken links and mismatched footers before I merge it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
+      <div class="cta">
+        <a class="btn write" id="contact-open" href="/contact/" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me a message</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/about/">About</a> · <a href="/built-with-ai/">Built with AI</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+
+      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 17 movie lines · 0 of 20 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
+
+      <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
+           in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
+           the page. Without the script, the button above opens /contact/ instead. -->
+      <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
+        <div class="cb-in">
+          <form class="contact" id="contact-form" action="/api/contact" method="post">
+            <div class="cb-top full">
+              <h2 id="cb-title">Send me a message</h2>
+              <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div>
+              <label for="cb-name">Name</label>
+              <input id="cb-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cb-name-err">
+              <span class="err" id="cb-name-err"></span>
+            </div>
+            <div>
+              <label for="cb-email">Email</label>
+              <input id="cb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cb-email-err">
+              <span class="err" id="cb-email-err"></span>
+            </div>
+            <div class="full">
+              <label for="cb-message">Message</label>
+              <textarea id="cb-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cb-message-err"></textarea>
+              <span class="err" id="cb-message-err"></span>
+            </div>
+            <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="cb-website">Leave this empty</label>
+              <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="elapsed" value="">
+            <div class="full cb-acts">
+              <button class="cb-send" type="submit">Send message</button>
+              <button class="cb-ghost" type="button" data-close>Cancel</button>
+            </div>
+            <p class="full formstatus" role="status" aria-live="polite"></p>
+            <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
+          </form>
+          <div class="cb-done" id="contact-done" hidden>
+            <div class="cb-tick"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="cb-done-title" tabindex="-1">Message sent</h2>
+            <p>Thanks, your message is on its way. I'll be back, by email.</p>
+            <p class="count" id="contact-count">This closes in 3 seconds</p>
+            <button class="cb-ghost" type="button" data-close>Close now</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</footer>
+
+<script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
+<script src="/contact/box.js" defer></script>
+<script src="/extras/extras.js" defer></script>
+</body>
+</html>
