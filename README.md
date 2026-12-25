@@ -319,8 +319,8 @@ link when the implementation changes. The styles live in
 `public/decision-log.css` and the X-ray descriptions in `public/xray/pages.js`.
 
 Source references include the poker repository's
-[architecture](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/main/docs/architecture.md)
-and [engine](https://github.com/sanath-upadhya/texas-hold-em-poker/tree/main/backend/holdem-engine),
+[architecture](https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/docs/architecture.md)
+and [engine](https://github.com/sanath-upadhya/texas-hold-em-poker/tree/master/backend/holdem-engine),
 [Churn's README](https://github.com/sanath-upadhya/churn-of-ages/blob/main/README.md)
 and [raid rules](https://github.com/sanath-upadhya/churn-of-ages/blob/main/rules/src/main/java/com/churnofages/rules/raid/RaidRules.java),
 and the [AI Agents repository](https://github.com/sanath-upadhya/ai-agents).

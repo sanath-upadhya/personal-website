@@ -211,7 +211,7 @@
             <div><dt>Alternative</dt><dd>Persist a full table snapshot after every action.</dd></div>
             <div><dt>Trade-off</dt><dd>A compact history can also explain a hand, but recovery needs compatible rules and a complete log.</dd></div>
           </dl>
-          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/blob/main/docs/architecture.md">Read the source<span class="sr"> for Command-log replay</span></a></p>
+          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/docs/architecture.md">Read the source<span class="sr"> for Command-log replay</span></a></p>
         </details>
         <details class="dl-record">
           <summary>A deterministic engine</summary>
@@ -221,7 +221,7 @@
             <div><dt>Alternative</dt><dd>Implement rules separately in the live service and simulation code.</dd></div>
             <div><dt>Trade-off</dt><dd>The shared engine makes repeated inputs reproducible, while callers must supply the shuffled cards.</dd></div>
           </dl>
-          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/tree/main/backend/holdem-engine">Read the source<span class="sr"> for A deterministic engine</span></a></p>
+          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/tree/master/backend/holdem-engine">Read the source<span class="sr"> for A deterministic engine</span></a></p>
         </details>
         <details class="dl-record">
           <summary>One owner per table</summary>
@@ -231,7 +231,7 @@
             <div><dt>Alternative</dt><dd>Coordinate every action across servers against shared state.</dd></div>
             <div><dt>Trade-off</dt><dd>A single owner gives actions a clear order, while leases and handoff add coordination work.</dd></div>
           </dl>
-          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/blob/main/docs/architecture.md">Read the source<span class="sr"> for One owner per table</span></a></p>
+          <p><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/blob/master/docs/architecture.md">Read the source<span class="sr"> for One owner per table</span></a></p>
         </details>
       </div>
     </div>
