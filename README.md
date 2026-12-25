@@ -154,7 +154,7 @@ GitHub pauses scheduled workflows in a repo that has had no commits for 60 days;
 
 Seven small games. Four are in `public/extras/main.js`; the not-found page's raid, the status page's fire drill and the final boss have files of their own. Every page loads `<script src="/extras/extras.js" defer></script>`, a few lines that start `main.js` once the page has finished loading, so the extras never slow a page down; `main.js` adds `extras.css` itself. Progress lives only in the visitor's browser (localStorage key `extras`), and nothing is sent anywhere.
 
-- **Movie line hunt:** the movie lines in the copy turn into buttons that look like plain text. The list is `LINES` at the top of `main.js`, and each entry's words must match the page exactly, or that line can't be found. A line that a script writes later (the status page, the jump menu, the server map hint) is caught as it appears. 16 of the 19 lines count; the status page's all-down line, the contact box's "I'll be back" and `/contact/sent/` don't, because most visitors never see them. Finding all 16 unlocks `public/credits/` (kept out of search and the sitemap), which shows hints until then.
+- **Movie line hunt:** the movie lines in the copy turn into buttons that look like plain text. The list is `LINES` at the top of `main.js`, and each entry's words must match the page exactly, or that line can't be found. A line that a script writes later (the status page, the jump menu, the server map hint) is caught as it appears. 17 of the 20 lines count; the status page's all-down line, the contact box's "I'll be back" and `/contact/sent/` don't, because most visitors never see them. Finding all 17 unlocks `public/credits/` (kept out of search and the sitemap), which shows hints until then.
 - **Achievements:** `ACH` in `main.js`. Pages, the jump menu, the terminal and the contact box are watched from `main.js`, so their own scripts need no changes. Another script can award one with `window.siteExtras.earn('id')`. The 404 page's `<body data-not-found>` marks it.
 - **Churn the ocean:** an overlay on the Churn of Ages clip on the home page. Hold, then stir three circles; a mouse drags straight away; the knot button churns one turn per press.
 - **Perfectly balanced:** the footer button. A random half of what's on screen sweeps away as dust (a mask on each piece plus a canvas of specks), and it all comes back after about 3.6 seconds, or straight away with Bring it back or Escape. With reduced motion, half the page just fades for a moment.
@@ -208,6 +208,10 @@ ffmpeg -i recording.mp4 -an -vf "scale=800:450,fps=24" -c:v libvpx-vp9 -profile:
 ffmpeg -i recording.mp4 -an -vf "scale=800:450,fps=24" -c:v libx264 -preset veryslow -crf 27 -pix_fmt yuv420p -movflags +faststart public/clips/holdem-hand.mp4
 ffmpeg -ss 10 -i recording.mp4 -frames:v 1 -vf scale=800:450 -c:v libwebp -quality 75 public/clips/holdem-hand.webp
 ```
+
+## Built with AI page
+
+`public/built-with-ai/index.html` (served as `/built-with-ai/`, linked from the "Are you watching closely?" card on the home page, the footer, the Cmd+K menu, the terminal's `making` command and the AI Agents write-up) shows how I direct this site and build it with Claude: the five steps from asking to merging, the About page's maps from question to live with my own messages, what I changed or cut, and what broke. It's plain HTML with no script of its own; its styles are in `public/built-with-ai/built.css`, on top of `/projects/project.css`. The dates, times and stories come from this repo's pull requests and the chat they were built in, so keep any new one to what those show. The card's title is a movie line in the hunt, so its words must match `LINES` in `public/extras/main.js`.
 
 ## Server map page
 

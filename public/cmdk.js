@@ -20,6 +20,7 @@
     ['Pages', "How I built Texas Hold'em Poker", '/projects/texas-holdem-poker/', 'holdem write-up poker'],
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],
     ['Pages', 'How I built my AI agents', '/projects/ai-agents/', 'write-up ollama local model swarm'],
+    ['Pages', 'How this site was built with AI', '/built-with-ai/', 'claude code behind the scenes making of mockups directed'],
     ['Pages', 'Accessibility', '/accessibility/', 'a11y screen reader'],
     ['Pages', 'Status', '/status/', 'up down uptime health live'],
     ['Pages', 'Break production (drill)', '/status/#fire-drill', 'fire drill incident outage on call pretend game'],
