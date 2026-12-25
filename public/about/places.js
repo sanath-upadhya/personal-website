@@ -1,5 +1,6 @@
 /* The maps in "Where I've been" on the About page. Pointing at, tapping or sliding along a map
-   shows the name of the nearest dot, so dots that sit close together are still easy to pick.
+   shows a drawing and the name of the nearest place, so dots that sit close together
+   are still easy to pick.
    With a keyboard, Tab goes to a map and the arrow keys move between its dots; Escape hides the
    name. Without this script each dot still shows its own name (about.css). */
 (() => {
@@ -12,21 +13,29 @@
     if (shown) shown.parentElement.classList.remove('on');
     shown = dot;
     if (!dot) return;
-    // keep the name inside its map: below the dot if there is no room above, and slid sideways
-    const place = dot.parentElement, tip = dot.querySelector('.tip');
-    const box = dot.closest('.map').getBoundingClientRect();
+    draw(dot);
+    // put the card above or below its dot, wherever the map has more room, and slide it sideways
+    // so that it never sticks out of the map's sides
+    const place = dot.parentElement, card = dot.querySelector('.tip');
+    const map = dot.closest('.map').getBoundingClientRect(), at = dot.getBoundingClientRect();
     place.classList.add('on');
-    tip.style.translate = '';
-    if (tip.getBoundingClientRect().top < box.top + 4) place.classList.add('under');
-    const at = tip.getBoundingClientRect();
-    const slide = Math.max(0, box.left + 8 - at.left) || Math.min(0, box.right - 8 - at.right);
-    tip.style.translate = `${slide}px 0`;
+    place.classList.toggle('under', map.bottom - at.bottom > at.top - map.top);
+    card.style.translate = '';
+    const box = card.getBoundingClientRect();
+    const slide = Math.max(0, map.left + 8 - box.left) || Math.min(0, map.right - 8 - box.right);
+    card.style.translate = `${slide}px 0`;
+  };
+  // the drawings are only fetched once someone uses the map
+  const draw = (dot) => {
+    const img = dot.querySelector('img');
+    if (!img.src) img.src = img.dataset.src;
   };
 
   document.querySelectorAll('.map').forEach((map) => {
     const dots = [...map.querySelectorAll('button')];
     if (!dots.length) return;
     map.classList.add('ready');
+    for (const type of ['pointerenter', 'focusin']) map.addEventListener(type, () => dots.forEach(draw), { once: true });
     dots.forEach((d, i) => { d.tabIndex = i ? -1 : 0; });
 
     const nearest = (e) => {

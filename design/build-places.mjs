@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Builds the "Where I've been" maps on the About page.
 
-   To add a place: add a line to PLACES below, then run
+   To add a place: add a line to PLACES below, draw it in design/build-place-art.py, then run
+       python3 design/build-place-art.py
        node design/build-places.mjs
    It works out where each dot goes, nudges dots that would sit on top of each other, and writes
    the lists between the "places" markers in public/about/index.html.
@@ -11,7 +12,7 @@
        node design/build-places.mjs --maps
    Their land shapes come from Natural Earth and the US Census Bureau, both public domain. The
    India and Nepal map shows land only, with no borders drawn. */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const ABOUT = new URL('../public/about/', import.meta.url);
@@ -83,12 +84,15 @@ const spot = (id, lat, lon) => {
   const { box, squeeze } = MAPS[id];
   return [(lon - box[0]) * squeeze * sizes[id].unit, (box[3] - lat) * sizes[id].unit];
 };
+// a drawing is named after its place, such as st-louis.svg
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function pins(id) {
   const list = PLACES.filter((p) => p[0] === id).map(([, name, area, lat, lon, lived]) => {
     const [x, y] = spot(id, lat, lon);
     if (x < 0 || x > sizes[id].width || y < 0 || y > HEIGHT) throw new Error(`${name} is off the ${MAPS[id].title} map`);
+    if (!existsSync(new URL(`places/${slug(name)}.svg`, ABOUT))) throw new Error(`${name} has no drawing yet, see design/build-place-art.py`);
     return { name, area, lived, x, y };
   });
   // push dots that are too close apart, a little at a time
@@ -103,8 +107,8 @@ function pins(id) {
   }
   return list.map(({ name, area, lived, x, y }) => {
     const left = x / sizes[id].width * 100, top = y / HEIGHT * 100;
-    const cls = [lived && 'lived', left < 30 && 'start', left > 70 && 'end', top < 25 && 'under'].filter(Boolean).join(' ');
-    return `              <li${cls ? ` class="${cls}"` : ''} style="left:${left.toFixed(1)}%;top:${top.toFixed(1)}%"><button type="button"><span class="tip"><b>${esc(name)}</b>${area ? `<span class="sr">, </span><span>${esc(area)}</span>` : ''}<span class="sr">. ${lived ? 'Lived there' : 'Visited'}.</span></span></button></li>`;
+    const cls = [lived && 'lived', top < 50 && 'under'].filter(Boolean).join(' ');
+    return `              <li${cls ? ` class="${cls}"` : ''} style="left:${left.toFixed(1)}%;top:${top.toFixed(1)}%"><button type="button"><span class="tip"><img data-src="/about/places/${slug(name)}.svg" width="480" height="300" alt=""><b>${esc(name)}</b><span class="sr">${area ? `, ${esc(area)}` : ''}. ${lived ? 'Lived there' : 'Visited'}.</span></span></button></li>`;
   }).join('\n');
 }
 
