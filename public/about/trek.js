@@ -86,6 +86,10 @@
 
   ok.addEventListener('change', setup);
   addEventListener('resize', setup);
+  // The X-ray toolbar can change the pinned stage height without a window resize.
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    if (box.classList.contains('live') && walked) { measure(); ask(); }
+  }).observe(stage);
   const soon = new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { soon.disconnect(); load(); }
   }, { rootMargin: '3000px 0px' });

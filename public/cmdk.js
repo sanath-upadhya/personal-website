@@ -16,7 +16,7 @@
     ['Sections', 'What I build with', sec('stack'), 'tech stack tools languages'],
     ['Sections', 'Lately on GitHub', sec('github'), 'activity commits recent work'],
     ['Sections', 'Contact', sec('contact'), 'say hello email reach message form'],
-    ...(onHome ? [['Tools', 'Toggle X-ray Mode', 'xray:', 'technology architecture structure annotations']] : []),
+    ['Tools', 'Toggle X-ray Mode', 'xray:', 'technology architecture structure annotations'],
     ['Pages', 'Send me a message', '/contact/', 'contact email form write'],
     ['Pages', "How I built Texas Hold'em Poker", '/projects/texas-holdem-poker/', 'holdem write-up poker'],
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],

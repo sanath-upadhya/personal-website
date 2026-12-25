@@ -325,7 +325,8 @@ Headings use `clamp()` so they scale smoothly between breakpoints.
 X-ray Mode uses `.xr-label` buttons in separate rows and a native dialog for
 section explanations. The labels and section accents appear only while the
 mode is enabled. The dialog follows its label on larger screens and sits near
-the bottom of the viewport on phones.
+the bottom of the viewport on phones. The enabled-only toolbar stays below
+the site header and provides a consistent way to turn the mode off.
 
 ## 11. Differences between source and the live site (checked Dec 25 2026)
 
