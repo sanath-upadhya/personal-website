@@ -47,6 +47,7 @@
 <!-- lets about.css lay out the moving trip picture before trip.js arrives, so the page does not jump -->
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/about/trek.css">
 </head>
 <body>
 
@@ -266,6 +267,20 @@
       </div>
     </div>
   </section>
+
+  <!-- trek: written by design/build-trek.py. Change the drawing there, not here. -->
+  <section class="trek" data-base="785" data-low="2610" data-per="0.12890341321713872" aria-labelledby="trek-h">
+    <div class="stage">
+      <div class="wrap say">
+        <div class="lab">On foot</div>
+        <h2 id="trek-h">The walk to <span>Everest Base Camp</span></h2>
+        <div aria-hidden="true"><p class="alt"><span>5,364</span><small>m</small></p><p class="at">Everest Base Camp, 2,504 m above Lukla</p></div>
+      </div>
+      <div class="pan"><img src="/about/trek.svg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+      <div class="wrap"><ol class="trail"><li><b>Lukla</b>2,860 m</li><li><b>Phakding</b>2,610 m</li><li><b>Namche Bazaar</b>3,440 m</li><li><b>Tengboche</b>3,860 m</li><li><b>Dingboche</b>4,410 m</li><li><b>Lobuche</b>4,930 m</li><li><b>Gorak Shep</b>5,160 m</li><li><b>Everest Base Camp</b>5,364 m</li></ol></div>
+    </div>
+  </section>
+  <!-- /trek -->
 </main>
 
 <footer id="contact">
@@ -339,6 +354,7 @@
 <script src="/about/trip.js" defer></script>
 <script src="/about/places.js" defer></script>
 <script src="/about/guess.js" defer></script>
+<script src="/about/trek.js" defer></script>
 <script src="/cmdk.js" defer></script>
 <script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>
