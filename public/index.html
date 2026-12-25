@@ -120,7 +120,13 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .skyline .sun{fill:#ffe9b8;opacity:0}.skyline .moon{fill:#fff4d6;transform:translate(690px,70px)}
 .skyline .clouds{fill:#fff;opacity:0}
 .skyline .top{fill:var(--pink)}.skyline .crown{fill:var(--crown)}.skyline .ribs{fill:none;stroke:var(--front);stroke-width:2.2}
-.skyline .lit{fill:#ffd27a}.skyline .lit:last-child{fill:var(--sky)}
+.skyline .lit{fill:#ffd27a}.skyline .lit.cool{fill:var(--sky)}
+/* the weather, all hidden until skyline-weather.js knows it */
+.skywrap{position:relative;margin-bottom:-1px}
+.skywrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skyline .gray{fill:var(--gray)}.skyline .pale{fill:var(--pale)}.skyline .haze{fill:var(--pale)}.skyline .bolt{fill:#ffe9a8}
+.skyline .snowcaps{stroke:#fff;stroke-width:4;stroke-linecap:round}
+.skyline .gray,.skyline .pale,.skyline .haze,.skyline .bolt,.skyline .snowcaps{opacity:0}
 /* the quick view for recruiters: a one-screen summary with every extra off (/highlights/) */
 .quick{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;margin-top:18px;border:1px solid var(--line);border-radius:999px;color:var(--sky);font-size:15px;font-weight:600;text-decoration:none}
 .quick:hover{border-color:var(--sky);color:var(--ink)}
@@ -333,6 +339,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
         <text class="t2" x="372" y="393">delivered</text>
       </svg>
     </div>
+    <div class="skywrap">
     <!-- skyline: written by design/build-skyline.py -->
     <svg class="skyline" id="skyline" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The New York skyline">
       <defs><linearGradient id="nysky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2540"/><stop class="mid" offset=".5"/><stop class="low" offset="1"/></linearGradient></defs>
@@ -341,17 +348,23 @@ nav a:hover{color:var(--ink);background:var(--line)}
       <circle class="sun" r="22"/>
       <g class="moon"><circle r="17"/></g>
       <path class="clouds" d="M330 74a13 13 0 0 1 15-13a19 19 0 0 1 35-2a12 12 0 0 1 18 15zM880 52a13 13 0 0 1 15-13a19 19 0 0 1 35-2a12 12 0 0 1 18 15zM1290 84a13 13 0 0 1 15-13a19 19 0 0 1 35-2a12 12 0 0 1 18 15z"/>
+      <path class="gray" d="M-40 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM78 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM196 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM314 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM432 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM550 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM668 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM786 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM904 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM1022 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM1140 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM1258 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM1376 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36zM1494 60a31.2 31.2 0 0 1 36-31.2a45.6 45.6 0 0 1 84-4.8a28.8 28.8 0 0 1 43.2 36z"/><path class="pale" d="M-70 91a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM101 96a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM272 84a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM443 89a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM614 94a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM785 99a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM956 87a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM1127 92a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM1298 97a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5zM1469 85a22.1 22.1 0 0 1 25.5-22.1a32.3 32.3 0 0 1 59.5-3.4a20.4 20.4 0 0 1 30.6 25.5z"/>
+      <path class="bolt" d="M694 74L672 118H690L678 160L714 106H695L710 74z"/>
       <path class="back" d="M-10 240V167h41V240zM39 240V142h42V240zM84 240V160h30V240zM112 240V154h37V240zM151 240V133h46V240zM202 240V170h45V240zM253 240V142h26V240zM286 240V122h30V240zM321 240V174h37V240zM361 240V181h32V240zM400 240V180h32V240zM438 240V141h36V240zM478 240V183h28V240zM504 240V170h42V240zM545 240V124h39V240zM589 240V142h29V240zM622 240V150h30V240zM655 240V149h45V240zM700 240V149h27V240zM727 240V132h42V240zM768 240V146h38V240zM810 240V154h45V240zM860 240V160h45V240zM911 240V143h26V240zM936 240V122h32V240zM976 240V162h34V240zM1013 240V141h38V240zM1053 240V168h29V240zM1083 240V161h36V240zM1122 240V148h42V240zM1170 240V183h31V240zM1205 240V182h39V240zM1250 240V170h26V240zM1284 240V182h39V240zM1327 240V135h32V240zM1366 240V136h29V240zM1401 240V173h33V240zM1433 240V182h34V240zM1471 240V153h34V240zM1508 240V144h45V240zM1551 240V155h42V240zM1596 240V163h32V240z"/>
       <path class="front" d="M-10 240V178h42V240zM35 240V176h44V240zM88 240V160h36V240zM136 240V177h45V240zM182 240V208h35V240zM228 240V198h38V240zM273 240V202h29V240zM307 240V189h48V240zM356 240V175h36V240zM403 240V196h37V240zM452 240V176h40V240zM495 240V201h28V240zM630 240V168h43V240zM683 240V169h45V240zM868 240V166h38V240zM913 240V178h32V240zM1045 240V188h46V240zM1103 240V202h45V240zM1158 240V181h29V240zM1195 240V174h40V240zM1243 240V197h33V240zM1288 240V190h28V240zM1320 240V175h45V240zM1375 240V166h38V240zM1424 240V199h42V240zM1477 240V168h38V240zM1519 240V183h30V240zM1549 240V201h28V240zM1585 240V176h30V240zM556 240V96L566 62H596L606 96V240zM579.5 62V18h3V62zM764 240V136h76V240zM774 240V102h56V240zM784 240V72h36V240zM790 72V60h24V72zM800 48V8h4V48zM956 240V132h44V240zM962 240V112h32V240z"/>
       <path class="back" opacity=".5" d="M581 62L606 240H556z"/>
       <path class="top" d="M795 60V46h14V60z"/>
       <path class="crown" d="M962 112C963 91 972 77 978 38C984 77 993 91 994 112z"/><path class="ribs" d="M966 109A12 12 0 0 1 990 109M969 99A9 9 0 0 1 987 99M972 90A6 6 0 0 1 984 90"/>
-      <path class="lit" d="M13 186h4v5h-4zM13 208h4v5h-4zM-5 219h4v5h-4zM22 230h4v5h-4zM49 217h4v5h-4zM102 190h4v5h-4zM93 201h4v5h-4zM93 223h4v5h-4zM150 207h4v5h-4zM150 218h4v5h-4zM196 216h4v5h-4zM251 217h4v5h-4zM330 208h4v5h-4zM339 208h4v5h-4zM339 230h4v5h-4zM361 216h4v5h-4zM370 227h4v5h-4zM379 227h4v5h-4zM408 215h4v5h-4zM475 195h4v5h-4zM475 217h4v5h-4zM457 228h4v5h-4zM475 228h4v5h-4zM662 176h4v5h-4zM653 209h4v5h-4zM688 177h4v5h-4zM715 188h4v5h-4zM706 221h4v5h-4zM882 207h4v5h-4zM873 218h4v5h-4zM882 218h4v5h-4zM936 219h4v5h-4zM1059 196h4v5h-4zM1050 207h4v5h-4zM1077 207h4v5h-4zM1059 218h4v5h-4zM1068 229h4v5h-4zM1077 229h4v5h-4zM1209 182h4v5h-4zM1218 182h4v5h-4zM1200 226h4v5h-4zM1209 226h4v5h-4zM1218 226h4v5h-4zM1266 205h4v5h-4zM1257 216h4v5h-4zM1257 227h4v5h-4zM1293 209h4v5h-4zM1325 194h4v5h-4zM1334 205h4v5h-4zM1343 205h4v5h-4zM1352 227h4v5h-4zM1398 196h4v5h-4zM1438 207h4v5h-4zM1447 207h4v5h-4zM1447 218h4v5h-4zM1491 176h4v5h-4zM1500 187h4v5h-4zM1524 213h4v5h-4zM1599 184h4v5h-4zM1608 195h4v5h-4zM787 155h4v5h-4zM796 155h4v5h-4zM787 166h4v5h-4zM796 166h4v5h-4zM787 177h4v5h-4zM787 188h4v5h-4zM823 188h4v5h-4zM787 199h4v5h-4zM796 199h4v5h-4zM778 210h4v5h-4zM832 210h4v5h-4zM787 221h4v5h-4zM779 110h4v5h-4zM788 110h4v5h-4zM797 110h4v5h-4zM815 110h4v5h-4zM807 80h4v5h-4zM798 91h4v5h-4zM970 162h4v5h-4zM970 184h4v5h-4zM988 217h4v5h-4zM988 228h4v5h-4z"/><path class="lit" d="M22 197h4v5h-4zM-5 230h4v5h-4zM58 184h4v5h-4zM40 195h4v5h-4zM58 195h4v5h-4zM67 206h4v5h-4zM67 217h4v5h-4zM49 228h4v5h-4zM93 168h4v5h-4zM111 179h4v5h-4zM111 223h4v5h-4zM150 196h4v5h-4zM141 207h4v5h-4zM233 217h4v5h-4zM287 221h4v5h-4zM312 197h4v5h-4zM330 197h4v5h-4zM339 197h4v5h-4zM348 219h4v5h-4zM417 215h4v5h-4zM466 184h4v5h-4zM484 184h4v5h-4zM466 195h4v5h-4zM466 228h4v5h-4zM635 176h4v5h-4zM653 198h4v5h-4zM662 198h4v5h-4zM662 209h4v5h-4zM662 220h4v5h-4zM697 177h4v5h-4zM706 188h4v5h-4zM697 210h4v5h-4zM706 210h4v5h-4zM882 174h4v5h-4zM873 196h4v5h-4zM873 207h4v5h-4zM918 186h4v5h-4zM927 186h4v5h-4zM927 219h4v5h-4zM936 230h4v5h-4zM1050 196h4v5h-4zM1068 196h4v5h-4zM1077 196h4v5h-4zM1068 207h4v5h-4zM1163 189h4v5h-4zM1172 189h4v5h-4zM1218 193h4v5h-4zM1218 215h4v5h-4zM1293 220h4v5h-4zM1302 220h4v5h-4zM1293 231h4v5h-4zM1352 216h4v5h-4zM1398 229h4v5h-4zM1491 209h4v5h-4zM1524 191h4v5h-4zM1563 209h4v5h-4zM1590 184h4v5h-4zM1590 195h4v5h-4zM1590 206h4v5h-4zM1608 206h4v5h-4zM787 144h4v5h-4zM814 144h4v5h-4zM823 144h4v5h-4zM769 155h4v5h-4zM805 155h4v5h-4zM805 177h4v5h-4zM814 188h4v5h-4zM832 188h4v5h-4zM769 199h4v5h-4zM814 210h4v5h-4zM769 221h4v5h-4zM832 221h4v5h-4zM788 121h4v5h-4zM815 121h4v5h-4zM961 195h4v5h-4zM985 120h4v5h-4z"/><path class="lit" d="M4 197h4v5h-4zM13 197h4v5h-4zM67 228h4v5h-4zM111 190h4v5h-4zM150 185h4v5h-4zM159 196h4v5h-4zM168 196h4v5h-4zM159 218h4v5h-4zM141 229h4v5h-4zM187 227h4v5h-4zM242 206h4v5h-4zM233 228h4v5h-4zM251 228h4v5h-4zM278 221h4v5h-4zM321 197h4v5h-4zM348 197h4v5h-4zM321 208h4v5h-4zM330 219h4v5h-4zM466 217h4v5h-4zM635 187h4v5h-4zM662 231h4v5h-4zM715 177h4v5h-4zM688 199h4v5h-4zM706 199h4v5h-4zM715 199h4v5h-4zM697 221h4v5h-4zM873 185h4v5h-4zM927 197h4v5h-4zM918 230h4v5h-4zM1059 207h4v5h-4zM1068 218h4v5h-4zM1117 210h4v5h-4zM1163 200h4v5h-4zM1200 182h4v5h-4zM1227 193h4v5h-4zM1227 215h4v5h-4zM1227 226h4v5h-4zM1266 216h4v5h-4zM1302 231h4v5h-4zM1343 183h4v5h-4zM1343 194h4v5h-4zM1429 207h4v5h-4zM1456 207h4v5h-4zM1438 218h4v5h-4zM1456 218h4v5h-4zM1447 229h4v5h-4zM1533 202h4v5h-4zM1542 202h4v5h-4zM1563 220h4v5h-4zM1599 217h4v5h-4zM1608 228h4v5h-4zM769 166h4v5h-4zM814 166h4v5h-4zM787 210h4v5h-4zM823 221h4v5h-4zM779 121h4v5h-4zM789 91h4v5h-4zM988 140h4v5h-4zM961 162h4v5h-4zM961 173h4v5h-4zM988 173h4v5h-4zM961 206h4v5h-4zM988 206h4v5h-4zM979 228h4v5h-4zM976 120h4v5h-4z"/>
+      <path class="lit" d="M13 186h4v5h-4zM13 208h4v5h-4zM-5 219h4v5h-4zM22 230h4v5h-4zM49 217h4v5h-4zM102 190h4v5h-4zM93 201h4v5h-4zM93 223h4v5h-4zM150 207h4v5h-4zM150 218h4v5h-4zM196 216h4v5h-4zM251 217h4v5h-4zM330 208h4v5h-4zM339 208h4v5h-4zM339 230h4v5h-4zM361 216h4v5h-4zM370 227h4v5h-4zM379 227h4v5h-4zM408 215h4v5h-4zM475 195h4v5h-4zM475 217h4v5h-4zM457 228h4v5h-4zM475 228h4v5h-4zM662 176h4v5h-4zM653 209h4v5h-4zM688 177h4v5h-4zM715 188h4v5h-4zM706 221h4v5h-4zM882 207h4v5h-4zM873 218h4v5h-4zM882 218h4v5h-4zM936 219h4v5h-4zM1059 196h4v5h-4zM1050 207h4v5h-4zM1077 207h4v5h-4zM1059 218h4v5h-4zM1068 229h4v5h-4zM1077 229h4v5h-4zM1209 182h4v5h-4zM1218 182h4v5h-4zM1200 226h4v5h-4zM1209 226h4v5h-4zM1218 226h4v5h-4zM1266 205h4v5h-4zM1257 216h4v5h-4zM1257 227h4v5h-4zM1293 209h4v5h-4zM1325 194h4v5h-4zM1334 205h4v5h-4zM1343 205h4v5h-4zM1352 227h4v5h-4zM1398 196h4v5h-4zM1438 207h4v5h-4zM1447 207h4v5h-4zM1447 218h4v5h-4zM1491 176h4v5h-4zM1500 187h4v5h-4zM1524 213h4v5h-4zM1599 184h4v5h-4zM1608 195h4v5h-4zM787 155h4v5h-4zM796 155h4v5h-4zM787 166h4v5h-4zM796 166h4v5h-4zM787 177h4v5h-4zM787 188h4v5h-4zM823 188h4v5h-4zM787 199h4v5h-4zM796 199h4v5h-4zM778 210h4v5h-4zM832 210h4v5h-4zM787 221h4v5h-4zM779 110h4v5h-4zM788 110h4v5h-4zM797 110h4v5h-4zM815 110h4v5h-4zM807 80h4v5h-4zM798 91h4v5h-4zM970 162h4v5h-4zM970 184h4v5h-4zM988 217h4v5h-4zM988 228h4v5h-4z"/><path class="lit" d="M22 197h4v5h-4zM-5 230h4v5h-4zM58 184h4v5h-4zM40 195h4v5h-4zM58 195h4v5h-4zM67 206h4v5h-4zM67 217h4v5h-4zM49 228h4v5h-4zM93 168h4v5h-4zM111 179h4v5h-4zM111 223h4v5h-4zM150 196h4v5h-4zM141 207h4v5h-4zM233 217h4v5h-4zM287 221h4v5h-4zM312 197h4v5h-4zM330 197h4v5h-4zM339 197h4v5h-4zM348 219h4v5h-4zM417 215h4v5h-4zM466 184h4v5h-4zM484 184h4v5h-4zM466 195h4v5h-4zM466 228h4v5h-4zM635 176h4v5h-4zM653 198h4v5h-4zM662 198h4v5h-4zM662 209h4v5h-4zM662 220h4v5h-4zM697 177h4v5h-4zM706 188h4v5h-4zM697 210h4v5h-4zM706 210h4v5h-4zM882 174h4v5h-4zM873 196h4v5h-4zM873 207h4v5h-4zM918 186h4v5h-4zM927 186h4v5h-4zM927 219h4v5h-4zM936 230h4v5h-4zM1050 196h4v5h-4zM1068 196h4v5h-4zM1077 196h4v5h-4zM1068 207h4v5h-4zM1163 189h4v5h-4zM1172 189h4v5h-4zM1218 193h4v5h-4zM1218 215h4v5h-4zM1293 220h4v5h-4zM1302 220h4v5h-4zM1293 231h4v5h-4zM1352 216h4v5h-4zM1398 229h4v5h-4zM1491 209h4v5h-4zM1524 191h4v5h-4zM1563 209h4v5h-4zM1590 184h4v5h-4zM1590 195h4v5h-4zM1590 206h4v5h-4zM1608 206h4v5h-4zM787 144h4v5h-4zM814 144h4v5h-4zM823 144h4v5h-4zM769 155h4v5h-4zM805 155h4v5h-4zM805 177h4v5h-4zM814 188h4v5h-4zM832 188h4v5h-4zM769 199h4v5h-4zM814 210h4v5h-4zM769 221h4v5h-4zM832 221h4v5h-4zM788 121h4v5h-4zM815 121h4v5h-4zM961 195h4v5h-4zM985 120h4v5h-4z"/><path class="lit cool" d="M4 197h4v5h-4zM13 197h4v5h-4zM67 228h4v5h-4zM111 190h4v5h-4zM150 185h4v5h-4zM159 196h4v5h-4zM168 196h4v5h-4zM159 218h4v5h-4zM141 229h4v5h-4zM187 227h4v5h-4zM242 206h4v5h-4zM233 228h4v5h-4zM251 228h4v5h-4zM278 221h4v5h-4zM321 197h4v5h-4zM348 197h4v5h-4zM321 208h4v5h-4zM330 219h4v5h-4zM466 217h4v5h-4zM635 187h4v5h-4zM662 231h4v5h-4zM715 177h4v5h-4zM688 199h4v5h-4zM706 199h4v5h-4zM715 199h4v5h-4zM697 221h4v5h-4zM873 185h4v5h-4zM927 197h4v5h-4zM918 230h4v5h-4zM1059 207h4v5h-4zM1068 218h4v5h-4zM1117 210h4v5h-4zM1163 200h4v5h-4zM1200 182h4v5h-4zM1227 193h4v5h-4zM1227 215h4v5h-4zM1227 226h4v5h-4zM1266 216h4v5h-4zM1302 231h4v5h-4zM1343 183h4v5h-4zM1343 194h4v5h-4zM1429 207h4v5h-4zM1456 207h4v5h-4zM1438 218h4v5h-4zM1456 218h4v5h-4zM1447 229h4v5h-4zM1533 202h4v5h-4zM1542 202h4v5h-4zM1563 220h4v5h-4zM1599 217h4v5h-4zM1608 228h4v5h-4zM769 166h4v5h-4zM814 166h4v5h-4zM787 210h4v5h-4zM823 221h4v5h-4zM779 121h4v5h-4zM789 91h4v5h-4zM988 140h4v5h-4zM961 162h4v5h-4zM961 173h4v5h-4zM988 173h4v5h-4zM961 206h4v5h-4zM988 206h4v5h-4zM979 228h4v5h-4zM976 120h4v5h-4z"/>
+      <path class="snowcaps" d="M-9 178h40M36 176h42M89 160h34M137 177h43M183 208h33M229 198h36M274 202h27M308 189h46M357 175h34M404 196h35M453 176h38M496 201h26M631 168h41M684 169h43M869 166h36M914 178h30M1046 188h44M1104 202h43M1159 181h27M1196 174h38M1244 197h31M1289 190h26M1321 175h43M1376 166h36M1425 199h40M1478 168h36M1520 183h28M1550 201h26M1586 176h28M765 136h74M775 102h54M785 72h34M957 132h42M963 112h30M566 62H596"/>
+      <path class="haze" d="M0 120Q400 104 800 120T1600 120V240H0z"/><path class="haze" d="M0 165Q400 149 800 165T1600 165V240H0z"/><path class="haze" d="M0 205Q400 189 800 205T1600 205V240H0z"/>
     </svg>
     <!-- /skyline -->
+    </div>
     <script>
     /* Colors the skyline for the time of day in New York. The sun's height comes from the date and
-       New York's position (no request to anyone), so it follows the seasons too. */
+       New York's position (no request to anyone), so it follows the seasons too. The weather, once
+       skyline-weather.js has it, is in svg.weather. */
     (() => {
       const svg = document.getElementById('skyline'), part = (c) => svg.querySelector(c);
       const RAD = Math.PI / 180, LAT = 40.71 * RAD, LON = -74.01;
@@ -383,27 +396,40 @@ nav a:hover{color:var(--ink);background:var(--line)}
         let i = 0;
         while (i < LOOKS.length - 2 && high > LOOKS[i + 1][0]) i++;
         const t = between(high, LOOKS[i][0], LOOKS[i + 1][0]);
-        ['--mid', '--low', '--back', '--front', '--crown'].forEach((name, k) => svg.style.setProperty(name, mix(LOOKS[i][k + 1], LOOKS[i + 1][k + 1], t)));
+        const now = svg.weather || {}, light = between(high, -8, 12);
+        const dull = now.sky === 'cloudy' ? 0.65 : now.fog ? 0.4 : 0; // how gray the day is
+        const over = now.sky === 'cloudy' ? 1 : 0;
+        const wash = mix('#1c2c40', '#93a3b4', light);
+        ['--mid', '--low', '--back', '--front', '--crown'].forEach((name, k) => {
+          svg.style.setProperty(name, mix(mix(LOOKS[i][k + 1], LOOKS[i + 1][k + 1], t), wash, dull * [1, 1, 0.5, 0, 0.3][k]));
+        });
+        svg.style.setProperty('--gray', mix('#1f3249', '#8495a8', light));
+        svg.style.setProperty('--pale', mix('#33475f', '#c3ced9', light));
+        svg.querySelectorAll('.gray,.pale').forEach((el) => { el.style.opacity = over * 0.9; });
+        svg.querySelectorAll('.haze').forEach((el) => { el.style.opacity = now.fog ? 0.38 : 0; });
+        part('.snowcaps').style.opacity = now.fall === 'snow' ? 0.95 : 0;
 
         // the sun and the moon each cross from left to right, kept near the middle so a phone sees them
         const place = (el, x, y) => { part(el).style.transform = `translate(${x}px,${y}px)`; };
         place('.sun', 700 + 200 * hour / half, 150 - between(high, 0, 40) * 104);
-        part('.sun').style.opacity = between(high, -6, -3);
+        part('.sun').style.opacity = between(high, -6, -3) * (1 - over);
         const night = (hour > 0 ? hour - 180 : hour + 180) / (180 - half);
         place('.moon', 700 + 330 * night, 58 + 70 * night * night);
         const dark = 1 - between(high, -9, -3);
-        part('.moon').style.opacity = dark;
-        part('.stars').style.opacity = dark * 0.7;
-        part('.clouds').style.opacity = between(high, 4, 14);
+        part('.moon').style.opacity = dark * (1 - over);
+        part('.stars').style.opacity = dark * 0.7 * (1 - over) * (now.fog ? 0.2 : 1);
+        part('.clouds').style.opacity = over || now.sky === 'clear' ? 0 : Math.max(between(high, 4, 14), now.sky === 'some' ? 0.22 : 0);
         // lights come on from sunset, and most people are asleep after midnight
         const late = hour > -170 && hour < -100;
         svg.querySelectorAll('.lit').forEach((el, n) => {
-          el.style.opacity = late && n === 1 ? 0 : 1 - between(high, -4 + n * 4, n * 4);
+          // and earlier on a gray day
+          el.style.opacity = late && n === 1 ? 0 : 1 - between(high - dull * 9, -4 + n * 4, n * 4);
         });
-        svg.setAttribute('aria-label', 'The New York skyline ' + (high > 6 ? 'by day' : high < -6 ? 'at night' : hour < 0 ? 'at sunrise' : 'at sunset'));
+        svg.setAttribute('aria-label', 'The New York skyline ' + (high > 6 ? 'by day' : high < -6 ? 'at night' : hour < 0 ? 'at sunrise' : 'at sunset') + (now.label ? ', ' + now.label : ''));
       };
       paint();
       setInterval(paint, 60000);
+      svg.addEventListener('weather', paint);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
     })();
     </script>
@@ -858,6 +884,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
   });
 }
 </script>
+<script src="/skyline-weather.js" defer></script>
 <script src="/cmdk.js" defer></script>
 <script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>

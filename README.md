@@ -53,6 +53,8 @@ The web page is written by hand, so make the same text change in `public/resume/
 
 The skyline at the bottom of the home page's first section shows the time of day in New York. The script right below it in `public/index.html` works out how high the sun is there from the date, so the sky, sun, moon, stars and lit windows follow real sunrise and sunset all year, with no request to any service. It repaints once a minute. `design/build-skyline.py` draws the buildings and writes them between the `skyline` markers; without scripts the page shows the night version.
 
+`public/skyline-weather.js` adds New York's real weather: clouds, rain, snow (with white rooftops), sleet, fog and storms. It reads `/weather.json` from this site, which the server refreshes every 15 minutes from the US National Weather Service (`scripts/weather.sh` in the server-edge repo). With no file, or a reading older than three hours, the skyline looks as it does without weather. Rain and snow stand still for visitors who ask for reduced motion, and stop while the skyline is off screen. To see any weather, add it to the address: `/?weather=clear`, `some`, `cloudy`, `fog`, `drizzle`, `rain`, `storm`, `sleet`, `flurries`, `snow` or `blizzard`.
+
 ## About page
 
 `public/about/index.html` (served as `/about/`, linked from the home page's menu and the Cmd+K menu) has a photo, a short story from Bengaluru to New York, a bookcase of favorite books, games and movies, and maps of the places I've been. Its styles are in `public/about/about.css`, on top of `/projects/project.css`. The places and jobs in the story match `/resume/`, so when one changes, check the other.
