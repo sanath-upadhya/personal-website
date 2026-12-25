@@ -1,6 +1,6 @@
 /* The map on the Server map page. Every box is one entry in N below: g is its group
  (the band it sits in), t its row inside an app's band, to the boxes it connects to. TOURS are the
- "Follow a path" buttons. Nothing here names a port, address or setting, on purpose: keep it that way.
+ "Follow a path" buttons; a step's line comes from the step before, or from the box named third. Nothing here names a port, address or setting, on purpose: keep it that way.
  When a container is added to or removed from an app's compose file, change N and the counts in index.html. */
 {
 const N = [
@@ -12,8 +12,9 @@ const N = [
   {id:'brevo', g:'out', c:'outside', name:'Brevo', kind:'Email', d:'Sends every email: sign-in codes for both apps, messages from this site\'s contact form and alert emails.', to:['pbackend','pbackend2','cserver','contact','grafana']},
   {id:'offsite', g:'out', c:'outside', name:'Off-site backups', kind:'Storage', d:'Each night both apps send an encrypted copy of their databases here, so a lost server doesn\'t lose any games.', to:['pbackup','cbackup']},
   {id:'phone', g:'out', c:'outside', name:'My phone', kind:'Alerts', d:'Alerts arrive by email, and the urgent ones also as a Telegram message. Telegram stays quiet overnight.', to:['grafana']},
+  {id:'nws', g:'out', c:'outside', name:'National Weather Service', kind:'Weather', d:'The US government\'s free weather service. The latest reading from Central Park, or from a New York airport when that one is blank, decides what the sky over my home page\'s skyline looks like.', to:['weather']},
   // edge
-  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', badge:'Rate limited', d:'The only thing that answers on the internet. It handles HTTPS for all three addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em or Churn of Ages. It also adds the browser security headers and answers the status page\'s up or down checks. And it caps how fast any one visitor can send requests, turning a flood away before it reaches the apps, with the tightest cap on requests that email a sign-in code. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb']},
+  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', badge:'Rate limited', d:'The only thing that answers on the internet. It handles HTTPS for all three addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em or Churn of Ages. It also adds the browser security headers and answers the status page\'s up or down checks. And it caps how fast any one visitor can send requests, turning a flood away before it reaches the apps, with the tightest cap on requests that email a sign-in code. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb','weather','uptime']},
   // site
   {id:'site', g:'site', t:0, c:'host', name:'Site files', kind:'Plain files on the server', d:'This site is hand-written HTML, CSS and a little JavaScript with no build step. Caddy serves the files straight from a copy of the personal-website repository.', to:['caddy','edgetimer']},
   {id:'contact', g:'site', t:1, name:'Contact sender', kind:'Java · container', d:'Takes a message from the contact form, checks it and emails it to me through Brevo. It keeps nothing: no database, a read-only file system and no saved messages.', to:['caddy','brevo']},
@@ -35,13 +36,15 @@ const N = [
   // watch
   {id:'alloy', g:'watch', name:'Alloy', kind:'Collector · container', d:'Reads the output of every container on the server, including Churn of Ages and Caddy, and collects memory, CPU and disk use. It also visits both apps over HTTPS on a schedule, the way a player would.', to:['loki','vm','pgexp','caddy']},
   {id:'loki', g:'watch', name:'Loki', kind:'Log store · container', d:'Keeps the logs from every container, searchable in Grafana.', to:['alloy','grafana']},
-  {id:'vm', g:'watch', name:'VictoriaMetrics', kind:'Metrics store · container', d:'Keeps 30 days of numbers: memory, response times, errors and more.', to:['alloy','grafana']},
+  {id:'vm', g:'watch', name:'VictoriaMetrics', kind:'Metrics store · container', d:'Keeps 30 days of numbers: memory, response times, errors and more.', to:['alloy','grafana','uptime']},
   {id:'pgexp', g:'watch', name:'Database metrics', kind:'postgres-exporter · container', d:'Reads Hold\'em\'s database health (connections, size, locks) with a read-only login.', to:['pdb','alloy']},
   {id:'pgmon', g:'watch', name:'Metrics login setup', kind:'Runs once at start · container', d:'Creates that read-only database login on each start, then exits.', to:['pdb','pgexp']},
   {id:'grafana', g:'watch', name:'Grafana', kind:'Dashboards and alerts · container', d:'Dashboards for the whole server, and the alert rules: a site down, a failed backup, memory running out. Alerts go out by email and Telegram. A silent guardian, a watchful protector.', to:['loki','vm','brevo','phone']},
   // host
   {id:'edgetimer', g:'host', c:'host', name:'Deploy on merge', kind:'Timer, every minute', d:'Checks GitHub for new merges to this site and to server-edge. New site files go live at once; a Caddy change is checked first, then Caddy reloads without dropping anyone\'s connection.', to:['github','site','caddy']},
   {id:'holdemtimer', g:'host', c:'host', name:"Hold'em deploy helper", kind:'Timer, every minute', d:'Picks up a request from the Deploy button in Hold\'em\'s admin page and runs the newest release. The app itself can only ask, never run anything on the server.', to:['github','pdb','pweb']},
+  {id:'weather', g:'host', c:'host', name:'Weather check', kind:'Timer, every 15 minutes', d:'Asks the National Weather Service what New York\'s sky is doing and saves the answer in a small file, which Caddy serves to the home page. The server does the asking, so your browser never contacts the weather service.', to:['nws','caddy']},
+  {id:'uptime', g:'host', c:'host', name:'Uptime count', kind:'Timer, every hour', d:'Counts how many of the regular checks each app passed and adds them to the 90 days of bars on the status page. VictoriaMetrics forgets after 30 days, so this keeps its own daily counts.', to:['vm','caddy']},
 ];
 const tiers = {site:[1,1], poker:[1,2,2,2,1], churn:[1,1,2,1]};
 const TOURS = {
@@ -50,6 +53,8 @@ const TOURS = {
     ['dns','Answers with the server\'s address. Your browser remembers it for a while, so it doesn\'t ask again on every click.'],
     ['caddy','Takes the HTTPS connection, checks you aren\'t sending far more requests than a person would, and picks this site.'],
     ['site','Sends back the page and its files.'],
+    ['weather','The page then asks for New York\'s weather. Caddy already has the reading this timer saved, so there\'s no wait.', 'caddy'],
+    ['nws','Where that reading came from. The timer picks up a new one every 15 minutes, whether or not anyone visits.'],
   ]},
   poker:{name:'Play a hand of poker', s:[
     ['you','You tap Raise, and it goes out over the live connection.'],
@@ -137,7 +142,7 @@ function draw() {
     for (const id of byId[state.id].to) { const b = el(id); b.classList.add('near'); out += wire(a, b, ''); }
   } else {
     const s = TOURS[state.key].s;
-    s.forEach(([id], i) => { const c = el(id); c.classList.add('on','step'); c.firstChild.textContent = i+1; if (i) out += wire(el(s[i-1][0]), c, 'tour'); });
+    s.forEach(([id, , from], i) => { const c = el(id); c.classList.add('on','step'); c.firstChild.textContent = i+1; if (i) out += wire(el(from || s[i-1][0]), c, 'tour'); });
   }
   wires.innerHTML = out;
 }
