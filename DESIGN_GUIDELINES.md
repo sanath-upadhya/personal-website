@@ -328,6 +328,11 @@ mode is enabled. The dialog follows its label on larger screens and sits near
 the bottom of the viewport on phones. The enabled-only toolbar stays below
 the site header and provides a consistent way to turn the mode off.
 
+The project state explorer uses scoped `.se-*` styles, native state buttons with
+`aria-pressed`, a pink selected state and sky outlines for available destinations.
+Each transition has a text condition and a keyboard-operable destination button.
+Its fixed examples retain a static explanation without JavaScript and use no motion.
+
 ## 11. Differences between source and the live site (checked Dec 25 2026)
 
 The live site matched the source layout at 1440 px (header, hero, buttons, skyline, app cards,
