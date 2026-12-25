@@ -1,4 +1,5 @@
-# Refreshes public/github-activity.json (the "Lately on GitHub" strip on the home page) once a day,
+# Refreshes public/github-activity.json (the "Lately on GitHub" strip on the home page) and the
+# merged pull request count in public/built-with-ai/index.html once a day,
 # and right after a change to the script or this file reaches main. It commits to main only when
 # the data changed; the server's deploy-on-merge timer then publishes it like any other change.
 # A commit made with GITHUB_TOKEN never starts another workflow run, so this can't loop.
@@ -28,6 +29,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      pull-requests: read   # to count the merged ones
     steps:
       - uses: actions/checkout@v4
 
@@ -36,21 +38,21 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 design/build-github-activity.py public/github-activity.json --dry-run
+        run: python3 design/build-github-activity.py public/github-activity.json public/built-with-ai/index.html --dry-run
 
       - name: Refresh the data
         if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 design/build-github-activity.py public/github-activity.json
+        run: python3 design/build-github-activity.py public/github-activity.json public/built-with-ai/index.html
 
       - name: Commit if it changed
         if: github.event_name != 'pull_request'
         run: |
-          git diff --quiet -- public/github-activity.json && { echo "No change"; exit 0; }
+          git diff --quiet -- public/github-activity.json public/built-with-ai/index.html && { echo "No change"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/github-activity.json
+          git add public/github-activity.json public/built-with-ai/index.html
           git commit -m "Refresh GitHub activity"
           git pull --rebase origin main
           git push origin HEAD:main
