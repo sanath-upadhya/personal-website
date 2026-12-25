@@ -12,8 +12,9 @@ const N = [
   {id:'brevo', g:'out', c:'outside', name:'Brevo', kind:'Email', d:'Sends every email: sign-in codes for both apps, messages from this site\'s contact form and alert emails.', to:['pbackend','pbackend2','cserver','contact','grafana']},
   {id:'offsite', g:'out', c:'outside', name:'Off-site backups', kind:'Storage', d:'Each night both apps send an encrypted copy of their databases here, so a lost server doesn\'t lose any games.', to:['pbackup','cbackup']},
   {id:'phone', g:'out', c:'outside', name:'My phone', kind:'Alerts', d:'Alerts arrive by email, and the urgent ones also as a Telegram message. Telegram stays quiet overnight.', to:['grafana']},
+  {id:'nws', g:'out', c:'outside', name:'National Weather Service', kind:'Weather', d:'The US government\'s free weather service. The latest reading from Central Park, or from a New York airport when that one is blank, decides what the sky over my home page\'s skyline looks like.', to:['weather']},
   // edge
-  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', badge:'Rate limited', d:'The only thing that answers on the internet. It handles HTTPS for all three addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em or Churn of Ages. It also adds the browser security headers and answers the status page\'s up or down checks. And it caps how fast any one visitor can send requests, turning a flood away before it reaches the apps, with the tightest cap on requests that email a sign-in code. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb']},
+  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', badge:'Rate limited', d:'The only thing that answers on the internet. It handles HTTPS for all three addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em or Churn of Ages. It also adds the browser security headers and answers the status page\'s up or down checks. And it caps how fast any one visitor can send requests, turning a flood away before it reaches the apps, with the tightest cap on requests that email a sign-in code. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb','weather']},
   // site
   {id:'site', g:'site', t:0, c:'host', name:'Site files', kind:'Plain files on the server', d:'This site is hand-written HTML, CSS and a little JavaScript with no build step. Caddy serves the files straight from a copy of the personal-website repository.', to:['caddy','edgetimer']},
   {id:'contact', g:'site', t:1, name:'Contact sender', kind:'Java · container', d:'Takes a message from the contact form, checks it and emails it to me through Brevo. It keeps nothing: no database, a read-only file system and no saved messages.', to:['caddy','brevo']},
@@ -42,6 +43,7 @@ const N = [
   // host
   {id:'edgetimer', g:'host', c:'host', name:'Deploy on merge', kind:'Timer, every minute', d:'Checks GitHub for new merges to this site and to server-edge. New site files go live at once; a Caddy change is checked first, then Caddy reloads without dropping anyone\'s connection.', to:['github','site','caddy']},
   {id:'holdemtimer', g:'host', c:'host', name:"Hold'em deploy helper", kind:'Timer, every minute', d:'Picks up a request from the Deploy button in Hold\'em\'s admin page and runs the newest release. The app itself can only ask, never run anything on the server.', to:['github','pdb','pweb']},
+  {id:'weather', g:'host', c:'host', name:'Weather check', kind:'Timer, every 15 minutes', d:'Asks the National Weather Service what New York\'s sky is doing and saves the answer in a small file, which Caddy serves to the home page. The server does the asking, so your browser never contacts the weather service.', to:['nws','caddy']},
 ];
 const tiers = {site:[1,1], poker:[1,2,2,2,1], churn:[1,1,2,1]};
 const TOURS = {
@@ -72,6 +74,12 @@ const TOURS = {
     ['caddy','Passes it to the contact sender.'],
     ['contact','Checks it, sends it on and keeps nothing.'],
     ['brevo','Delivers it to my inbox.'],
+  ]},
+  weather:{name:'Check the New York sky', s:[
+    ['nws','Publishes the latest reading for New York, something like "Light Rain".'],
+    ['weather','Picks it up every 15 minutes and saves it on the server.'],
+    ['caddy','Serves the saved reading as a small file.'],
+    ['you','The skyline on my home page draws the same weather.'],
   ]},
   merge:{name:'Merge a change to this site', s:[
     ['github','I merge a pull request on GitHub after its checks pass.'],
