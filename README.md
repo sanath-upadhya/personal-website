@@ -51,10 +51,11 @@ The web page is written by hand, so make the same text change in `public/resume/
 
 ## About page
 
-`public/about/index.html` (served as `/about/`, linked from the home page's menu and the Cmd+K menu) has a photo, a short story from Bengaluru to New York, and a bookcase of favorite books, games and movies. Its styles are in `public/about/about.css`, on top of `/projects/project.css`. The places and jobs in the story match `/resume/`, so when one changes, check the other.
+`public/about/index.html` (served as `/about/`, linked from the home page's menu and the Cmd+K menu) has a photo, a short story from Bengaluru to New York, a bookcase of favorite books, games and movies, and maps of the places I've been. Its styles are in `public/about/about.css`, on top of `/projects/project.css`. The places and jobs in the story match `/resume/`, so when one changes, check the other.
 
 - **Photo:** `public/about/sanath-upadhya.webp`, 720 by 900 with no camera data in it. To replace it, crop the new one to the same 4:5 shape and update the `alt` text.
 - **Bookcase:** each book, game and movie is one `<li>`. A book is a spine with its height in `style`; a game is a cartridge and a movie is a poster, each with a small SVG drawn for this site (no studio artwork or logos). The five books are also in `window.CAL_BOOKS` in `public/calendar/moments.js`, for World Book Day.
+- **Where I've been:** two dotted maps (the US, and India with Nepal) with a pink dot for each place I've lived and a white one for each place I've visited. To add a place, add its line to `PLACES` in `design/build-places.mjs` and run `node design/build-places.mjs`, which works out where the dot goes and writes it into the page. `public/about/places.js` shows the name of the dot nearest to the pointer, finger or keyboard focus; without it, each dot shows its own name. The top of the script says how to rebuild the maps themselves.
 
 ## Just the highlights
 
