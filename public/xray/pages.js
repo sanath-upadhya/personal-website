@@ -6,6 +6,12 @@
   const entry = (target, label, tech, purpose, detail, files = '') =>
     ({ target: typeof target === 'number' ? section(target) : target, label, tech, purpose, detail, files });
   const pages = {
+    '/post-mortems/': [
+      entry('#texas-holdem', 'Poker case study', 'HTML, CSS', 'Explains the poker reliability incident.',
+        'A semantic timeline and static figure describe the contributing factors and follow-up.', 'public/post-mortems/index.html · public/post-mortems/post-mortems.css'),
+      entry('#churn-of-ages', 'Churn case study', 'HTML, CSS', 'Records the reported timeline and open questions.',
+        'The page marks sections awaiting the owner’s technical write-up.', 'public/post-mortems/index.html · public/post-mortems/post-mortems.css')
+    ],
     '/readme/': [
       entry('#reviews', 'Code reviews', 'HTML, CSS', 'Explains review criteria.',
         'A static section links the review principle to the AI Agents write-up.', 'public/projects/project.css'),
@@ -117,7 +123,9 @@
       entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
         'The parts list uses shared numbered write-up styles.', 'public/projects/project.css'),
       entry('#decision-log', 'Decision log', 'HTML, CSS', 'Compares architectural choices.',
-        'Native details and summary elements expand each record without JavaScript.', 'public/decision-log.css')
+        'Native details and summary elements expand each record without JavaScript.', 'public/decision-log.css'),
+      entry('#post-mortem', 'Post-mortem', 'HTML, CSS', 'Links to the production case study.',
+        'The short summary links directly to the corresponding case study.', 'public/post-mortems/index.html')
     ],
     '/projects/texas-holdem-poker/': [
       entry(2, 'Poker overview', 'HTML, CSS', 'Describes the poker site and its features.',
@@ -130,7 +138,9 @@
       entry(5, 'Implementation notes', 'HTML, CSS', 'Explains selected design decisions.',
         'The parts list uses shared numbered write-up styles.', 'public/projects/project.css'),
       entry('#decision-log', 'Decision log', 'HTML, CSS', 'Compares architectural choices.',
-        'Native details and summary elements expand each record without JavaScript.', 'public/decision-log.css')
+        'Native details and summary elements expand each record without JavaScript.', 'public/decision-log.css'),
+      entry('#post-mortem', 'Post-mortem', 'HTML, CSS', 'Links to the production case study.',
+        'The short summary links directly to the corresponding case study.', 'public/post-mortems/index.html')
     ]
   };
   let path = location.pathname.replace(/index\.html$/, '');

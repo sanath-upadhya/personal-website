@@ -347,3 +347,28 @@ git diff --check
 
 Run the offline link check above after changing links. The calendar check
 requires a path without URL-encoded spaces on affected Node installations.
+
+
+## Production post-mortems
+
+The static page at `public/post-mortems/index.html` is served at
+`/post-mortems/`. Its case studies link directly to `#texas-holdem` and
+`#churn-of-ages`. Scoped styles live in `public/post-mortems/post-mortems.css`.
+
+Maintain the timelines in the HTML using dated list items. Link public records
+beside verified events and distinguish publication, merge and deployment times.
+Keep unknowns explicit. Replace the marked Churn placeholders when the owner
+supplies the final text and diagram. Update the corresponding project links
+and X-ray entries if section IDs change.
+
+The poker sources are [PR #107](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/107),
+[PR #114](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/114),
+[PR #115](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/115) and
+the [release history](https://github.com/sanath-upadhya/texas-hold-em-poker/releases).
+The Churn timeline is owner-reported pending final review against
+[PR #29](https://github.com/sanath-upadhya/churn-of-ages/pull/29).
+
+Run `python3 design/check-footers.py`, `node design/check-calendar.mjs`,
+the link check above, and `node design/check-xray-projects.mjs` against the
+local server described in `visual-baseline/README.md`. Run
+`node design/check-post-mortems.mjs` with the same Playwright setup.

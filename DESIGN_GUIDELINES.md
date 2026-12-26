@@ -373,3 +373,11 @@ Each `details.dl-record` has a visible summary and a definition list for
 context, decision, alternative and trade-off. `decision-log.css` scopes
 the record borders, spacing and focus ring to this section. The records
 work without JavaScript and stack their labels on narrow screens.
+
+
+### Production case studies
+
+`public/post-mortems/post-mortems.css` scopes the static timeline and
+figure styles with `pm-` classes. Use an ordered list with machine-readable
+dates, a text caption for each diagram, and visible focus on links. Timelines
+stack on narrow screens. Mark unfinished editorial sections explicitly.
