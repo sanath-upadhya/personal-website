@@ -35,6 +35,16 @@ system) and `visual-baseline/README.md` (how to compare screenshots) before you 
   cause layout shift. Lighthouse is 100 on phone and desktop; don't make it worse.
 - The footer is copied into every page and checked by `design/check-footers.py`. Don't change it
   unless asked; if asked, change `public/index.html` and paste the same `<footer>` everywhere.
+- **Every new page goes in the footer.** When you add a page, add a link to it in the footer's
+  line of site links (the `<small>`) in `public/index.html`, paste that footer into every page,
+  and paste the same `<small>` line into the `/status/` footer, which keeps its own buttons but
+  lists the same site links. `design/check-footers.py` fails if the status page's line differs.
+- **Headers are the same on every page except `/status/`.** Every page uses the same
+  `<header class="top">`: the name linking home, then Apps, Work, Experience, About, Contact
+  (copy it from `public/about/index.html`). Only `aria-current="page"` changes, on the link to the
+  page you're on. The home page links to its own sections (`#apps`) but shows the same links.
+  Don't add page-specific links to the header; put them in the page or the footer instead.
+  `/status/` keeps the header it has. `design/check-footers.py` checks this too.
 
 ## Don't break anything
 
