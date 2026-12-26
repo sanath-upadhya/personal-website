@@ -119,7 +119,7 @@ Every page but `/status/` ends with the same footer: the one in `public/index.ht
 python3 design/check-footers.py
 ```
 
-The footer's small print is the site map: links to the main pages (Home, Experience, About, Built with AI, Engineering README, Post-mortems, Server map, Status, Accessibility). A new page goes into it. `/status/` keeps a footer of its own, with its link to this repo's GitHub issues, but its small print is the same line of site links, and the check fails if it differs.
+The footer's small print is the site map: links to the main pages (Home, Experience, About, Resume, Just the highlights, the Hold'em, Churn of Ages and AI Agents write-ups, Built with AI, Engineering README, Post-mortems, Server map, Status, Accessibility). A new page goes into it. `/status/` keeps a footer of its own, with its link to this repo's GitHub issues, but its small print is the same line of site links, and the check fails if it differs.
 
 ## Header
 
