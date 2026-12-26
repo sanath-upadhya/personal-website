@@ -119,7 +119,11 @@ Every page but `/status/` ends with the same footer: the one in `public/index.ht
 python3 design/check-footers.py
 ```
 
-`/status/` keeps a footer of its own, with its link to this repo's GitHub issues.
+The footer's small print is the site map: links to the main pages (Home, Experience, About, Built with AI, Engineering README, Post-mortems, Server map, Status, Accessibility). A new page goes into it. `/status/` keeps a footer of its own, with its link to this repo's GitHub issues, but its small print is the same line of site links, and the check fails if it differs.
+
+## Header
+
+Every page but `/status/` has the same header: the name, then Apps, Work, Experience, About and Contact. Only `aria-current="page"` moves to the page you're on, and the home page's links point at its own sections. `design/check-footers.py` checks it against `public/about/index.html`. `/status/` keeps its own header.
 
 ## Project pages
 
@@ -357,16 +361,19 @@ The static page at `public/post-mortems/index.html` is served at
 
 Maintain the timelines in the HTML using dated list items. Link public records
 beside verified events and distinguish publication, merge and deployment times.
-Keep unknowns explicit. Replace the marked Churn placeholders when the owner
-supplies the final text and diagram. Update the corresponding project links
-and X-ray entries if section IDs change.
+Keep unknowns explicit. Update the corresponding project links and X-ray
+entries if section IDs change.
 
 The poker sources are [PR #107](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/107),
 [PR #114](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/114),
 [PR #115](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/115) and
 the [release history](https://github.com/sanath-upadhya/texas-hold-em-poker/releases).
-The Churn timeline is owner-reported pending final review against
-[PR #29](https://github.com/sanath-upadhya/churn-of-ages/pull/29).
+The Churn sources are [Churn PR #16](https://github.com/sanath-upadhya/churn-of-ages/pull/16),
+[Churn PR #29](https://github.com/sanath-upadhya/churn-of-ages/pull/29),
+[Hold'em PR #133](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/133) and
+[Hold'em PR #134](https://github.com/sanath-upadhya/texas-hold-em-poker/pull/134), with their
+commit messages. The repos don't show when the fix reached the server, when the first backup
+worked or whether any data was at risk, so the page says so instead of guessing.
 
 Run `python3 design/check-footers.py`, `node design/check-calendar.mjs`,
 the link check above, and `node design/check-xray-projects.mjs` against the

@@ -9,8 +9,8 @@
     '/post-mortems/': [
       entry('#texas-holdem', 'Poker case study', 'HTML, CSS', 'Explains the poker reliability incident.',
         'A semantic timeline and static figure describe the contributing factors and follow-up.', 'public/post-mortems/index.html · public/post-mortems/post-mortems.css'),
-      entry('#churn-of-ages', 'Churn case study', 'HTML, CSS', 'Records the reported timeline and open questions.',
-        'The page marks sections awaiting the owner’s technical write-up.', 'public/post-mortems/index.html · public/post-mortems/post-mortems.css')
+      entry('#churn-of-ages', 'Churn case study', 'HTML, CSS', 'Explains the Churn backup failure and the misleading alert.',
+        'A timeline from the public PRs and a static figure describe the two causes and the follow-up.', 'public/post-mortems/index.html · public/post-mortems/post-mortems.css')
     ],
     '/readme/': [
       entry('#reviews', 'Code reviews', 'HTML, CSS', 'Explains review criteria.',

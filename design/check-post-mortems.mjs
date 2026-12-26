@@ -22,7 +22,7 @@ assert.ok(read('cmdk.js').includes("'/post-mortems/'"));
 assert.ok(read('sitemap.xml').includes('https://sanathupadhya.com/post-mortems/'));
 assert.ok(read('xray/pages.js').includes("'/post-mortems/'"));
 assert.ok(read('readme/index.html').includes('href="/post-mortems/"'));
-assert.ok(page.includes('pm-placeholder'));
+assert.ok(!page.includes('class="pm-placeholder"'), 'A placeholder is left on the page');
 assert.ok(page.includes('<ol class="pm-timeline">'));
 assert.ok(page.includes('<figcaption>'));
 for (const [, path] of page.matchAll(/(?:href|src)="(\/(?!\/)[^"#]*)"/g)) {

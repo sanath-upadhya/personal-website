@@ -43,7 +43,9 @@
     <a class="mark" href="/">Sanath Upadhya</a>
     <nav aria-label="Site">
       <a href="/#apps">Apps</a>
-      <a href="/readme/">Engineering README</a>
+      <a href="/#work">Work</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -103,22 +105,37 @@
       <div class="lab">Case study 02</div>
       <div class="body">
         <h2 id="pm-churn-title">Churn of Ages</h2>
-        <p>The owner reports that nightly backups failed after the initial hosting setup. The first alert appeared to name Hold’em, which initially drew attention to the wrong app. The first successful backup time and whether any data was at risk remain unconfirmed.</p>
+        <p>Every nightly backup failed from Churn of Ages’ first production deploy until a fix about a day later. The first failure also raised Hold’em’s backup alert, so the alert pointed at the wrong app. The public records do not show when the fix reached the server, when the first backup succeeded, or whether any game data was at risk in the gap.</p>
         <h3>Timeline</h3>
         <ol class="pm-timeline">
-          <li><time datetime="2026-12-19">Dec 19, 2026</time><span>Initial Churn hosting release, per the owner’s timeline.</span></li>
-          <li><time datetime="2026-12-20">Dec 20, 2026</time><span>The first nightly backup failed. The alert appeared to name Hold’em, according to the owner.</span></li>
-          <li><time datetime="2026-12-21">Dec 21, 2026</time><span>A fix was merged. The deployment and first successful backup times are unconfirmed.</span></li>
+          <li><time datetime="2026-12-19T04:26:13Z">Dec 19, 04:26 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/pull/133">Hold’em PR #133</a> (v2.0.2) merged so Churn of Ages could share the server. Churn’s container logs now flowed into the same log store and alert rules, labelled with their own project.</span></li>
+          <li><time datetime="2026-12-19T04:33:42Z">Dec 19, 04:33 UTC</time><span><a href="https://github.com/sanath-upadhya/churn-of-ages/pull/16">Churn PR #16</a> (v0.1.0) merged with production hosting, including a nightly encrypted backup at 04:00 UTC that retries every hour.</span></li>
+          <li><time datetime="2026-12-20T04:00:00Z">Dec 20, 04:00 UTC</time><span>Churn’s first nightly backup failed. It showed up as “Backup failed - Hold’em”, although Hold’em’s own backup is a separate service.</span></li>
+          <li><time datetime="2026-12-20T20:04:08Z">Dec 20, 20:04 UTC</time><span><a href="https://github.com/sanath-upadhya/texas-hold-em-poker/pull/134">Hold’em PR #134</a> (v2.0.3) merged, giving each app its own backup alert.</span></li>
+          <li><time datetime="2026-12-21T00:46:54Z">Dec 21, 00:46 UTC</time><span><a href="https://github.com/sanath-upadhya/churn-of-ages/pull/29">Churn PR #29</a> (v0.2.0) merged with the fix for the backups themselves.</span></li>
         </ol>
+        <p class="note">These are GitHub merge times in 2026, and the first failure time comes from the backup schedule and PR #134. Until the fix was deployed, every backup attempt, nightly and hourly retries alike, failed.</p>
         <h3>Contributing factors</h3>
-        <p class="pm-placeholder">Owner to add the technical explanation and a static diagram.</p>
+        <figure class="pm-figure">
+          <div class="pm-flow" aria-hidden="true">
+            <div>The shared backup key is a post-quantum age key</div><span>↓</span>
+            <div>Churn’s backup image installed Ubuntu’s age 1.1, which can’t read that kind of key</div><span>↓</span>
+            <div>Every Churn backup failed, and Hold’em’s alert rule matched the failure</div>
+          </div>
+          <figcaption>Two problems in one incident: backups that could never succeed, and an alert that named the wrong app.</figcaption>
+        </figure>
+        <p>The backups encrypt with a post-quantum age key, which needs age v1.3.0 or newer. Churn’s backup image installed age from Ubuntu’s package (1.1). That version reads the key as a plugin name, looks for a program called age-plugin-pq and fails, so no backup could succeed. Hold’em’s backup image already downloaded age v1.4.0 from the official release, which is why Hold’em’s backups worked with the same key.</p>
+        <p>CI did not catch it because its backup and restore checks generated an ordinary, non post-quantum test key. Production used a different kind of key than CI.</p>
+        <p>The backup container also looked healthy. Its health check only failed once the last good backup was more than 26 hours old, so a failing backup stayed green for about a day.</p>
+        <p>The alert named Hold’em because Hold’em’s “Backup failed” rule matched any “Backup failed” log line from a service called backup. Once PR #133 sent Churn’s logs to the same place, Churn’s backup service, also called backup, matched Hold’em’s rule.</p>
         <h3>Resolution</h3>
-        <p class="pm-placeholder">Owner to add the technical resolution and verification.</p>
+        <p>Churn PR #29 installs age v1.3.2 from its official release instead of Ubuntu’s package, pinned by SHA-256 for each architecture. The pinned sums were checked against the release’s Sigsum proofs.</p>
+        <p>Hold’em PR #134 limits the “Backup failed” rule to Hold’em’s own backup and adds a separate “Churn of Ages backup failed” rule for Churn’s project, with its own runbook section.</p>
         <h3>Permanent guardrails</h3>
-        <p class="pm-placeholder">Owner to add the regression checks and changes to failure visibility.</p>
+        <p>The backup image build now fails unless age can encrypt to a fresh post-quantum key and decrypt the file again. A failed backup writes a marker file that the health check reads, so a failure shows as unhealthy within one five-minute check instead of a day later. CI now backs up and restores with a post-quantum key like production, checks that the backup file uses post-quantum encryption, and checks that a failed backup marks the container unhealthy and a good one clears it. The pre-deploy backup also runs from the new release’s backup image, so a fix to the image applies to that backup too.</p>
         <h3>Lessons learned</h3>
-        <p class="pm-placeholder">Owner to add the lessons and any confirmed follow-up details.</p>
-        <p><a href="https://github.com/sanath-upadhya/churn-of-ages/pull/29">Public fix PR</a> · <a href="/projects/churn-of-ages/">Back to the Churn write-up</a></p>
+        <p>Test with the same kind of key and configuration as production. Pin the tools you depend on to a known release and check them when the image is built, instead of taking whatever the distribution packages. A health check that only measures the age of the last good backup can stay green while every backup fails. When two apps share one log and alert stack, every alert rule needs to say which app it is about.</p>
+        <p><a href="https://github.com/sanath-upadhya/churn-of-ages/pull/29">Backup fix PR</a> · <a href="https://github.com/sanath-upadhya/texas-hold-em-poker/pull/134">Alert split PR</a> · <a href="/projects/churn-of-ages/">Back to the Churn write-up</a></p>
       </div>
     </div>
   </section>
@@ -136,7 +153,7 @@
         <a class="btn" href="https://x.com/SanathUpadhya">X</a>
         <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
       </div>
-      <small>sanathupadhya.com, New York · <a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/about/">About</a> · <a href="/built-with-ai/">Built with AI</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+      <small><a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/about/">About</a> · <a href="/built-with-ai/">Built with AI</a> · <a href="/readme/">Engineering README</a> · <a href="/post-mortems/">Post-mortems</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
 
       <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 17 movie lines · 0 of 21 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
 

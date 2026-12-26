@@ -51,10 +51,11 @@ Every page except `/how-its-built/` loads these shared scripts with `defer` befo
 - **Header** `header.top`: sticky at the top (`z-index:5`), `--sea` background, 1px `--line`
   bottom border, min-height 64px. Left: the name as `.mark` (600, 18px). Right: `<nav>` links
   (16px, `--soft`, padding 10px 12px, radius 8px; hover: `--ink` text on `--line`).
-- The **home** nav (`aria-label="Sections"`) is Apps, Work, Experience, About, Contact.
-  **Inner pages** use `aria-label="Site"` with page-specific links (for example the Hold'em
-  write-up: Apps, Hold'em, Churn of Ages, Contact) and mark the current page with
-  `aria-current="page"` (shown in `--ink`).
+- **Every page shows the same nav:** Apps, Work, Experience, About, Contact. The home nav
+  (`aria-label="Sections"`) links to its own sections; inner pages use `aria-label="Site"`
+  with `/#apps`, `/#work`, `/experience/`, `/about/` and `#contact`, and mark the current page
+  with `aria-current="page"` (shown in `--ink`). No page-specific header links. `/status/` is
+  the one exception and keeps its own header. `design/check-footers.py` checks this.
 - **Phones (≤640px):** the header stops being sticky and the nav wraps under the name
   (`header.top{position:static}`), so it scrolls away instead of covering the page.
 - **Footer:** see section 6. **Jump menu** and **terminal** buttons sit fixed in the bottom-right
@@ -241,7 +242,9 @@ styles in `footer.css` rather than new form styles.
   and paste the identical `<footer>` into every page; `design/check-footers.py`
   (`.github/workflows/footers.yml`) fails the PR otherwise. It also checks the Vasuki source note
   at the top of every page.
-- `/status/` keeps its own footer ("Something down?" with the GitHub issues link).
+- `/status/` keeps its own footer ("Something down?" with the GitHub issues, LinkedIn, X and Home
+  buttons), but its small-print line is the same list of site links as everyone else's.
+- Every page is linked from the small-print line. A new page adds its link there.
 
 ## 7. Interactive experiences that exist today
 

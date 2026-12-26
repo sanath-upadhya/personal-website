@@ -1,6 +1,9 @@
 /* The /status/ page, on top of /projects/project.css. */
 [hidden]{display:none!important}
 footer .lab{color:inherit}
+/* The footer's Terminal link (shown by /terminal.js), styled as in /footer.css, which this page doesn't load. */
+footer .term-link{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+footer .term-link:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:4px}
 .summary{font-size:clamp(19px,2vw,23px);margin:0;max-width:46ch}
 .services{list-style:none;margin:0;padding:0}
 .services li{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--line)}
