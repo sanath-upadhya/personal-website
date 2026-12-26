@@ -12,6 +12,7 @@
   const ITEMS = [
     ['Sections', 'Home', onHome ? '#top' : '/', 'top start'],
     ['Sections', 'Apps', sec('apps'), 'projects games'],
+    ['Sections', 'Interactive Labs', sec('labs'), 'simulations playgrounds ptp ecosystem ratchet'],
     ['Sections', 'Work', sec('work'), 'goldman sachs job'],
     ['Sections', 'What I build with', sec('stack'), 'tech stack tools languages'],
     ['Sections', 'Lately on GitHub', sec('github'), 'activity commits recent work'],
@@ -21,6 +22,9 @@
     ['Pages', "How I built Texas Hold'em Poker", '/projects/texas-holdem-poker/', 'holdem write-up poker'],
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],
     ['Pages', 'How I built my AI agents', '/projects/ai-agents/', 'write-up ollama local model swarm'],
+    ['Pages', 'Lab: PTP Clock Sync (IEEE 1588)', '/labs/ptp/', 'ptp clock sync cisco nexus precision time protocol simulation'],
+    ['Pages', 'Lab: Neural Predator-Prey Ecosystem', '/labs/ecosystem/', 'predator prey nn neuroevolution ecosystem simulation'],
+    ['Pages', 'Lab: Signal Double Ratchet Visualizer', '/labs/double-ratchet/', 'double ratchet signal e2ee web crypto encryption visualizer'],
     ['Pages', 'How this site was built with AI', '/built-with-ai/', 'claude code behind the scenes making of mockups directed'],
     ['Pages', 'Production Post-mortems', '/post-mortems/', 'incident reliability poker holdem churn timeline lessons'],
     ['Pages', 'My Engineering Principles', '/readme/', 'engineering readme code review testing post mortems architecture documentation ai'],

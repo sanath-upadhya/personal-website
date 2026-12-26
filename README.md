@@ -379,3 +379,26 @@ Run `python3 design/check-footers.py`, `node design/check-calendar.mjs`,
 the link check above, and `node design/check-xray-projects.mjs` against the
 local server described in `visual-baseline/README.md`. Run
 `node design/check-post-mortems.mjs` with the same Playwright setup.
+
+
+## Interactive labs
+
+Three client-side browser simulations live under `public/labs/`, sharing scoped
+styles in `public/labs/labs.css` (using `.lab-*` and `.labs-*` prefixes so
+global styles in `public/index.html` and `public/projects/project.css` stay
+untouched):
+
+- `/labs/ptp/` (`public/labs/ptp/index.html`, `ptp.js`): IEEE 1588 Precision
+  Time Protocol clock-sync simulation inspired by Cisco Nexus PTP work, with
+  drift, jitter, asymmetric path delay and hardware/software timestamping controls.
+- `/labs/ecosystem/` (`public/labs/ecosystem/index.html`, `ecosystem.js`): live
+  neuroevolution predator-prey simulation adapted from `predator-prey-nn`, with
+  population curves, obstacle drawing and a click-to-inspect neural network panel.
+- `/labs/double-ratchet/` (`public/labs/double-ratchet/index.html`, `ratchet.js`):
+  Signal Double Ratchet visualizer adapted from `double-ratchet` using native
+  browser `crypto.subtle` (ECDH P-256, HKDF, AES-GCM), manual packet holding and
+  chain-key compromise recovery.
+
+The homepage links to all three in the `#labs` band below Apps, `/experience/`
+links the Cisco entry to `/labs/ptp/`, and `public/cmdk.js`, `public/terminal.js`,
+`public/sitemap.xml` and the sitewide footer include all three pages.

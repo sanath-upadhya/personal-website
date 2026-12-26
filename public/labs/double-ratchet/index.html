@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!--
+    .-''''-.
+   / o    o \
+  |    __    |               Hi, you opened the source. Nice.
+   \  \__/  /
+    '.    .'                 I'm Sanath. This is Vasuki, king of
+      |  |                   the serpents and the rope the devas
+      |  '.___________       and asuras pulled to churn the ocean.
+       '.___________  '.     He stars in Churn of Ages too.
+                    )   )
+       .___________.  .'     No framework, no build step: what you
+     .'  ____________.'      see here is what runs. All of it:
+    (  .'                    https://github.com/sanath-upadhya/personal-website
+     '.'
+                             A secret for source readers only:
+                             press ` and type vasuki.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Double Ratchet Visualizer | Sanath Upadhya</title>
+<meta name="description" content="Interactive Signal Double Ratchet end-to-end encryption visualizer running real Web Crypto (ECDH P-256, HKDF, AES-GCM) with out-of-order packets and key compromise healing.">
+<link rel="canonical" href="https://sanathupadhya.com/labs/double-ratchet/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/labs/double-ratchet/">
+<meta property="og:title" content="Signal Double Ratchet Visualizer | Sanath Upadhya">
+<meta property="og:description" content="Interactive Signal Double Ratchet visualizer running real Web Crypto in the browser.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/labs/labs.css">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/xray/xray.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/#work">Work</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lab-main">
+  <section class="lab-intro">
+    <div class="lab-nav-row">
+      <a class="crumb" href="/#labs">&larr; Interactive Labs</a>
+      <a class="lab-next" href="/labs/ptp/">Next lab: PTP Clock Sync &rarr;</a>
+    </div>
+    <h1>Signal Double Ratchet Visualizer <span class="pill">Live Web Crypto</span></h1>
+    <p class="lab-lede">Adapted from <a href="https://github.com/sanath-upadhya/double-ratchet">double-ratchet</a> using native browser <code>crypto.subtle</code> (ECDH P-256 + HKDF + AES-GCM). Hold packets on the wire to test out-of-order delivery, or let Eve steal Alice&rsquo;s current chain key and watch a single DH reply heal the session.</p>
+    <div class="lab-bar" role="region" aria-label="Wire and compromise controls">
+      <span class="lab-bar-label">Attacks &amp; Chaos</span>
+      <button class="lab-btn" id="btn-hold-mode" type="button">Wire Delivery: Auto</button>
+      <button class="lab-btn danger" id="btn-compromise" type="button">Eve Steals Alice&rsquo;s Chain Key</button>
+      <button class="lab-btn" id="btn-reset" type="button">New Session</button>
+      <span class="lab-bar-hint" id="guide-status" aria-live="polite">Every message derives a fresh AES-GCM key and discards the old one.</span>
+    </div>
+  </section>
+
+  <section class="lab-grid-3" aria-label="Alice, wire eavesdropper, and Bob">
+    <article class="lab-panel">
+      <div class="lab-panel-head">
+        <div class="lab-panel-title">Alice</div>
+        <span class="lab-badge" id="alice-badge">DH Epoch #1</span>
+      </div>
+      <div class="lab-keys-box">
+        <div class="lab-kpill"><span class="lab-kpill-l">Root Key</span><span class="lab-kpill-v" id="a-rk">&hellip;</span></div>
+        <div class="lab-kpill dh"><span class="lab-kpill-l">DH Public</span><span class="lab-kpill-v" id="a-dh">&hellip;</span></div>
+        <div class="lab-kpill"><span class="lab-kpill-l">Send Chain</span><span class="lab-kpill-v" id="a-ck">&hellip;</span></div>
+        <div class="lab-kpill mk"><span class="lab-kpill-l">Last Msg Key</span><span class="lab-kpill-v" id="a-mk">&mdash;</span></div>
+      </div>
+      <div class="lab-chat-list" id="alice-chat"></div>
+      <form class="lab-composer" id="alice-form">
+        <label class="sr" for="alice-inp">Message from Alice to Bob</label>
+        <input id="alice-inp" type="text" placeholder="Message Bob..." value="Meet at 7pm near Pier 17">
+        <button class="lab-btn sky" type="submit">Send</button>
+      </form>
+    </article>
+
+    <article class="lab-panel">
+      <div class="lab-panel-head">
+        <div class="lab-panel-title">The Wire &middot; Eavesdropper (Eve)</div>
+        <span class="lab-badge healed" id="eve-badge">Eve: Blind</span>
+      </div>
+      <div class="lab-wire-list" id="wire-list"></div>
+    </article>
+
+    <article class="lab-panel">
+      <div class="lab-panel-head">
+        <div class="lab-panel-title">Bob</div>
+        <span class="lab-badge" id="bob-badge">DH Epoch #1</span>
+      </div>
+      <div class="lab-keys-box">
+        <div class="lab-kpill"><span class="lab-kpill-l">Root Key</span><span class="lab-kpill-v" id="b-rk">&hellip;</span></div>
+        <div class="lab-kpill dh"><span class="lab-kpill-l">DH Public</span><span class="lab-kpill-v" id="b-dh">&hellip;</span></div>
+        <div class="lab-kpill"><span class="lab-kpill-l">Send Chain</span><span class="lab-kpill-v" id="b-ck">&hellip;</span></div>
+        <div class="lab-kpill mk"><span class="lab-kpill-l">Last Msg Key</span><span class="lab-kpill-v" id="b-mk">&mdash;</span></div>
+      </div>
+      <div class="lab-chat-list" id="bob-chat"></div>
+      <form class="lab-composer" id="bob-form">
+        <label class="sr" for="bob-inp">Reply from Bob to Alice</label>
+        <input id="bob-inp" type="text" placeholder="Reply to Alice..." value="Sounds good, see you there!">
+        <button class="lab-btn solid" type="submit">Send</button>
+      </form>
+    </article>
+  </section>
+
+  <section class="lab-arch" aria-label="Double Ratchet properties">
+    <div class="lab-arch-card">
+      <h2>01 &middot; Forward Secrecy</h2>
+      <p>Each message runs the chain key through HKDF to produce a one-time AES-GCM key and a new chain key. Stealing today&rsquo;s key cannot decrypt yesterday&rsquo;s messages.</p>
+    </div>
+    <div class="lab-arch-card">
+      <h2>02 &middot; Post-Compromise Healing</h2>
+      <p>When the other party replies, a fresh ECDH keypair mixes new entropy into the Root Key. Even after Eve steals Alice&rsquo;s chain key, a single reply locks her out again.</p>
+    </div>
+    <div class="lab-arch-card">
+      <h2>03 &middot; Out-of-Order Packets</h2>
+      <p>Switch Wire Delivery to Manual Hold, send two messages from Alice, and deliver #2 before #1. Bob caches skipped message keys so delayed packets still decrypt cleanly.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
+      <div class="cta">
+        <a class="btn write" id="contact-open" href="/contact/" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me a message</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <small><a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/about/">About</a> · <a href="/resume/">Resume</a> · <a href="/highlights/">Just the highlights</a> · <a href="/projects/texas-holdem-poker/">Hold'em</a> · <a href="/projects/churn-of-ages/">Churn of Ages</a> · <a href="/projects/ai-agents/">AI Agents</a> · <a href="/labs/ptp/">PTP Lab</a> · <a href="/labs/ecosystem/">Ecosystem Lab</a> · <a href="/labs/double-ratchet/">Double Ratchet Lab</a> · <a href="/built-with-ai/">Built with AI</a> · <a href="/readme/">Engineering README</a> · <a href="/post-mortems/">Post-mortems</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+
+      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 17 movie lines · 0 of 21 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
+
+      <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
+           in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
+           the page. Without the script, the button above opens /contact/ instead. -->
+      <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
+        <div class="cb-in">
+          <form class="contact" id="contact-form" action="/api/contact" method="post">
+            <div class="cb-top full">
+              <h2 id="cb-title">Send me a message</h2>
+              <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div>
+              <label for="cb-name">Name</label>
+              <input id="cb-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cb-name-err">
+              <span class="err" id="cb-name-err"></span>
+            </div>
+            <div>
+              <label for="cb-email">Email</label>
+              <input id="cb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cb-email-err">
+              <span class="err" id="cb-email-err"></span>
+            </div>
+            <div class="full">
+              <label for="cb-message">Message</label>
+              <textarea id="cb-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cb-message-err"></textarea>
+              <span class="err" id="cb-message-err"></span>
+            </div>
+            <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="cb-website">Leave this empty</label>
+              <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="elapsed" value="">
+            <div class="full cb-acts">
+              <button class="cb-send" type="submit">Send message</button>
+              <button class="cb-ghost" type="button" data-close>Cancel</button>
+            </div>
+            <p class="full formstatus" role="status" aria-live="polite"></p>
+            <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
+          </form>
+          <div class="cb-done" id="contact-done" hidden>
+            <div class="cb-tick"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="cb-done-title" tabindex="-1">Message sent</h2>
+            <p>Thanks, your message is on its way. I'll be back, by email.</p>
+            <p class="count" id="contact-count">This closes in 3 seconds</p>
+            <button class="cb-ghost" type="button" data-close>Close now</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</footer>
+
+<script src="/labs/double-ratchet/ratchet.js" defer></script>
+<script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
+<script src="/contact/box.js" defer></script>
+<script src="/extras/extras.js" defer></script>
+<script src="/xray/pages.js" defer></script>
+<script src="/xray/xray.js" defer></script>
+</body>
+</html>
