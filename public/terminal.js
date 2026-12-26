@@ -94,6 +94,7 @@
     },
     map: { about: 'how the server fits together', run: () => go('/server-map/', 'Opening the server map. One server to run them all.') },
     making: { about: 'how this site was built with AI', run: () => go('/built-with-ai/', 'Going behind the scenes. Are you watching closely?') },
+    readme: { about: 'how I work: reviews, testing, post-mortems', run: () => go('/readme/', 'Opening my Engineering README.') },
     status: { about: 'are the apps up?', run: status },
     github: { about: 'my code', run: () => go(URLS.github, 'Opening github.com/sanath-upadhya') },
     linkedin: { about: 'my LinkedIn', run: () => go(URLS.linkedin, 'Opening LinkedIn') },
@@ -113,7 +114,7 @@
     exit: { about: 'close this (or press Esc)', run: () => { setTimeout(close, 700); return ["I'll be back."]; } },
   };
   const ALIASES = { ls: 'projects', '?': 'help', man: 'help', quit: 'exit', cv: 'resume', about: 'whoami' };
-  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'making', 'status', 'today', ...(COMMANDS.xray ? ['xray'] : []), 'challenge', 'hint', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
+  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'making', 'readme', 'status', 'today', ...(COMMANDS.xray ? ['xray'] : []), 'challenge', 'hint', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
     .map((c) => [c, c === 'play poker' ? "open Texas Hold'em Poker" : c === 'play churn' ? 'open Churn of Ages' : COMMANDS[c].about]);
   const CHIPS = ['help', 'challenge', 'projects', 'play poker', 'resume', 'contact', 'exit'];
 

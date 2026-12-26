@@ -335,7 +335,7 @@ Its five sections cover reviews, verification, post-mortems, architecture and
 documentation. Update the examples against the project write-ups and the
 [build notes](/built-with-ai/) when those change. The page uses the shared
 project styles and footer, with light-band text styled in `public/readme/readme.css`.
-It is listed in Cmd+K, the sitemap and X-ray Mode.
+It is linked from the footer, the "Read how I work" link on the home page's "Are you watching closely?" card and the terminal's `readme` command, and listed in Cmd+K, the sitemap and X-ray Mode.
 
 With the local server and optional Playwright setup in
 `visual-baseline/README.md`, run
