@@ -76,6 +76,19 @@
         return ['Play what? Try {play poker} or {play churn}.'];
       },
     },
+    labs: {
+      about: 'interactive browser labs (labs ptp | ecosystem | ratchet)',
+      run: (arg) => {
+        if (arg === 'ptp') return go('/labs/ptp/', 'Opening the PTP Clock-Sync lab.');
+        if (arg === 'ecosystem' || arg === 'prey' || arg === 'predator') return go('/labs/ecosystem/', 'Opening the Predator-Prey NN ecosystem.');
+        if (arg === 'ratchet' || arg === 'double-ratchet' || arg === 'signal') return go('/labs/double-ratchet/', 'Opening the Signal Double Ratchet visualizer.');
+        return [
+          ['[PTP Clock Sync](/labs/ptp/)', 'IEEE 1588 clock synchronization simulator. {labs ptp}'],
+          ['[Predator-Prey NN](/labs/ecosystem/)', 'Live neuroevolution ecosystem sandbox. {labs ecosystem}'],
+          ['[Double Ratchet](/labs/double-ratchet/)', 'Signal E2EE visualizer on Web Crypto. {labs ratchet}'],
+        ];
+      },
+    },
     agents: { about: 'my AI agents on GitHub', run: () => go(URLS.agents, 'Opening the ai-agents repo on GitHub') },
     resume: {
       about: 'my resume (resume --pdf for the file)',
