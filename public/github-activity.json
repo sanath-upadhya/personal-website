@@ -8,9 +8,31 @@
       "description": "Personal website for sanathupadhya.com",
       "language": "HTML",
       "commit": {
-        "message": "Built with AI page: count merged pull requests daily",
-        "url": "https://github.com/sanath-upadhya/personal-website/commit/a75572e541184136a69a9d324e927652887d6a84",
-        "date": "2026-12-25T04:41:21Z"
+        "message": "Push the GitHub activity refresh with a deploy key that bypasses the main rule",
+        "url": "https://github.com/sanath-upadhya/personal-website/commit/05623680c87bf027d5b51824e2424056620dd153",
+        "date": "2026-12-27T13:50:02Z"
+      }
+    },
+    {
+      "name": "cricket-predictor",
+      "url": "https://github.com/sanath-upadhya/cricket-predictor",
+      "description": "App to give you what happens in a game even before it happens!",
+      "language": "Python",
+      "commit": {
+        "message": "Note server-edge smoke-test deferral in Milestone 7 report",
+        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/3d0a84b4f8a00e9ba351d8f2fd26973580e3a9e0",
+        "date": "2026-12-26T20:47:16Z"
+      }
+    },
+    {
+      "name": "ai-agents",
+      "url": "https://github.com/sanath-upadhya/ai-agents",
+      "description": "AI agents I'm building, starting with a local PR reviewer",
+      "language": "Java",
+      "commit": {
+        "message": "lab: handle folders with spaces in their names",
+        "url": "https://github.com/sanath-upadhya/ai-agents/commit/c422e91fcf53a1e53258682d7b0c0753ee61267e",
+        "date": "2026-12-26T13:38:57Z"
       }
     },
     {
@@ -33,28 +55,6 @@
         "message": "Caddy's site file moves to the server-edge repo",
         "url": "https://github.com/sanath-upadhya/churn-of-ages/commit/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd",
         "date": "2026-12-24T05:42:22Z"
-      }
-    },
-    {
-      "name": "texas-hold-em-poker",
-      "url": "https://github.com/sanath-upadhya/texas-hold-em-poker",
-      "description": "The repo which has the code to do a Texas hold em poker game",
-      "language": "Java",
-      "commit": {
-        "message": "Move Caddy to its own repo (server-edge)",
-        "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/bcf95f8fc1feba498100126f9c2afb1b965a42eb",
-        "date": "2026-12-24T05:42:09Z"
-      }
-    },
-    {
-      "name": "ai-agents",
-      "url": "https://github.com/sanath-upadhya/ai-agents",
-      "description": "AI agents I'm building, starting with a local PR reviewer",
-      "language": "Java",
-      "commit": {
-        "message": "Add model-eval: score local models' PR reviews against planted bugs",
-        "url": "https://github.com/sanath-upadhya/ai-agents/commit/6838fd008b344073799ecbd1cfbc9adc6e881609",
-        "date": "2026-12-23T04:45:19Z"
       }
     }
   ]
