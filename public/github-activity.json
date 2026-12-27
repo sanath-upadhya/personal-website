@@ -3,6 +3,17 @@
   "profile": "https://github.com/sanath-upadhya",
   "repos": [
     {
+      "name": "server-edge",
+      "url": "https://github.com/sanath-upadhya/server-edge",
+      "description": "Caddy (HTTPS) for every site on the VPS",
+      "language": "Shell",
+      "commit": {
+        "message": "Add cricket.sanathupadhya.com site",
+        "url": "https://github.com/sanath-upadhya/server-edge/commit/b8b55a6276de99a5be95dcec3eedb4810ec5286e",
+        "date": "2026-12-27T14:07:18Z"
+      }
+    },
+    {
       "name": "personal-website",
       "url": "https://github.com/sanath-upadhya/personal-website",
       "description": "Personal website for sanathupadhya.com",
@@ -33,17 +44,6 @@
         "message": "lab: handle folders with spaces in their names",
         "url": "https://github.com/sanath-upadhya/ai-agents/commit/c422e91fcf53a1e53258682d7b0c0753ee61267e",
         "date": "2026-12-26T13:38:57Z"
-      }
-    },
-    {
-      "name": "server-edge",
-      "url": "https://github.com/sanath-upadhya/server-edge",
-      "description": "Caddy (HTTPS) for every site on the VPS",
-      "language": "Shell",
-      "commit": {
-        "message": "Live New York weather for the skyline",
-        "url": "https://github.com/sanath-upadhya/server-edge/commit/f9ef9a070b3909e38d7ff0e9f8cd3d4e2aa76739",
-        "date": "2026-12-25T03:35:45Z"
       }
     },
     {
