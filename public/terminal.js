@@ -90,6 +90,7 @@
       },
     },
     agents: { about: 'my AI agents on GitHub', run: () => go(URLS.agents, 'Opening the ai-agents repo on GitHub') },
+    ailab: { about: 'my agents on four local models: leaderboard and replays', run: () => go('/ai-lab/', 'Opening the AI lab.') },
     resume: {
       about: 'my resume (resume --pdf for the file)',
       run: (arg) => arg === '--pdf'
@@ -127,7 +128,7 @@
     exit: { about: 'close this (or press Esc)', run: () => { setTimeout(close, 700); return ["I'll be back."]; } },
   };
   const ALIASES = { ls: 'projects', '?': 'help', man: 'help', quit: 'exit', cv: 'resume', about: 'whoami' };
-  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'resume', 'stack', 'map', 'making', 'readme', 'status', 'today', ...(COMMANDS.xray ? ['xray'] : []), 'challenge', 'hint', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
+  const HELP = ['whoami', 'projects', 'play poker', 'play churn', 'agents', 'ailab', 'resume', 'stack', 'map', 'making', 'readme', 'status', 'today', ...(COMMANDS.xray ? ['xray'] : []), 'challenge', 'hint', 'contact', 'github', 'linkedin', 'x', 'clear', 'exit']
     .map((c) => [c, c === 'play poker' ? "open Texas Hold'em Poker" : c === 'play churn' ? 'open Churn of Ages' : COMMANDS[c].about]);
   const CHIPS = ['help', 'challenge', 'projects', 'play poker', 'resume', 'contact', 'exit'];
 

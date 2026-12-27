@@ -402,3 +402,21 @@ untouched):
 The homepage links to all three in the `#labs` band below Apps, `/experience/`
 links the Cisco entry to `/labs/ptp/`, and `public/cmdk.js`, `public/terminal.js`,
 `public/sitemap.xml` and the sitewide footer include all three pages.
+
+## AI lab
+
+`/ai-lab/` (`public/ai-lab/index.html`, `ail.css`, `ail.js`) shows real runs of the agents in
+[ai-agents](https://github.com/sanath-upadhya/ai-agents) on four local models, recorded on my Mac
+with that repo's `lab/run-all.sh` on Dec 26, 2026. It has three parts: a leaderboard from
+model-eval's `results.json` (plus a bug-by-bug grid), a table of every agent run that opens a
+replay of its timed steps and its unedited answer, and a swarm graph that replays the PR review
+swarm and the research swarm with their real timings, sped up.
+
+Nothing on the page is typed by hand. `design/build-ai-lab.py` reads the lab results (from a
+checkout of the ai-agents results branch) and rewrites the blocks between `<!-- ail:NAME -->` and
+`<!-- /ail:NAME -->` in the page, plus `public/ai-lab/runs/*.json` (one per run, fetched when a
+visitor opens it) and `public/ai-lab/graphs.json`. After a new lab run, run the script again with
+the new folders and commits (its docstring has the command). The leaderboard, the run table and the
+swarm timings are plain HTML, so they work without JavaScript; the replays need it. Styles use the
+`ail-` prefix. Linked from the AI Agents card on the home page, the footer, the jump menu, the
+sitemap and the terminal (`ailab`).
