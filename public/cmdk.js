@@ -22,6 +22,7 @@
     ['Pages', "How I built Texas Hold'em Poker", '/projects/texas-holdem-poker/', 'holdem write-up poker'],
     ['Pages', 'How I built Churn of Ages', '/projects/churn-of-ages/', 'write-up game'],
     ['Pages', 'How I built my AI agents', '/projects/ai-agents/', 'write-up ollama local model swarm'],
+    ['Pages', 'AI lab: my agents on four local models', '/ai-lab/', 'ai lab leaderboard eval benchmark models qwen ollama replay swarm runs'],
     ['Pages', 'Lab: PTP Clock Sync (IEEE 1588)', '/labs/ptp/', 'ptp clock sync cisco nexus precision time protocol simulation'],
     ['Pages', 'Lab: Neural Predator-Prey Ecosystem', '/labs/ecosystem/', 'predator prey nn neuroevolution ecosystem simulation'],
     ['Pages', 'Lab: Signal Double Ratchet Visualizer', '/labs/double-ratchet/', 'double ratchet signal e2ee web crypto encryption visualizer'],
