@@ -11,7 +11,11 @@ account itself made or merged (a merged pull request shows its title; bot commit
 out). Any failed request stops the run with an error before anything is written, so both files
 keep their last good data. A file is only rewritten when its content changes, so a quiet day
 makes no commit.
-Set GITHUB_TOKEN to raise the API rate limit; nothing private is read either way."""
+Set GITHUB_TOKEN to raise the API rate limit; nothing private is read either way.
+
+main is protected, so the workflow puts the new data in a pull request from BOT_BRANCH for me to
+merge. Those pull requests, and the merge commits they leave, are left out of both numbers here,
+or every merge would show up on the strip and raise the count, and start another refresh."""
 import json, os, re, sys, urllib.error, urllib.request
 
 USER = "sanath-upadhya"
@@ -20,6 +24,8 @@ COUNT = re.compile(r"(<span data-merged-count>)\d+(</span>)")
 SHOW = 5          # repos on the strip
 LOOK_AT = 12      # most recently pushed repos to check for a commit by USER
 API = "https://api.github.com"
+BOT_BRANCH = "bot/github-activity"      # the workflow's own data pull requests come from here
+BOT_TITLE = "Refresh GitHub activity"   # their title and commit message
 
 
 def get(path):
@@ -66,6 +72,8 @@ def latest_own_commit(full_name):
             if not message.startswith("Merge pull request") or len(lines) < 2:
                 continue
             message = lines[1]
+        if message.startswith(BOT_TITLE):   # merging the workflow's own data refresh
+            continue
         return {
             "message": clip(message, 90),
             "url": github_url(c["html_url"]),
@@ -103,7 +111,8 @@ def merged_count():
     total, page = 0, 1
     while True:
         pulls = get(f"/repos/{SITE_REPO}/pulls?state=closed&per_page=100&page={page}")
-        total += sum(1 for p in pulls if p.get("merged_at"))
+        total += sum(1 for p in pulls if p.get("merged_at")
+                     and (p.get("head") or {}).get("ref") != BOT_BRANCH)
         if len(pulls) < 100:
             break
         page += 1
