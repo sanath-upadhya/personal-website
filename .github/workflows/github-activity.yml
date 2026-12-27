@@ -1,11 +1,11 @@
 # Refreshes public/github-activity.json (the "Lately on GitHub" strip on the home page) and the
 # merged pull request count in public/built-with-ai/index.html once a day,
-# and right after a change to the script or this file reaches main.
-# main is protected (changes go through a pull request, with the Footers, Links and Calendar
-# checks passing), so when the data changed this opens a pull request from bot/github-activity,
-# or updates the one that's already open, for me to merge; deploy on merge then publishes it.
-# Pull requests and pushes made with GITHUB_TOKEN start no other workflow (so this can't loop),
-# which is why the last step starts those three checks on the new commit itself.
+# and right after a change to the script or this file reaches main. It commits to main only when
+# the data changed; the server's deploy-on-merge timer then publishes it like any other change.
+# main is protected (pull request and checks required), so the push uses a deploy key with write
+# access (secret ACTIVITY_DEPLOY_KEY), and "Deploy keys" is on the ruleset's bypass list. A push
+# with that key does start the push workflows on main, but this one only runs on a push that
+# changes the script or this file, so it can't loop.
 name: GitHub activity
 
 on:
@@ -31,11 +31,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write       # to push bot/github-activity
-      pull-requests: write  # to count the merged ones and open the data pull request
-      actions: write        # to start the required checks on that pull request
+      contents: read        # the push goes through the deploy key, not GITHUB_TOKEN
+      pull-requests: read   # to count the merged ones
     steps:
+      - name: Check that the deploy key is set
+        if: github.event_name != 'pull_request'
+        env:
+          KEY: ${{ secrets.ACTIVITY_DEPLOY_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "::error::The ACTIVITY_DEPLOY_KEY secret is missing. main is protected, so this job pushes with a deploy key; see README.md, Lately on GitHub."; exit 1; }
+
       - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ github.event_name != 'pull_request' && secrets.ACTIVITY_DEPLOY_KEY || '' }}
 
       # On a pull request: fetch and print only, to check that the script still works.
       - name: Check the script (pull request)
@@ -50,35 +58,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 design/build-github-activity.py public/github-activity.json public/built-with-ai/index.html
 
-      - name: Open or update the pull request
+      - name: Commit if it changed
         if: github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: bot/github-activity
-          FILES: public/github-activity.json public/built-with-ai/index.html
         run: |
-          open_pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if git diff --quiet -- $FILES; then
-            echo "No change"
-            # An open pull request from an earlier run would now put older data on main.
-            if [ -n "$open_pr" ]; then
-              gh pr close "$open_pr" --delete-branch --comment "main already has the newest data, so this one isn't needed."
-            fi
-            exit 0
-          fi
+          git diff --quiet -- public/github-activity.json public/built-with-ai/index.html && { echo "No change"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$BRANCH"
-          git add $FILES
+          git add public/github-activity.json public/built-with-ai/index.html
           git commit -m "Refresh GitHub activity"
-          git push --force origin "HEAD:refs/heads/$BRANCH"
-          if [ -z "$open_pr" ]; then
-            gh pr create --base main --head "$BRANCH" --title "Refresh GitHub activity" --body "The daily refresh of the Lately on GitHub strip on the home page and the merged pull request count on the Built with AI page, made by the GitHub activity workflow. The same run starts the Footers, Links and Calendar checks on it. Merge it once they pass. If it's still open at the next run, that run updates it with newer data." || {
-              echo "::error::Couldn't open the pull request. In the repo's Settings > Actions > General, under Workflow permissions, tick \"Allow GitHub Actions to create and approve pull requests\", save, then run this workflow again."
-              exit 1
-            }
-          fi
-          # Required by main's ruleset; they don't start by themselves on a GITHUB_TOKEN push.
-          for w in footers.yml links.yml calendar.yml; do
-            gh workflow run "$w" --ref "$BRANCH"
-          done
+          git pull --rebase origin main
+          git push origin HEAD:main
