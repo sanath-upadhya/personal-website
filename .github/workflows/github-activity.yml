@@ -2,7 +2,10 @@
 # merged pull request count in public/built-with-ai/index.html once a day,
 # and right after a change to the script or this file reaches main. It commits to main only when
 # the data changed; the server's deploy-on-merge timer then publishes it like any other change.
-# A commit made with GITHUB_TOKEN never starts another workflow run, so this can't loop.
+# main is protected (pull request and checks required), so the push uses a deploy key with write
+# access (secret ACTIVITY_DEPLOY_KEY), and "Deploy keys" is on the ruleset's bypass list. A push
+# with that key does start the push workflows on main, but this one only runs on a push that
+# changes the script or this file, so it can't loop.
 name: GitHub activity
 
 on:
@@ -28,10 +31,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
+      contents: read        # the push goes through the deploy key, not GITHUB_TOKEN
       pull-requests: read   # to count the merged ones
     steps:
+      - name: Check that the deploy key is set
+        if: github.event_name != 'pull_request'
+        env:
+          KEY: ${{ secrets.ACTIVITY_DEPLOY_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "::error::The ACTIVITY_DEPLOY_KEY secret is missing. main is protected, so this job pushes with a deploy key; see README.md, Lately on GitHub."; exit 1; }
+
       - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ github.event_name != 'pull_request' && secrets.ACTIVITY_DEPLOY_KEY || '' }}
 
       # On a pull request: fetch and print only, to check that the script still works.
       - name: Check the script (pull request)
