@@ -52,7 +52,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/decision-log.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/xray/xray.css">
 </head>
 <body>
 
@@ -69,31 +71,167 @@
   </div>
 </header>
 
-<main class="wrap prose">
-  <a class="back" href="/#apps">&larr; Back to apps</a>
-  <h1>Mind Palace</h1>
-  <p class="lead">A personal digital Mind Palace modeled as a living human brain. Every topic, book, paper, game and film I've learned is a neuron in its cognitive region; say or type a topic like &ldquo;poker&rdquo; to watch a 2-hop synaptic wave show what fires and why.</p>
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Project</div>
+      <div>
+        <a class="crumb" href="/#apps">&larr; All apps</a>
+        <h1>Mind Palace <span class="pill">Live</span></h1>
+        <p class="lede">A personal digital Mind Palace modeled as a living human brain. Every book, paper, game and film I've learned is a neuron in its cognitive region; say or type a topic like &ldquo;poker&rdquo; to watch a 2-hop synaptic wave light up how the ideas connect.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://mind.sanathupadhya.com">Explore now</a>
+          <a class="btn ghost" href="https://github.com/sanath-upadhya/mind-palace">Source on GitHub</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>December 2026</dd></div>
+          <div><dt>Merged pull requests</dt><dd>6 (scaffold through prod)</dd></div>
+          <div><dt>Languages</dt><dd>Java 21, TypeScript</dd></div>
+          <div><dt>Runs on</dt><dd>One VPS, Docker Compose</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-  <div class="links">
-    <a class="btn solid" href="https://mind.sanathupadhya.com">Explore now</a>
-    <a class="btn ghost" href="https://github.com/sanath-upadhya/mind-palace">Source on GitHub</a>
-  </div>
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">What it is</div>
+      <div class="body">
+        <h2>A brain you can walk through and quiz yourself on</h2>
+        <p>Instead of a flat folder of notes, Mind Palace places topics across an <b>anatomical side-view human brain</b>: strategy in the frontal lobe, systems and consensus in the parietal lobe, books and film in the temporal lobe, ML and AI in the occipital lobe, and engineering craft in the cerebellum.</p>
+        <p>Type or speak a topic to trigger a <b>2-hop firing cascade</b>—Origin, direct triggers (Hop 1) and secondary echoes (Hop 2)—showing each connection's type, strength percentage and a one-line explanation. Flip to <b>Recall Challenge</b> mode to get scenario clues and answer by firing the right neuron inside the brain.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>How it works</h2>
-  <ul>
-    <li><strong>Living brain Canvas UI:</strong> React, TypeScript and an anatomical HTML5 Canvas brain with 2-hop animated action-potential pulses (Origin &rarr; Hop 1 direct triggers &rarr; Hop 2 secondary echoes), hover tooltips, reduced-motion support and optional voice input.</li>
-    <li><strong>Active Recall Challenge:</strong> scenario-based memory clues answered by firing the matching neuron in the brain, with mastery, streaks and spaced-repetition scheduling.</li>
-    <li><strong>Graph &amp; vector storage:</strong> Java 21, Spring Boot and PostgreSQL with <code>pgvector</code> for 768-dim cosine nearest-neighbor lookup across brain lobes.</li>
-    <li><strong>Owner auth &amp; public view:</strong> public visitors browse published pathways read-only; mutating, capture and enrichment endpoints require an owner Bearer token.</li>
-  </ul>
+  <section class="sec sky">
+    <div class="wrap row">
+      <div class="lab">How it fits together</div>
+      <div>
+        <h2>Fast pre-computed runtime, pluggable AI indexing</h2>
+        <div class="diagram" tabindex="0">
+          <svg viewBox="0 0 720 300" role="img" aria-label="Notes captured through the web UI are saved to PostgreSQL with pgvector. Enrichment runs through a pluggable provider switch (precomputed, Mac Ollama or API) to wire cross-domain synapses, while browsing, firing cascades and Active Recall read directly from Postgres.">
+            <g fill="none" stroke="#8fd3ff" stroke-width="2">
+              <path d="M170 50 C 220 50, 220 120, 270 120"/>
+              <path d="M170 120 H270"/>
+              <path d="M170 190 C 220 190, 220 120, 270 120"/>
+              <path d="M450 120 C 500 120, 500 78, 550 78"/>
+              <path d="M450 120 C 500 120, 500 162, 550 162"/>
+            </g>
+            <g fill="none" stroke="#8fd3ff" stroke-width="1.5">
+              <rect x="10" y="26" width="160" height="48" rx="10"/>
+              <rect x="10" y="96" width="160" height="48" rx="10"/>
+              <rect x="10" y="166" width="160" height="48" rx="10"/>
+            </g>
+            <text x="90" y="55" text-anchor="middle">precomputed</text>
+            <text x="90" y="125" text-anchor="middle">Mac Ollama</text>
+            <text x="90" y="195" text-anchor="middle">LLM API</text>
+            <rect x="270" y="76" width="180" height="88" rx="44" fill="#ff5c8a"/>
+            <text class="dk" x="360" y="116" text-anchor="middle">EnrichmentService</text>
+            <text class="dk" x="360" y="136" text-anchor="middle" style="font-weight:400;font-size:12px">AI_PROVIDER switch</text>
+            <rect x="550" y="54" width="160" height="48" rx="10" fill="#ffffff"/>
+            <text class="dk" x="630" y="83" text-anchor="middle">pgvector index</text>
+            <rect x="550" y="138" width="160" height="48" rx="10" fill="#ffffff"/>
+            <text class="dk" x="630" y="167" text-anchor="middle">Synapses</text>
+            <line x1="10" y1="244" x2="710" y2="244" stroke="#1f4366" stroke-width="2"/>
+            <text class="sm" x="10" y="272">Runtime (no LLM):</text>
+            <text class="sm" x="150" y="272">2-hop cascades</text>
+            <text class="sm" x="285" y="272">Recall Challenge</text>
+            <text class="sm" x="425" y="272">public read-only view</text>
+            <text class="sm" x="595" y="272">owner edits</text>
+          </svg>
+        </div>
+        <p class="cap">Browsing, firing waves and Active Recall never wait on an LLM. Only capture-time or batch enrichment touches the configured AI provider, and independent <code>EMBEDDING_PROVIDER</code> and <code>THREADER_PROVIDER</code> overrides enable hybrid setups.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>AI without overloading the VPS</h2>
-  <p>Browsing the brain, firing cascades and Active Recall only read pre-computed nodes and edges, so no LLM has to run on the VPS at runtime. Enrichment sits behind a pluggable <code>AI_PROVIDER</code> switch (with independent <code>EMBEDDING_PROVIDER</code> and <code>THREADER_PROVIDER</code> overrides):</p>
-  <ul>
-    <li><strong><code>precomputed</code>:</strong> zero external calls; uses seeded or manually wired synapses.</li>
-    <li><strong><code>ollama</code>:</strong> runs batch enrichment against local Ollama on my Mac via <code>scripts/sync-ollama.sh</code>.</li>
-    <li><strong><code>api</code>:</strong> instant capture-time embedding and threading via Gemini REST or OpenAI-compatible endpoints, leaving notes safely <code>PENDING</code> if unreachable.</li>
-  </ul>
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">The hard parts</div>
+      <div>
+        <h2>What took the most thought</h2>
+        <ol class="parts">
+          <li><div>
+            <h3>A pure-Java firing cascade engine</h3>
+            <p><code>CascadeEngine</code> has no Spring or database dependencies. Given neurons, weighted undirected synapses and a topic query, it resolves exact IDs, titles or tags and computes an ordered 2-hop cascade with effective weights and arrival timings.</p>
+          </div></li>
+          <li><div>
+            <h3>No LLM needed on the VPS</h3>
+            <p>A small shared VPS shouldn't burn gigabytes of RAM running a generative model just to serve a graph. By splitting <b>indexing</b> from <b>runtime</b>, every visitor gets instant responses from Postgres + <code>pgvector</code> while Ollama runs on my Mac via <code>scripts/sync-ollama.sh</code> whenever I want to enrich pending notes.</p>
+          </div></li>
+          <li><div>
+            <h3>Resilient capture across all 3 AI modes</h3>
+            <p>In <code>api</code> mode, a captured neuron is committed first and enriched immediately afterward. If the upstream API is unreachable or missing a key, the note still saves safely as <code>PENDING</code> for later retry—and API keys are redacted from logs and error responses.</p>
+          </div></li>
+          <li><div>
+            <h3>Cross-domain retrieval, not echo chambers</h3>
+            <p>When embedding search finds nearest neighbors in <code>pgvector</code>, the query prioritizes <b>other brain lobes</b> first so a poker note links to Raft consensus or <em>The Three-Body Problem</em> instead of only matching other card games.</p>
+          </div></li>
+          <li><div>
+            <h3>Public read-only vs. owner mode</h3>
+            <p>When <code>MINDPALACE_AUTH_ENABLED=true</code>, unauthenticated visitors see only <code>published</code> pathways read-only. Capture, manual synapse wiring, edits, deletes and enrichment require an owner Bearer token checked with constant-time comparison.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep dl-log" id="decision-log" aria-labelledby="decision-log-title">
+    <div class="wrap row">
+      <div class="lab">Decision log</div>
+      <div class="body">
+        <h2 id="decision-log-title">Why this choice?</h2>
+        <p>These comparisons explain the current architecture and trade-offs.</p>
+        <details class="dl-record">
+          <summary>Three AI modes behind one interface</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Running a full LLM on the VPS is heavy, while pure manual tagging misses surprising links.</dd></div>
+            <div><dt>Decision</dt><dd>Support <code>precomputed</code>, <code>ollama</code> and <code>api</code> via <code>AI_PROVIDER</code>, with independent embedding/threader overrides.</dd></div>
+            <div><dt>Alternative</dt><dd>Hard-code a single cloud LLM API or host Ollama on the VPS.</dd></div>
+            <div><dt>Trade-off</dt><dd>Extra provider wiring and mocked-HTTP tests, in exchange for zero-cost local batching and instant phone capture when desired.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/mind-palace/blob/main/backend/src/main/java/com/sanathupadhya/mindpalace/ai/AiProviderConfig.java">Read the source<span class="sr"> for AiProviderConfig</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>HTML5 Canvas over a heavy 3D engine for v1</summary>
+          <dl>
+            <div><dt>Context</dt><dd>The brain needs smooth 2-hop pulse animations, clamped tooltips and crisp labels across desktop and mobile.</dd></div>
+            <div><dt>Decision</dt><dd>Draw an anatomical side-view brain silhouette, sulci/gyri, curved Bézier axons and action-potential pulses on HTML5 Canvas.</dd></div>
+            <div><dt>Alternative</dt><dd>Ship a WebGL/Three.js scene for the first release.</dd></div>
+            <div><dt>Trade-off</dt><dd>Less dramatic than rotating a 3D brain, but fast to load, easy to test and respectful of reduced-motion preferences.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/mind-palace/blob/main/frontend/src/components/BrainCanvas.tsx">Read the source<span class="sr"> for BrainCanvas</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>Constant-time Bearer token for single-owner auth</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Mind Palace is a personal knowledge app with one writer and public read-only sharing.</dd></div>
+            <div><dt>Decision</dt><dd>Guard writes and private reads with an env-configured owner Bearer token verified in constant time.</dd></div>
+            <div><dt>Alternative</dt><dd>Add full multi-user registration and email verification.</dd></div>
+            <div><dt>Trade-off</dt><dd>Simpler attack surface and zero account tables, suited to a personal palace rather than a multi-tenant SaaS.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/mind-palace/blob/main/README.md">Read the README<span class="sr"> for owner auth</span></a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">The stack</div>
+      <div>
+        <div class="stack">
+          <div><b>Backend</b><span>Java 21, Spring Boot 3.4, JdbcClient, Flyway migrations</span></div>
+          <div><b>Database</b><span>PostgreSQL 16 with pgvector (768-dim HNSW cosine index)</span></div>
+          <div><b>AI indexer</b><span>Pluggable precomputed, Ollama (nomic-embed-text + chat JSON), or Gemini / OpenAI-compatible API</span></div>
+          <div><b>Front end</b><span>React 19, TypeScript, Vite 6, Tailwind CSS v4, HTML5 Canvas, Vitest</span></div>
+          <div><b>Auth &amp; batch sync</b><span>Owner Bearer token, public read-only mode, scripts/sync-ollama.sh</span></div>
+          <div><b>Operations</b><span>Docker Compose behind Caddy on 127.0.0.1:3500, GitHub Actions with branch protection</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="contact">
@@ -168,5 +306,7 @@
 <script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>
 <script src="/extras/extras.js" defer></script>
+<script src="/xray/pages.js" defer></script>
+<script src="/xray/xray.js" defer></script>
 </body>
 </html>
