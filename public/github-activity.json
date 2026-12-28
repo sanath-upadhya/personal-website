@@ -3,6 +3,28 @@
   "profile": "https://github.com/sanath-upadhya",
   "repos": [
     {
+      "name": "cricket-predictor",
+      "url": "https://github.com/sanath-upadhya/cricket-predictor",
+      "description": "App to give you what happens in a game even before it happens!",
+      "language": "Python",
+      "commit": {
+        "message": "Milestone 10: particle filtering over latent match conditions for live mode",
+        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/5087d7c0b680168a10c9a44ddc28fb240b876af0",
+        "date": "2026-12-28T11:42:20Z"
+      }
+    },
+    {
+      "name": "mind-palace",
+      "url": "https://github.com/sanath-upadhya/mind-palace",
+      "description": "App which lets you know how I think",
+      "language": "Java",
+      "commit": {
+        "message": "feat(ai): add Ollama & API providers, EnrichmentService, and batch sync",
+        "url": "https://github.com/sanath-upadhya/mind-palace/commit/30e857933587ecdc93b162d120be81df2b92669d",
+        "date": "2026-12-28T11:06:36Z"
+      }
+    },
+    {
       "name": "server-edge",
       "url": "https://github.com/sanath-upadhya/server-edge",
       "description": "Caddy (HTTPS) for every site on the VPS",
@@ -25,17 +47,6 @@
       }
     },
     {
-      "name": "cricket-predictor",
-      "url": "https://github.com/sanath-upadhya/cricket-predictor",
-      "description": "App to give you what happens in a game even before it happens!",
-      "language": "Python",
-      "commit": {
-        "message": "Note server-edge smoke-test deferral in Milestone 7 report",
-        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/3d0a84b4f8a00e9ba351d8f2fd26973580e3a9e0",
-        "date": "2026-12-26T20:47:16Z"
-      }
-    },
-    {
       "name": "ai-agents",
       "url": "https://github.com/sanath-upadhya/ai-agents",
       "description": "AI agents I'm building, starting with a local PR reviewer",
@@ -44,17 +55,6 @@
         "message": "lab: handle folders with spaces in their names",
         "url": "https://github.com/sanath-upadhya/ai-agents/commit/c422e91fcf53a1e53258682d7b0c0753ee61267e",
         "date": "2026-12-26T13:38:57Z"
-      }
-    },
-    {
-      "name": "churn-of-ages",
-      "url": "https://github.com/sanath-upadhya/churn-of-ages",
-      "description": "A Desktop Strategy game, inspired from Samudra Manthana",
-      "language": "Java",
-      "commit": {
-        "message": "Caddy's site file moves to the server-edge repo",
-        "url": "https://github.com/sanath-upadhya/churn-of-ages/commit/3cb03e4fc2c99eb1ab436b933e4cf2c3647d07bd",
-        "date": "2026-12-24T05:42:22Z"
       }
     }
   ]
