@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+    .-''''-.
+   / o    o \
+  |    __    |               Hi, you opened the source. Nice.
+   \  \__/  /
+    '.    .'                 I'm Sanath. This is Vasuki, king of
+      |  |                   the serpents and the rope the devas
+      |  '.___________       and asuras pulled to churn the ocean.
+       '.___________  '.     He stars in Churn of Ages too.
+                    )   )
+       .___________.  .'     No framework, no build step: what you
+     .'  ____________.'      see here is what runs. All of it:
+    (  .'                    https://github.com/sanath-upadhya/personal-website
+     '.'
+                             A secret for source readers only:
+                             press ` and type vasuki.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Palace: how I built it | Sanath Upadhya</title>
+<meta name="description" content="How Sanath Upadhya built Mind Palace: a living human-brain knowledge graph with 2-hop firing cascades, Active Recall, PostgreSQL + pgvector, and a pluggable 3-mode AI indexer.">
+<link rel="canonical" href="https://sanathupadhya.com/projects/mind-palace/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanath Upadhya">
+<meta property="og:url" content="https://sanathupadhya.com/projects/mind-palace/">
+<meta property="og:title" content="Mind Palace: how I built it">
+<meta property="og:description" content="A personal Mind Palace modeled as a living human brain: 2-hop firing cascades, Active Recall, pgvector, and a pluggable precomputed / Ollama / API indexer.">
+<meta property="og:image" content="https://sanathupadhya.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanath Upadhya, software engineer in New York, with streams of data flowing across a navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SanathUpadhya">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Mind Palace",
+  "programmingLanguage": "Java",
+  "codeRepository": "https://github.com/sanath-upadhya/mind-palace",
+  "mainEntityOfPage": "https://sanathupadhya.com/projects/mind-palace/",
+  "author": {"@type": "Person", "@id": "https://sanathupadhya.com/#person", "name": "Sanath Upadhya", "url": "https://sanathupadhya.com/"}
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/footer.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/#work">Work</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap prose">
+  <a class="back" href="/#apps">&larr; Back to apps</a>
+  <h1>Mind Palace</h1>
+  <p class="lead">A personal digital Mind Palace modeled as a living human brain. Every topic, book, paper, game and film I've learned is a neuron in its cognitive region; say or type a topic like &ldquo;poker&rdquo; to watch a 2-hop synaptic wave show what fires and why.</p>
+
+  <div class="links">
+    <a class="btn solid" href="https://mind.sanathupadhya.com">Explore now</a>
+    <a class="btn ghost" href="https://github.com/sanath-upadhya/mind-palace">Source on GitHub</a>
+  </div>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Living brain Canvas UI:</strong> React, TypeScript and an anatomical HTML5 Canvas brain with 2-hop animated action-potential pulses (Origin &rarr; Hop 1 direct triggers &rarr; Hop 2 secondary echoes), hover tooltips, reduced-motion support and optional voice input.</li>
+    <li><strong>Active Recall Challenge:</strong> scenario-based memory clues answered by firing the matching neuron in the brain, with mastery, streaks and spaced-repetition scheduling.</li>
+    <li><strong>Graph &amp; vector storage:</strong> Java 21, Spring Boot and PostgreSQL with <code>pgvector</code> for 768-dim cosine nearest-neighbor lookup across brain lobes.</li>
+    <li><strong>Owner auth &amp; public view:</strong> public visitors browse published pathways read-only; mutating, capture and enrichment endpoints require an owner Bearer token.</li>
+  </ul>
+
+  <h2>AI without overloading the VPS</h2>
+  <p>Browsing the brain, firing cascades and Active Recall only read pre-computed nodes and edges, so no LLM has to run on the VPS at runtime. Enrichment sits behind a pluggable <code>AI_PROVIDER</code> switch (with independent <code>EMBEDDING_PROVIDER</code> and <code>THREADER_PROVIDER</code> overrides):</p>
+  <ul>
+    <li><strong><code>precomputed</code>:</strong> zero external calls; uses seeded or manually wired synapses.</li>
+    <li><strong><code>ollama</code>:</strong> runs batch enrichment against local Ollama on my Mac via <code>scripts/sync-ollama.sh</code>.</li>
+    <li><strong><code>api</code>:</strong> instant capture-time embedding and threading via Gemini REST or OpenAI-compatible endpoints, leaving notes safely <code>PENDING</code> if unreachable.</li>
+  </ul>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
+      <div class="cta">
+        <a class="btn write" id="contact-open" href="/contact/" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me a message</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <small><a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/about/">About</a> · <a href="/resume/">Resume</a> · <a href="/highlights/">Just the highlights</a> · <a href="/projects/texas-holdem-poker/">Hold'em</a> · <a href="/projects/churn-of-ages/">Churn of Ages</a> · <a href="/projects/cricket-predictor/">Cricket Predictor</a> · <a href="/projects/mind-palace/">Mind Palace</a> · <a href="/projects/ai-agents/">AI Agents</a> · <a href="/ai-lab/">AI lab</a> · <a href="/labs/ptp/">PTP Lab</a> · <a href="/labs/ecosystem/">Ecosystem Lab</a> · <a href="/labs/double-ratchet/">Double Ratchet Lab</a> · <a href="/built-with-ai/">Built with AI</a> · <a href="/readme/">Engineering README</a> · <a href="/post-mortems/">Post-mortems</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+
+      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 17 movie lines · 0 of 21 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
+
+      <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
+           in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
+           the page. Without the script, the button above opens /contact/ instead. -->
+      <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
+        <div class="cb-in">
+          <form class="contact" id="contact-form" action="/api/contact" method="post">
+            <div class="cb-top full">
+              <h2 id="cb-title">Send me a message</h2>
+              <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div>
+              <label for="cb-name">Name</label>
+              <input id="cb-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cb-name-err">
+              <span class="err" id="cb-name-err"></span>
+            </div>
+            <div>
+              <label for="cb-email">Email</label>
+              <input id="cb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cb-email-err">
+              <span class="err" id="cb-email-err"></span>
+            </div>
+            <div class="full">
+              <label for="cb-message">Message</label>
+              <textarea id="cb-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cb-message-err"></textarea>
+              <span class="err" id="cb-message-err"></span>
+            </div>
+            <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="cb-website">Leave this empty</label>
+              <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="elapsed" value="">
+            <div class="full cb-acts">
+              <button class="cb-send" type="submit">Send message</button>
+              <button class="cb-ghost" type="button" data-close>Cancel</button>
+            </div>
+            <p class="full formstatus" role="status" aria-live="polite"></p>
+            <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
+          </form>
+          <div class="cb-done" id="contact-done" hidden>
+            <div class="cb-tick"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="cb-done-title" tabindex="-1">Message sent</h2>
+            <p>Thanks, your message is on its way. I'll be back, by email.</p>
+            <p class="count" id="contact-count">This closes in 3 seconds</p>
+            <button class="cb-ghost" type="button" data-close>Close now</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</footer>
+
+<script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
+<script src="/contact/box.js" defer></script>
+<script src="/extras/extras.js" defer></script>
+</body>
+</html>
