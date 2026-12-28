@@ -5,16 +5,18 @@
 {
 const N = [
   // outside
-  {id:'you', g:'out', c:'outside', name:'Your browser', kind:'Visitor', d:'Opens any of the three sites over HTTPS. Everything starts here.', to:['dns','caddy']},
-  {id:'dns', g:'out', c:'outside', name:'Name lookup', kind:'DNS', d:'Turns sanathupadhya.com and the two app addresses into the server\'s address, so your browser knows where to connect. It only answers that one question: the visit itself goes straight from your browser to the server.', to:['you']},
-  {id:'github', g:'out', c:'outside', name:'GitHub', kind:'Code, tests and images', d:'Holds the code for all four repositories. GitHub Actions runs the tests on every pull request, builds each app\'s container images on release, checks this site for broken links every week and refreshes the "Lately on GitHub" strip every day.', to:['edgetimer','holdemtimer']},
+  {id:'you', g:'out', c:'outside', name:'Your browser', kind:'Visitor', d:'Opens any of the five sites over HTTPS. Everything starts here.', to:['dns','caddy']},
+  {id:'dns', g:'out', c:'outside', name:'Name lookup', kind:'DNS', d:'Turns sanathupadhya.com and the four app addresses into the server\'s address, so your browser knows where to connect. It only answers that one question: the visit itself goes straight from your browser to the server.', to:['you']},
+  {id:'github', g:'out', c:'outside', name:'GitHub', kind:'Code, tests and images', d:'Holds the code for all six repositories. GitHub Actions runs the tests on every pull request, builds app container images on release, checks this site for broken links every week and refreshes the "Lately on GitHub" strip every day.', to:['edgetimer','holdemtimer']},
   {id:'le', g:'out', c:'outside', name:"Let's Encrypt", kind:'HTTPS certificates', d:'Gives out the free certificates for HTTPS. Caddy asks for them by itself and renews each one about a month before it runs out.', to:['caddy']},
-  {id:'brevo', g:'out', c:'outside', name:'Brevo', kind:'Email', d:'Sends every email: sign-in codes for both apps, messages from this site\'s contact form and alert emails.', to:['pbackend','pbackend2','cserver','contact','grafana']},
-  {id:'offsite', g:'out', c:'outside', name:'Off-site backups', kind:'Storage', d:'Each night both apps send an encrypted copy of their databases here, so a lost server doesn\'t lose any games.', to:['pbackup','cbackup']},
+  {id:'brevo', g:'out', c:'outside', name:'Brevo', kind:'Email', d:'Sends every email: sign-in codes for both games, messages from this site\'s contact form and alert emails.', to:['pbackend','pbackend2','cserver','contact','grafana']},
+  {id:'offsite', g:'out', c:'outside', name:'Off-site backups', kind:'Storage', d:'Each night the game apps send an encrypted copy of their databases here, so a lost server doesn\'t lose any games.', to:['pbackup','cbackup']},
   {id:'phone', g:'out', c:'outside', name:'My phone', kind:'Alerts', d:'Alerts arrive by email, and the urgent ones also as a Telegram message. Telegram stays quiet overnight.', to:['grafana']},
   {id:'nws', g:'out', c:'outside', name:'National Weather Service', kind:'Weather', d:'The US government\'s free weather service. The latest reading from Central Park, or from a New York airport when that one is blank, decides what the sky over my home page\'s skyline looks like.', to:['weather']},
+  {id:'ollama', g:'out', c:'outside', name:'Mac Ollama', kind:'Local LLM · off-server', d:'Runs embedding and chat models on my own Mac instead of on the server. When I want to enrich pending Mind Palace notes, a sync script connects it on demand to compute embeddings and suggest cross-domain synapses.', to:['mbackend']},
+  {id:'aiapi', g:'out', c:'outside', name:'LLM API', kind:'Optional · off-server', d:'An optional external AI service used only when Mind Palace is switched to instant API mode. It embeds newly captured notes and suggests cross-domain synapses right away, leaving notes pending if unreachable.', to:['mbackend']},
   // edge
-  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', badge:'Rate limited', d:'The only thing that answers on the internet. It handles HTTPS for all three addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em or Churn of Ages. It also adds the browser security headers and answers the status page\'s up or down checks. And it caps how fast any one visitor can send requests, turning a flood away before it reaches the apps, with the tightest cap on requests that email a sign-in code. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb','weather','uptime']},
+  {id:'caddy', g:'edge', name:'Caddy', kind:'Web server · container', badge:'Rate limited', d:'The only thing that answers on the internet. It handles HTTPS for all five addresses and sends each visitor to the right place: this site\'s files, the contact form, Hold\'em, Churn of Ages, Cricket Predictor or Mind Palace. It also adds the browser security headers and answers the status page\'s up or down checks. And it caps how fast any one visitor can send requests, turning a flood away before it reaches the apps, with stricter caps on sign-in emails and CPU-heavy cricket simulations. It lives in its own repository, server-edge.', to:['you','le','site','contact','pweb','cweb','crweb','mweb','weather','uptime']},
   // site
   {id:'site', g:'site', t:0, c:'host', name:'Site files', kind:'Plain files on the server', d:'This site is hand-written HTML, CSS and a little JavaScript with no build step. Caddy serves the files straight from a copy of the personal-website repository.', to:['caddy','edgetimer']},
   {id:'contact', g:'site', t:1, name:'Contact sender', kind:'Java · container', d:'Takes a message from the contact form, checks it and emails it to me through Brevo. It keeps nothing: no database, a read-only file system and no saved messages.', to:['caddy','brevo']},
@@ -33,8 +35,15 @@ const N = [
   {id:'cmongo', g:'churn', t:2, name:'MongoDB', kind:'Database · container', d:'The game itself: base camps, troops, raids and the churn meter.', to:['cserver','cbackup']},
   {id:'cpg', g:'churn', t:2, name:'PostgreSQL', kind:'Database · container', d:'Accounts and sign-in, using the same sign-in library I built for Hold\'em.', to:['cserver','cbackup']},
   {id:'cbackup', g:'churn', t:3, name:'Backup', kind:'Nightly · container', d:'Dumps both databases every night, encrypts them and copies them off the server.', to:['cmongo','cpg','offsite']},
+  // cricket
+  {id:'crweb', g:'cricket', t:0, name:'Cricket app', kind:'FastAPI + React · container', d:'Serves the built React UI (Live, Matchup Lab, Match Simulator, What-If and Model Report) and FastAPI prediction routes from one container. CPU-bound simulations are serialized inside the app and get their own stricter rate limit at Caddy.', to:['caddy','crmodel']},
+  {id:'crmodel', g:'cricket', t:1, c:'host', name:'T20 model bundle', kind:'Pre-built files', d:'Pooled men\'s T20 LightGBM and neural models with player and competition embeddings, exact DP chase win probability, live particle filtering and the what-if index. Loaded directly into memory with no database.', to:['crweb']},
+  // mind palace
+  {id:'mweb', g:'mind', t:0, name:'Web front', kind:'nginx · container', d:'Serves the React and HTML5 Canvas brain UI and forwards API requests to the Mind Palace backend.', to:['caddy','mbackend']},
+  {id:'mbackend', g:'mind', t:1, name:'Mind Palace API', kind:'Spring Boot (Java) · container', d:'Computes 2-hop synaptic firing cascades, runs Active Recall challenges, enforces owner-only writes alongside a public read-only view, and dispatches enrichment to the selected AI mode (precomputed, Mac Ollama or external LLM API).', to:['mweb','mpg','ollama','aiapi']},
+  {id:'mpg', g:'mind', t:2, name:'PostgreSQL + pgvector', kind:'Database · container', d:'Stores neurons, weighted synapses, Active Recall prompts, attempt history and vector embeddings for cross-domain nearest-neighbor search across brain lobes.', to:['mbackend']},
   // watch
-  {id:'alloy', g:'watch', name:'Alloy', kind:'Collector · container', d:'Reads the output of every container on the server, including Churn of Ages and Caddy, and collects memory, CPU and disk use. It also visits both apps over HTTPS on a schedule, the way a player would.', to:['loki','vm','pgexp','caddy']},
+  {id:'alloy', g:'watch', name:'Alloy', kind:'Collector · container', d:'Reads the output of every container on the server, including Churn of Ages, Cricket Predictor, Mind Palace and Caddy, and collects memory, CPU and disk use. It also visits the monitored apps over HTTPS on a schedule, the way a player would.', to:['loki','vm','pgexp','caddy']},
   {id:'loki', g:'watch', name:'Loki', kind:'Log store · container', d:'Keeps the logs from every container, searchable in Grafana.', to:['alloy','grafana']},
   {id:'vm', g:'watch', name:'VictoriaMetrics', kind:'Metrics store · container', d:'Keeps 30 days of numbers: memory, response times, errors and more.', to:['alloy','grafana','uptime']},
   {id:'pgexp', g:'watch', name:'Database metrics', kind:'postgres-exporter · container', d:'Reads Hold\'em\'s database health (connections, size, locks) with a read-only login.', to:['pdb','alloy']},
@@ -46,7 +55,7 @@ const N = [
   {id:'weather', g:'host', c:'host', name:'Weather check', kind:'Timer, every 15 minutes', d:'Asks the National Weather Service what New York\'s sky is doing and saves the answer in a small file, which Caddy serves to the home page. The server does the asking, so your browser never contacts the weather service.', to:['nws','caddy']},
   {id:'uptime', g:'host', c:'host', name:'Uptime count', kind:'Timer, every hour', d:'Counts how many of the regular checks each app passed and adds them to the 90 days of bars on the status page. VictoriaMetrics forgets after 30 days, so this keeps its own daily counts.', to:['vm','caddy']},
 ];
-const tiers = {site:[1,1], poker:[1,2,2,2,1], churn:[1,1,2,1]};
+const tiers = {site:[1,1], poker:[1,2,2,2,1], churn:[1,1,2,1], cricket:[1,1], mind:[1,1,1]};
 const TOURS = {
   visit:{name:'Open this site', s:[
     ['you','You type sanathupadhya.com and press Enter.'],
@@ -71,6 +80,20 @@ const TOURS = {
     ['cweb','Hands the raid to the game server.'],
     ['cserver','Plays the raid out under the game\'s rules and pushes each moment to your screen over the live connection.'],
     ['cmongo','Saves what you won and where the churn meter stands.'],
+  ]},
+  cricket:{name:'Run a cricket what-if', s:[
+    ['you','You pick a match state and fork a counterfactual delivery.'],
+    ['caddy','Checks the stricter simulation rate limit and forwards the request to Cricket Predictor.'],
+    ['crweb','Runs the simulation serialized inside the FastAPI app and sends back the win-probability curves.'],
+    ['crmodel','Supplies the pooled men\'s T20 probabilities, exact DP chase table and what-if index from memory.'],
+  ]},
+  mind:{name:'Fire a Mind Palace wave', s:[
+    ['you','You type or say "poker" in the brain view.'],
+    ['caddy','Takes the HTTPS connection and passes it to Mind Palace.'],
+    ['mweb','Serves the HTML5 Canvas brain and forwards the API call.'],
+    ['mbackend','Computes the 2-hop firing cascade and explains each connected synapse.'],
+    ['mpg','Stores neurons, weighted synapses, recall streaks and vector embeddings.'],
+    ['ollama','When new notes are waiting, Mac Ollama connects on demand to embed them and propose cross-domain links without loading down the server.', 'mbackend'],
   ]},
   contact:{name:'Send me a message', s:[
     ['you','You fill in the contact box and press Send.'],

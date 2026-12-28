@@ -68,11 +68,11 @@
       <div class="lab">Server map</div>
       <div>
         <h1>Server map</h1>
-        <p class="lede">One rented server runs this site and both of my apps. Every app runs in Docker containers behind a single web server, and this map shows each one. Tap any box to see what it does and what it talks to.</p>
+        <p class="lede">One rented server runs this site and all four of my apps. Every app runs in Docker containers behind a single web server, and this map shows each one. Tap any box to see what it does and what it talks to.</p>
         <dl class="facts">
           <div><dt>Server</dt><dd>1</dd></div>
-          <div><dt>Sites on it</dt><dd>3</dd></div>
-          <div><dt>Containers</dt><dd>21</dd></div>
+          <div><dt>Sites on it</dt><dd>5</dd></div>
+          <div><dt>Containers</dt><dd>25</dd></div>
           <div><dt>Site goes live</dt><dd>~1 min after a merge</dd></div>
         </dl>
       </div>
@@ -86,6 +86,8 @@
         <button class="btn ghost" type="button" data-tour="visit" aria-pressed="false">Open this site</button>
         <button class="btn ghost" type="button" data-tour="poker" aria-pressed="false">Play a hand of poker</button>
         <button class="btn ghost" type="button" data-tour="raid" aria-pressed="false">Raid the asura camp</button>
+        <button class="btn ghost" type="button" data-tour="cricket" aria-pressed="false">Run a cricket what-if</button>
+        <button class="btn ghost" type="button" data-tour="mind" aria-pressed="false">Fire a Mind Palace wave</button>
         <button class="btn ghost" type="button" data-tour="contact" aria-pressed="false">Send me a message</button>
         <button class="btn ghost" type="button" data-tour="merge" aria-pressed="false">Merge a change to this site</button>
         <button class="btn ghost" type="button" data-tour="alert" aria-pressed="false">An app goes down</button>
@@ -126,6 +128,19 @@
           </div>
         </div>
 
+        <div class="grid2eq">
+          <div class="band">
+            <h3>Cricket Predictor</h3>
+            <p class="sub">cricket.sanathupadhya.com · 1 container</p>
+            <div id="g-cricket"></div>
+          </div>
+          <div class="band">
+            <h3>Mind Palace</h3>
+            <p class="sub">mind.sanathupadhya.com · 3 containers</p>
+            <div id="g-mind"></div>
+          </div>
+        </div>
+
         <div class="grid2">
           <div class="band">
             <h3>Logs, metrics and alerts</h3>
@@ -156,6 +171,7 @@
         <ul class="flow">
           <li><b>This site and Caddy</b><span>I merge a pull request. Within about a minute a timer on the server sees the new commit on GitHub, pulls it and, for Caddy, checks the new settings before reloading. A setting Caddy can't load never goes live.</span></li>
           <li><b>Hold'em and Churn of Ages</b><span>I publish a release on GitHub. GitHub Actions builds the container images, and the server swaps them in. For Hold'em I press Deploy in its admin page, and a timer on the server picks up the request.</span></li>
+          <li><b>Cricket Predictor and Mind Palace</b><span>Both run as their own Compose stacks behind Caddy, built and deployed from GitHub with their own health checks and rate limits.</span></li>
           <li><b>Every pull request</b><span>Tests and checks run on GitHub before I can merge: the apps' test suites, Caddy's settings and broken links on this site.</span></li>
         </ul>
       </div>
@@ -183,6 +199,8 @@
           <a class="btn ghost" href="https://github.com/sanath-upadhya/server-edge">server-edge</a>
           <a class="btn ghost" href="https://github.com/sanath-upadhya/texas-hold-em-poker">Texas Hold'em Poker</a>
           <a class="btn ghost" href="https://github.com/sanath-upadhya/churn-of-ages">Churn of Ages</a>
+          <a class="btn ghost" href="https://github.com/sanath-upadhya/cricket-predictor">Cricket Predictor</a>
+          <a class="btn ghost" href="https://github.com/sanath-upadhya/mind-palace">Mind Palace</a>
         </div>
       </div>
     </div>
