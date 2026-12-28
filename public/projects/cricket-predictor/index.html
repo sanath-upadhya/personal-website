@@ -52,7 +52,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/decision-log.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/xray/xray.css">
 </head>
 <body>
 
@@ -69,28 +71,168 @@
   </div>
 </header>
 
-<main class="wrap prose">
-  <a class="back" href="/#apps">&larr; Back to apps</a>
-  <h1>Cricket Predictor</h1>
-  <p class="lead">Probabilistic men's T20 cricket prediction: next-ball outcome distributions, exact dynamic-programming chase win probability, Monte Carlo match simulation, and what-if counterfactuals.</p>
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">Project</div>
+      <div>
+        <a class="crumb" href="/#apps">&larr; All apps</a>
+        <h1>Cricket Predictor <span class="pill">Live</span></h1>
+        <p class="lede">Probabilistic men's T20 cricket prediction: next-ball outcome distributions, exact dynamic-programming chase win probability, Monte Carlo match simulation and what-if counterfactuals.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://cricket.sanathupadhya.com">Open app</a>
+          <a class="btn ghost" href="https://github.com/sanath-upadhya/cricket-predictor">Source on GitHub</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Competitions</dt><dd>18 men's T20 leagues &amp; T20Is</dd></div>
+          <div><dt>Completed milestones</dt><dd>11 (data through what-if)</dd></div>
+          <div><dt>Languages</dt><dd>Python, TypeScript</dd></div>
+          <div><dt>Runs on</dt><dd>One VPS, Docker Compose</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-  <div class="links">
-    <a class="btn solid" href="https://cricket.sanathupadhya.com">Open app</a>
-    <a class="btn ghost" href="https://github.com/sanath-upadhya/cricket-predictor">Source on GitHub</a>
-  </div>
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">What it is</div>
+      <div class="body">
+        <h2>Probabilities on every ball, not black-box guesses</h2>
+        <p>Cricket Predictor starts from <b>Cricsheet ball-by-ball archives</b> and builds point-in-time batter, bowler and venue tables using stable registry IDs. Every delivery produces a full outcome distribution—dot, 1, 2, 3, 4, 6, wicket and extras—rather than a single predicted score.</p>
+        <p>On top of that core distribution sit five views in the web app: <b>Live</b> (with particle filtering over latent match conditions), <b>Matchup Lab</b>, <b>Match Simulator</b> (Monte Carlo replays), <b>What-If</b> (counterfactual tactical forks using common random numbers) and <b>Model Report</b>.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>What it models</h2>
-  <p>V1 focused on the IPL using Cricsheet ball-by-ball deliveries (1,243 matches, 295,732 delivery attempts, 816 canonical players and 36 canonical venues). Later milestones pool men's T20 cricket across 18 Cricsheet competitions—the IPL, 16 other men's leagues and men's T20 internationals—into one model with a competition embedding.</p>
-  <ul>
-    <li><strong>Point-in-time features:</strong> batter and bowler form features computed strictly without leaking future matches.</li>
-    <li><strong>Model ladder:</strong> phase-only baselines, logistic regression, LightGBM, and a neural network with player embeddings.</li>
-    <li><strong>Exact DP chase win probability:</strong> dynamic programming over remaining runs, balls and wickets for exact chase probabilities.</li>
-    <li><strong>Live particle filtering:</strong> tracks latent match conditions ball by ball in live mode.</li>
-    <li><strong>What-if counterfactuals:</strong> common-random-numbers match simulation to compare tactical changes fairly.</li>
-  </ul>
+  <section class="sec sky">
+    <div class="wrap row">
+      <div class="lab">How it fits together</div>
+      <div>
+        <h2>From ball-by-ball archives to live what-if curves</h2>
+        <div class="diagram" tabindex="0">
+          <svg viewBox="0 0 720 300" role="img" aria-label="Cricsheet ball-by-ball data feeds point-in-time features and the pooled T20 model ladder, producing next-ball distributions that power exact DP win probability, Monte Carlo simulation, live particle filtering and what-if counterfactuals.">
+            <g fill="none" stroke="#8fd3ff" stroke-width="2">
+              <path d="M170 50 C 220 50, 220 120, 270 120"/>
+              <path d="M170 120 H270"/>
+              <path d="M170 190 C 220 190, 220 120, 270 120"/>
+              <path d="M450 120 C 500 120, 500 78, 550 78"/>
+              <path d="M450 120 C 500 120, 500 162, 550 162"/>
+            </g>
+            <g fill="none" stroke="#8fd3ff" stroke-width="1.5">
+              <rect x="10" y="26" width="160" height="48" rx="10"/>
+              <rect x="10" y="96" width="160" height="48" rx="10"/>
+              <rect x="10" y="166" width="160" height="48" rx="10"/>
+            </g>
+            <text x="90" y="55" text-anchor="middle">Cricsheet data</text>
+            <text x="90" y="125" text-anchor="middle">Point-in-time state</text>
+            <text x="90" y="195" text-anchor="middle">Comp. embedding</text>
+            <rect x="270" y="76" width="180" height="88" rx="44" fill="#ff5c8a"/>
+            <text class="dk" x="360" y="116" text-anchor="middle">Pooled T20 model</text>
+            <text class="dk" x="360" y="136" text-anchor="middle" style="font-weight:400;font-size:12px">LightGBM + neural net</text>
+            <rect x="550" y="54" width="160" height="48" rx="10" fill="#ffffff"/>
+            <text class="dk" x="630" y="83" text-anchor="middle">Next-ball dist.</text>
+            <rect x="550" y="138" width="160" height="48" rx="10" fill="#ffffff"/>
+            <text class="dk" x="630" y="167" text-anchor="middle">Win probability</text>
+            <line x1="10" y1="244" x2="710" y2="244" stroke="#1f4366" stroke-width="2"/>
+            <text class="sm" x="10" y="272">Used for:</text>
+            <text class="sm" x="96" y="272">exact DP chases</text>
+            <text class="sm" x="236" y="272">Monte Carlo replays</text>
+            <text class="sm" x="404" y="272">live particle filter</text>
+            <text class="sm" x="556" y="272">what-if forks</text>
+          </svg>
+        </div>
+        <p class="cap">One versioned model bundle (v4) drives every view in the FastAPI backend so live mode, matchup comparisons and counterfactual simulations always agree on the underlying ball-by-ball probabilities.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>The web app</h2>
-  <p>A FastAPI and React app serving the pooled men's T20 ensemble from a locally built bundle, with five views: <strong>Live</strong>, <strong>Matchup Lab</strong>, <strong>Match Simulator</strong>, <strong>What-If</strong> and <strong>Model Report</strong>.</p>
+  <section class="sec">
+    <div class="wrap row">
+      <div class="lab">The hard parts</div>
+      <div>
+        <h2>What took the most thought</h2>
+        <ol class="parts">
+          <li><div>
+            <h3>Canonical players, venues and leak-free features</h3>
+            <p>Display names shift across seasons and five IPL grounds carry historical name variants. Mapping every row by <b>stable Cricsheet registry ID</b> turns 295,732 IPL deliveries into 816 canonical players and 36 canonical venues before pooling across 18 men's T20 competitions.</p>
+            <p>All player form features are computed strictly point-in-time so a 2025 validation delivery never sees future matches, while keeping the 2026 season sealed for the final test.</p>
+          </div></li>
+          <li><div>
+            <h3>A disciplined model ladder and honest gates</h3>
+            <p>Each model had to beat the simpler rung below it on held-out log loss: phase-only baseline, logistic regression, LightGBM and a neural network with player and competition embeddings. Weather and tracking ablations failed their gates, so both stay <b>off by default</b>.</p>
+          </div></li>
+          <li><div>
+            <h3>Exact DP chase win probability</h3>
+            <p>For second-innings chases, Monte Carlo variance can jitter closely matched games. Dynamic programming over remaining runs, balls and wickets computes <b>exact chase win probabilities</b> cleanly and fast enough for interactive scrubbing.</p>
+          </div></li>
+          <li><div>
+            <h3>Live particle filtering</h3>
+            <p>Static pre-match priors miss a pitch playing slow or a team clearly ahead of par. A lightweight particle filter updates latent match conditions ball by ball in live mode, enabled by default after narrowly passing its validation gate.</p>
+          </div></li>
+          <li><div>
+            <h3>Fair what-if counterfactuals</h3>
+            <p>Comparing &ldquo;what if a wicket falls here?&rdquo; or &ldquo;what if the death bowler changes?&rdquo; with independent random draws mixes signal with simulation noise. Using <b>common random numbers</b> ensures both branches share the same underlying luck, isolating the tactical delta.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep dl-log" id="decision-log" aria-labelledby="decision-log-title">
+    <div class="wrap row">
+      <div class="lab">Decision log</div>
+      <div class="body">
+        <h2 id="decision-log-title">Why this choice?</h2>
+        <p>These comparisons explain the current modeling and serving architecture.</p>
+        <details class="dl-record">
+          <summary>Pool 18 men's T20 competitions with an embedding</summary>
+          <dl>
+            <div><dt>Context</dt><dd>IPL-only data leaves rare matchups and new signings thin.</dd></div>
+            <div><dt>Decision</dt><dd>Pool IPL, 16 other men's leagues and men's T20Is into one model with a competition embedding.</dd></div>
+            <div><dt>Alternative</dt><dd>Train separate isolated models per league.</dd></div>
+            <div><dt>Trade-off</dt><dd>More data tightens player estimates, while the embedding preserves league scoring profiles.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/cricket-predictor/blob/main/reports/milestone-8-pooled-t20.md">Read the report<span class="sr"> for pooled T20</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>Common random numbers for what-if comparisons</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Two independent Monte Carlo runs hide small tactical effects inside sampling noise.</dd></div>
+            <div><dt>Decision</dt><dd>Seed both the baseline and counterfactual branches with identical random streams.</dd></div>
+            <div><dt>Alternative</dt><dd>Simply run 10x more independent simulations.</dd></div>
+            <div><dt>Trade-off</dt><dd>Much lower variance on deltas at the same compute budget, with slightly more bookkeeping in the simulator.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/cricket-predictor/blob/main/reports/milestone-11-what-if.md">Read the report<span class="sr"> for what-if counterfactuals</span></a></p>
+        </details>
+        <details class="dl-record">
+          <summary>Keep weather and tracking off by default</summary>
+          <dl>
+            <div><dt>Context</dt><dd>Extra features add complexity and failure modes in production.</dd></div>
+            <div><dt>Decision</dt><dd>Gate every enrichment behind held-out validation; keep weather and tracking disabled since neither cleared its gate.</dd></div>
+            <div><dt>Alternative</dt><dd>Ship all scraped enrichments unconditionally.</dd></div>
+            <div><dt>Trade-off</dt><dd>Simpler, more reproducible model bundles without unverified complexity.</dd></div>
+          </dl>
+          <p><a href="https://github.com/sanath-upadhya/cricket-predictor/blob/main/reports/milestone-6-weather-tracking.md">Read the report<span class="sr"> for weather and tracking ablations</span></a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep">
+    <div class="wrap row">
+      <div class="lab">The stack</div>
+      <div>
+        <div class="stack">
+          <div><b>Data &amp; features</b><span>Cricsheet ball-by-ball archives, canonical ID tables, point-in-time feature pipeline</span></div>
+          <div><b>Models</b><span>LightGBM, PyTorch neural network with player &amp; competition embeddings, versioned v4 bundle</span></div>
+          <div><b>Inference &amp; math</b><span>Exact DP chase win probability, Monte Carlo simulator, live particle filter, common-random-numbers what-if</span></div>
+          <div><b>Backend</b><span>Python, FastAPI serving the local bundle</span></div>
+          <div><b>Front end</b><span>React, TypeScript (Live, Matchup Lab, Match Simulator, What-If, Model Report)</span></div>
+          <div><b>Operations</b><span>Docker Compose behind Caddy on 127.0.0.1:3400, GitHub Actions</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="contact">
@@ -165,5 +307,7 @@
 <script src="/terminal.js" defer></script>
 <script src="/contact/box.js" defer></script>
 <script src="/extras/extras.js" defer></script>
+<script src="/xray/pages.js" defer></script>
+<script src="/xray/xray.js" defer></script>
 </body>
 </html>
