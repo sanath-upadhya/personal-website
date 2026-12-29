@@ -39,6 +39,8 @@ system) and `visual-baseline/README.md` (how to compare screenshots) before you 
   line of site links (the `<small>`) in `public/index.html`, paste that footer into every page,
   and paste the same `<small>` line into the `/status/` footer, which keeps its own buttons but
   lists the same site links. `design/check-footers.py` fails if the status page's line differs.
+  The one exception is the private App controls page (`/controls/`), which stays out of the
+  footer's links, the sitemap, the jump menu and the terminal; it still has the shared footer.
 - **Headers are the same on every page except `/status/`.** Every page uses the same
   `<header class="top">`: the name linking home, then Apps, Work, Experience, About, Contact
   (copy it from `public/about/index.html`). Only `aria-current="page"` changes, on the link to the

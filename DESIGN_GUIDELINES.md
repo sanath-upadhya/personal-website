@@ -36,6 +36,7 @@ Screenshots of every page and the main interactive states are in [`visual-baseli
 | Server map | `public/server-map/index.html` | `project.css`, `how.css`, `/footer.css` |
 | Status | `public/status/index.html` | `project.css`, `drill.css`, `status.css`, `history.css` (own footer, no `/footer.css`) |
 | Accessibility | `public/accessibility/index.html` | `project.css`, `/footer.css` |
+| App controls (private, not in the footer) | `public/controls/index.html` | `project.css`, `/footer.css`, `controls.css` |
 | Project write-ups | `public/projects/{texas-holdem-poker,churn-of-ages,ai-agents}/index.html` | `project.css`, `/footer.css` |
 | Contact (no-JS form) | `public/contact/index.html` (+ `sent/`, `not-sent/`) | `project.css`, `contact.css`, `/footer.css` |
 | Credits (hidden extra) | `public/credits/index.html` | `project.css`, `/footer.css`, `/extras/extras.css` |
@@ -88,7 +89,7 @@ Other fixed colours that appear in the source (use them only for the same purpos
 | `#ffe3eb` | hover of the white "Send me a message" button |
 | `#ff8fae` | form error text in the contact box |
 | `#ffd27a` | lit windows in the skyline, the hello greeting words |
-| `#ffc857` | amber: "some checks failed" bars on `/status/`, calendar greeting titles, summer accent, game highlights |
+| `#ffc857` | amber: "some checks failed" bars on `/status/`, the Offline pill of a switched-off app (app cards, `/status/`, `/controls/`), calendar greeting titles, summer accent, game highlights |
 | `#3fae6a` | green in the fire drill, status and calendar effects |
 | `#04111f` | terminal window background |
 | `#ffb3c7` / `#7ee2a8` | terminal error / "up" text |
