@@ -5,7 +5,7 @@
   const checked = document.getElementById('checked');
   const summary = document.getElementById('summary');
   const announce = document.getElementById('announce');
-  const words = {checking: 'Checking…', up: 'Up', down: 'Down', unknown: "Couldn't check"};
+  const words = {checking: 'Checking…', up: 'Up', down: 'Down', off: 'Switched off', unknown: "Couldn't check"};
   let busy = false, timer = null;
 
   const show = (row, state) => {
@@ -14,9 +14,15 @@
   };
 
   const sentence = states => {
-    const down = rows.filter((r, i) => states[i] === 'down').map(r => r.querySelector('a').textContent);
+    const named = state => rows.filter((r, i) => states[i] === state).map(r => r.querySelector('a').textContent);
+    const down = named('down');
+    // Switched off on purpose with App controls: said plainly, and never as a problem.
+    const off = named('off');
+    const offLine = off.length ? ` ${off.join(' and ')} ${off.length > 1 ? 'are' : 'is'} switched off for now.` : '';
     const unknown = states.filter(s => s === 'unknown').length;
-    if (down.length) return `${down.join(' and ')} ${down.length > 1 ? 'are' : 'is'} down.`;
+    if (down.length) return `${down.join(' and ')} ${down.length > 1 ? 'are' : 'is'} down.${offLine}`;
+    if (off.length && off.length + unknown === rows.length) return offLine.trim();
+    if (off.length) return `Everything else is up.${offLine}`;
     if (unknown === rows.length) return "Couldn't check just now. Your connection may be offline. What we've got here is a failure to communicate.";
     if (unknown) return `Everything that answered is up, and ${unknown} couldn't be checked.`;
     return 'Everything is up. Houston, we have no problems.';
@@ -27,6 +33,7 @@
     busy = true;
     button.setAttribute('aria-disabled', 'true');
     rows.forEach(r => { if (!r.dataset.state || r.dataset.state === 'unknown') show(r, 'checking'); });
+    siteStatus.refresh();
     Promise.all(rows.map(r =>
       (r.dataset.check === 'self' ? siteStatus.self() : siteStatus.app(r.dataset.check))
         .then(s => { const state = s || 'unknown'; show(r, state); return state; })

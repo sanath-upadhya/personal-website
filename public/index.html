@@ -212,6 +212,12 @@ nav a:hover{color:var(--ink);background:var(--line)}
 .pill[data-state=checking] .dot{opacity:.35}
 .pill.down{background:none;border-color:var(--soft);color:var(--soft)}
 .pill.down .dot{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+/* switched off on purpose with App controls (/controls/): amber, a hollow dot, and a line under
+   the description; the main button is dimmed, since the app isn't there to open */
+.pill.off{background:#ffc857;border-color:#ffc857;color:var(--deep)}
+.pill.off .dot{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.app .offnote{color:var(--ink);font-size:15px;border-left:3px solid #ffc857;padding-left:10px}
+.app .btn.solid.dim{opacity:.45;cursor:not-allowed}
 @media(prefers-reduced-motion:no-preference){.pill[data-state=up] .dot{animation:beat 2.4s ease-in-out infinite}}
 @keyframes beat{50%{box-shadow:0 0 0 4px rgba(7,26,46,.25)}}
 .pill.later{border:1.5px solid var(--soft);color:var(--soft)}
@@ -547,7 +553,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
               </video>
               <button class="clipbtn" type="button" hidden>Play</button>
             </div>
-            <div class="head"><h3>Cricket Predictor</h3><span class="pill live" data-state="up"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
+            <div class="head"><h3>Cricket Predictor</h3><span class="pill live" data-status="/status/cricket"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
             <p>Probabilistic men's T20 cricket prediction: next-ball outcome distributions, exact dynamic-programming chase win probability, Monte Carlo match simulation and what-if counterfactuals.</p>
             <ul>
               <li>18 men's T20 competitions, including the IPL</li>
@@ -569,7 +575,7 @@ nav a:hover{color:var(--ink);background:var(--line)}
               </video>
               <button class="clipbtn" type="button" hidden>Play</button>
             </div>
-            <div class="head"><h3>Mind Palace</h3><span class="pill live" data-state="up"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
+            <div class="head"><h3>Mind Palace</h3><span class="pill live" data-status="/status/mind"><i class="dot" aria-hidden="true"></i><span class="sr">Status: </span><span class="word">Live</span></span></div>
             <p>A personal Mind Palace modeled as a living human brain. Every book, paper, game and film I've learned is a neuron in its cognitive region; say or type a topic like &ldquo;poker&rdquo; to watch a 2-hop synaptic cascade light up how the ideas connect.</p>
             <ul>
               <li>Spring Boot, pgvector, React and Canvas brain UI</li>
@@ -1006,15 +1012,29 @@ nav a:hover{color:var(--ink);background:var(--line)}
   });
   document.querySelector('.shint').hidden = false;
 
-  // Live or Down on the app cards, from the shared checker in /status/check.js (also used by the
-  // /status/ page). No clear answer within 8 seconds leaves the card as it was before the check.
+  // Live, Down or Offline on the app cards, from the shared checker in /status/check.js (also used
+  // by the /status/ page). Offline means I switched the app off on purpose with App controls: the
+  // card says so in a line and dims its main button. No clear answer within 8 seconds leaves the
+  // card as it was before the check.
   document.querySelectorAll('.pill[data-status]').forEach(pill => {
     pill.dataset.state = 'checking';
     siteStatus.app(pill.dataset.status).then(state => {
       if (!state) { delete pill.dataset.state; return; }
       pill.dataset.state = state;
       pill.classList.toggle('down', state === 'down');
-      pill.querySelector('.word').textContent = state === 'up' ? 'Live' : 'Down';
+      pill.classList.toggle('off', state === 'off');
+      pill.querySelector('.word').textContent = state === 'up' ? 'Live' : state === 'off' ? 'Offline' : 'Down';
+      if (state !== 'off') return;
+      const card = pill.closest('.app');
+      const note = document.createElement('p');
+      note.className = 'offnote';
+      note.textContent = 'Switched off for now to save memory on the server. The write-up and the code are still here.';
+      card.querySelector('.links').before(note);
+      const open = card.querySelector('.links .btn.solid');
+      open.removeAttribute('href');
+      open.classList.add('dim');
+      open.setAttribute('aria-disabled', 'true');
+      open.setAttribute('role', 'link');
     });
   });
 

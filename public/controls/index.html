@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!--
+    .-''''-.
+   / o    o \
+  |    __    |               Hi, you opened the source. Nice.
+   \  \__/  /
+    '.    .'                 I'm Sanath. This is Vasuki, king of
+      |  |                   the serpents and the rope the devas
+      |  '.___________       and asuras pulled to churn the ocean.
+       '.___________  '.     He stars in Churn of Ages too.
+                    )   )
+       .___________.  .'     No framework, no build step: what you
+     .'  ____________.'      see here is what runs. All of it:
+    (  .'                    https://github.com/sanath-upadhya/personal-website
+     '.'
+                             A secret for source readers only:
+                             press ` and type vasuki.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App controls | Sanath Upadhya</title>
+<!-- Private: the owner's switch for the apps. Kept out of search, the sitemap, the footer and the
+     jump menu. Without the owner's token it can't do anything. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Switch the apps on Sanath Upadhya's server on and off. Only Sanath can use this page.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/project.css">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/controls/controls.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Sanath Upadhya</a>
+    <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/#work">Work</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap row">
+      <div class="lab">App controls</div>
+      <div>
+        <h1>App controls</h1>
+        <p class="lede">Switch the apps on my server on and off. Only I can use this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep" id="ac-out">
+    <div class="wrap row">
+      <div class="lab">Sign in</div>
+      <div>
+        <h2>Owner sign in</h2>
+        <noscript><p class="ac-note">This page needs JavaScript.</p></noscript>
+        <form class="ac-sign" id="ac-sign" action="#" method="post">
+          <input type="text" name="username" value="App controls" autocomplete="username" hidden>
+          <label for="ac-token">Owner token</label>
+          <div class="ac-line">
+            <input id="ac-token" name="token" type="password" autocomplete="current-password" spellcheck="false" required aria-describedby="ac-token-note ac-token-err">
+            <button class="btn solid" type="submit" id="ac-sign-go">Sign in</button>
+          </div>
+          <p class="ac-err" id="ac-token-err" role="alert" hidden></p>
+          <p class="ac-note" id="ac-token-note">The token stays in this tab only. Closing the tab or pressing Sign out forgets it.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep" id="ac-in" hidden>
+    <div class="wrap row">
+      <div class="lab">Apps</div>
+      <div>
+        <div class="ac-top">
+          <h2 id="ac-apps-h" tabindex="-1">Your apps</h2>
+          <button class="btn ghost ac-signout" type="button" id="ac-signout">Sign out</button>
+        </div>
+        <p class="ac-err" id="ac-reach" role="alert" hidden>I can't reach the switch on the server right now, so these may be out of date. Trying again every 30 seconds.</p>
+
+        <div class="ac-mem" id="ac-mem" hidden>
+          <div class="ac-mem-head"><b>Server memory in use</b><span><strong id="ac-mem-used"></strong> of <span id="ac-mem-total"></span> GiB</span></div>
+          <div class="ac-bar" id="ac-bar" aria-hidden="true"></div>
+          <p class="ac-sample">Grey is everything else: this website, the databases and the monitoring.</p>
+        </div>
+
+        <ul class="ac-apps" id="ac-apps" aria-labelledby="ac-apps-h"></ul>
+
+        <div class="ac-log">
+          <h3>Recent changes</h3>
+          <ol id="ac-log"></ol>
+          <p class="ac-note" id="ac-log-none" hidden>No switches yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="ac-ask" id="ac-ask" aria-labelledby="ac-ask-t" aria-describedby="ac-ask-d">
+    <h2 id="ac-ask-t">Switch off <span data-n></span>?</h2>
+    <p id="ac-ask-d">Anyone using it right now gets disconnected, and its card on the home page shows Offline. Its data stays as it is, and switching it on again brings it back.</p>
+    <div class="ac-ask-b">
+      <button class="btn solid" type="button" data-yes>Switch off</button>
+      <button class="btn ghost" type="button" data-no>Cancel</button>
+    </div>
+  </dialog>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div class="lab">Contact</div>
+    <div>
+      <h2>Say hello</h2>
+      <p class="hello">Have a role, a project or a question in mind? Send me a message and I'll reply by email.</p>
+      <div class="cta">
+        <a class="btn write" id="contact-open" href="/contact/" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me a message</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanath-upadhya">LinkedIn</a>
+        <a class="btn" href="https://github.com/sanath-upadhya">GitHub</a>
+        <a class="btn" href="https://x.com/SanathUpadhya">X</a>
+        <a class="btn" href="/sanath-upadhya-resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <small><a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/about/">About</a> · <a href="/resume/">Resume</a> · <a href="/highlights/">Just the highlights</a> · <a href="/projects/texas-holdem-poker/">Hold'em</a> · <a href="/projects/churn-of-ages/">Churn of Ages</a> · <a href="/projects/cricket-predictor/">Cricket Predictor</a> · <a href="/projects/mind-palace/">Mind Palace</a> · <a href="/projects/ai-agents/">AI Agents</a> · <a href="/ai-lab/">AI lab</a> · <a href="/labs/ptp/">PTP Lab</a> · <a href="/labs/ecosystem/">Ecosystem Lab</a> · <a href="/labs/double-ratchet/">Double Ratchet Lab</a> · <a href="/built-with-ai/">Built with AI</a> · <a href="/readme/">Engineering README</a> · <a href="/post-mortems/">Post-mortems</a> · <a href="/server-map/">Server map</a> · <a href="/status/">Status</a><span data-terminal hidden> · <button type="button" class="term-link">Terminal</button></span> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/sanath-upadhya/personal-website/issues">Report a problem</a></small>
+
+      <p class="eggs" data-extras hidden><button type="button" class="eggs-shelf" aria-haspopup="dialog">Hidden extras: <span data-extras-count>0 of 17 movie lines · 0 of 21 achievements</span></button><button type="button" class="eggs-snap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Perfectly balanced</button></p>
+
+      <!-- The contact box. The form posts to /api/contact, which Caddy forwards to the small sender
+           in contact-sender/ (it emails me through Brevo); /contact/box.js sends it without leaving
+           the page. Without the script, the button above opens /contact/ instead. -->
+      <dialog class="contact-box" id="contact-box" aria-labelledby="cb-title">
+        <div class="cb-in">
+          <form class="contact" id="contact-form" action="/api/contact" method="post">
+            <div class="cb-top full">
+              <h2 id="cb-title">Send me a message</h2>
+              <button class="cb-x" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div>
+              <label for="cb-name">Name</label>
+              <input id="cb-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cb-name-err">
+              <span class="err" id="cb-name-err"></span>
+            </div>
+            <div>
+              <label for="cb-email">Email</label>
+              <input id="cb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cb-email-err">
+              <span class="err" id="cb-email-err"></span>
+            </div>
+            <div class="full">
+              <label for="cb-message">Message</label>
+              <textarea id="cb-message" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="cb-message-err"></textarea>
+              <span class="err" id="cb-message-err"></span>
+            </div>
+            <!-- Left empty by people; bots fill in every box. Hidden from view and from screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="cb-website">Leave this empty</label>
+              <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="elapsed" value="">
+            <div class="full cb-acts">
+              <button class="cb-send" type="submit">Send message</button>
+              <button class="cb-ghost" type="button" data-close>Cancel</button>
+            </div>
+            <p class="full formstatus" role="status" aria-live="polite"></p>
+            <p class="full fine">It comes straight to my inbox, and I use your email only to reply.</p>
+          </form>
+          <div class="cb-done" id="contact-done" hidden>
+            <div class="cb-tick"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="cb-done-title" tabindex="-1">Message sent</h2>
+            <p>Thanks, your message is on its way. I'll be back, by email.</p>
+            <p class="count" id="contact-count">This closes in 3 seconds</p>
+            <button class="cb-ghost" type="button" data-close>Close now</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</footer>
+
+<script src="/controls/controls.js" defer></script>
+<script src="/cmdk.js" defer></script>
+<script src="/terminal.js" defer></script>
+<script src="/contact/box.js" defer></script>
+<script src="/extras/extras.js" defer></script>
+</body>
+</html>

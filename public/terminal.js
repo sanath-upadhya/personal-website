@@ -273,7 +273,7 @@
       document.head.append(s);
     });
     ready.then(() => Promise.all([check('poker'), check('churn')])).then(([a, b]) => {
-      const word = (s) => (s === 'up' ? '● up' : s === 'down' ? '● down' : "couldn't check");
+      const word = (s) => (s === 'up' ? '● up' : s === 'down' ? '● down' : s === 'off' ? '○ switched off' : "couldn't check");
       line.textContent = '';
       line.style.setProperty('--k', '20ch');
       for (const [n, s] of [["Texas Hold'em Poker", a], ['Churn of Ages', b]]) {
