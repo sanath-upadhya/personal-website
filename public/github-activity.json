@@ -3,36 +3,36 @@
   "profile": "https://github.com/sanath-upadhya",
   "repos": [
     {
-      "name": "cricket-predictor",
-      "url": "https://github.com/sanath-upadhya/cricket-predictor",
-      "description": "App to give you what happens in a game even before it happens!",
-      "language": "Python",
+      "name": "texas-hold-em-poker",
+      "url": "https://github.com/sanath-upadhya/texas-hold-em-poker",
+      "description": "The repo which has the code to do a Texas hold em poker game",
+      "language": "Java",
       "commit": {
-        "message": "Milestone 10: particle filtering over latent match conditions for live mode",
-        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/5087d7c0b680168a10c9a44ddc28fb240b876af0",
-        "date": "2026-12-28T11:42:20Z"
+        "message": "fix(alerts): stop deploy evenings tripping the disk-full forecast",
+        "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/90686e9c18ee99a319e799b954a29fa10720f1ae",
+        "date": "2026-12-29T03:49:39Z"
       }
     },
     {
       "name": "mind-palace",
       "url": "https://github.com/sanath-upadhya/mind-palace",
       "description": "App which lets you know how I think",
-      "language": "Java",
+      "language": "TypeScript",
       "commit": {
-        "message": "feat(ai): add Ollama & API providers, EnrichmentService, and batch sync",
-        "url": "https://github.com/sanath-upadhya/mind-palace/commit/30e857933587ecdc93b162d120be81df2b92669d",
-        "date": "2026-12-28T11:06:36Z"
+        "message": "feat: Shortest-Path Finder (Connect A → B)",
+        "url": "https://github.com/sanath-upadhya/mind-palace/commit/ca781fd7a2d839d5cf0f833740ee7abaffb1d7a5",
+        "date": "2026-12-29T03:38:12Z"
       }
     },
     {
-      "name": "server-edge",
-      "url": "https://github.com/sanath-upadhya/server-edge",
-      "description": "Caddy (HTTPS) for every site on the VPS",
-      "language": "Shell",
+      "name": "cricket-predictor",
+      "url": "https://github.com/sanath-upadhya/cricket-predictor",
+      "description": "App to give you what happens in a game even before it happens!",
+      "language": "Python",
       "commit": {
-        "message": "Add cricket.sanathupadhya.com site",
-        "url": "https://github.com/sanath-upadhya/server-edge/commit/b8b55a6276de99a5be95dcec3eedb4810ec5286e",
-        "date": "2026-12-27T14:07:18Z"
+        "message": "Persist form state in sessionStorage and add Copy share link",
+        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/7b45e696a048d6b23246db26464f9ac5446d7847",
+        "date": "2026-12-29T02:37:31Z"
       }
     },
     {
@@ -41,20 +41,20 @@
       "description": "Personal website for sanathupadhya.com",
       "language": "HTML",
       "commit": {
-        "message": "Push the GitHub activity refresh with a deploy key that bypasses the main rule",
-        "url": "https://github.com/sanath-upadhya/personal-website/commit/05623680c87bf027d5b51824e2424056620dd153",
-        "date": "2026-12-27T13:50:02Z"
+        "message": "fix(home): shorten Cricket Predictor & Mind Palace bullets and keep Mind Palace buttons o…",
+        "url": "https://github.com/sanath-upadhya/personal-website/commit/44048f1aab0f06ee868ad374fd9e8a8e0c51e9af",
+        "date": "2026-12-29T00:06:40Z"
       }
     },
     {
-      "name": "ai-agents",
-      "url": "https://github.com/sanath-upadhya/ai-agents",
-      "description": "AI agents I'm building, starting with a local PR reviewer",
-      "language": "Java",
+      "name": "server-edge",
+      "url": "https://github.com/sanath-upadhya/server-edge",
+      "description": "Caddy (HTTPS) for every site on the VPS",
+      "language": "Shell",
       "commit": {
-        "message": "lab: handle folders with spaces in their names",
-        "url": "https://github.com/sanath-upadhya/ai-agents/commit/c422e91fcf53a1e53258682d7b0c0753ee61267e",
-        "date": "2026-12-26T13:38:57Z"
+        "message": "Add mind.sanathupadhya.com site",
+        "url": "https://github.com/sanath-upadhya/server-edge/commit/b362220229b5321d9b893e9575804b17975ee53c",
+        "date": "2026-12-28T23:16:37Z"
       }
     }
   ]
