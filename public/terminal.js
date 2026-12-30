@@ -272,11 +272,11 @@
       s.onload = s.onerror = done;
       document.head.append(s);
     });
-    ready.then(() => Promise.all([check('poker'), check('churn')])).then(([a, b]) => {
+    ready.then(() => Promise.all([check('poker'), check('churn'), check('cricket'), check('mind')])).then(([a, b, c, d]) => {
       const word = (s) => (s === 'up' ? '● up' : s === 'down' ? '● down' : s === 'off' ? '○ switched off' : "couldn't check");
       line.textContent = '';
       line.style.setProperty('--k', '20ch');
-      for (const [n, s] of [["Texas Hold'em Poker", a], ['Churn of Ages', b]]) {
+      for (const [n, s] of [["Texas Hold'em Poker", a], ['Churn of Ages', b], ['Cricket Predictor', c], ['Mind Palace', d]]) {
         const row = el('p', { class: 'term-row' });
         row.append(el('span', { class: 'term-k' }, n), el('span', { class: 'term-' + (s || 'unknown') }, word(s)));
         line.append(row);
