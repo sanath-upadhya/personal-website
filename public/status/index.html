@@ -21,13 +21,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Status | Sanath Upadhya</title>
-<meta name="description" content="Whether Texas Hold'em Poker, Churn of Ages and sanathupadhya.com are up right now, checked live from your browser, and the apps' last 90 days of uptime.">
+<meta name="description" content="Whether Texas Hold'em Poker, Churn of Ages, Cricket Predictor, Mind Palace and sanathupadhya.com are up right now, checked live from your browser, and the apps' last 90 days of uptime.">
 <link rel="canonical" href="https://sanathupadhya.com/status/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sanath Upadhya">
 <meta property="og:url" content="https://sanathupadhya.com/status/">
 <meta property="og:title" content="Status | Sanath Upadhya">
-<meta property="og:description" content="Whether Texas Hold'em Poker, Churn of Ages and this site are up right now.">
+<meta property="og:description" content="Whether Texas Hold'em Poker, Churn of Ages, Cricket Predictor, Mind Palace and this site are up right now.">
 <meta property="og:image" content="https://sanathupadhya.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,8 +42,8 @@
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Up or down for each app, checked from the visitor's browser when the page opens, every
      minute while it's on screen, and on "Check again". The checks come from /status/check.js,
-     the same checker as the Live dots on the home page. /status/poker and /status/churn are
-     Caddy routes, not files (server-edge), so keep this page's own files to other names. -->
+     the same checker as the Live dots on the home page. /status/poker, /status/churn,
+     /status/cricket and /status/mind are Caddy routes, not files (server-edge), so keep this page's own files to other names. -->
 <link rel="stylesheet" href="/projects/project.css">
 <link rel="stylesheet" href="/status/drill.css">
 <link rel="stylesheet" href="/status/status.css">
@@ -59,6 +59,8 @@
       <a href="/#apps">Apps</a>
       <a href="/projects/texas-holdem-poker/">Hold'em</a>
       <a href="/projects/churn-of-ages/">Churn of Ages</a>
+      <a href="/projects/cricket-predictor/">Cricket Predictor</a>
+      <a href="/projects/mind-palace/">Mind Palace</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -89,6 +91,14 @@
           </li>
           <li data-check="/status/churn">
             <div class="name"><a href="https://churn.sanathupadhya.com">Churn of Ages</a><span>churn.sanathupadhya.com</span></div>
+            <span class="state"><i class="dot" aria-hidden="true"></i><span class="word">Not checked</span></span>
+          </li>
+          <li data-check="/status/cricket">
+            <div class="name"><a href="https://cricket.sanathupadhya.com">Cricket Predictor</a><span>cricket.sanathupadhya.com</span></div>
+            <span class="state"><i class="dot" aria-hidden="true"></i><span class="word">Not checked</span></span>
+          </li>
+          <li data-check="/status/mind">
+            <div class="name"><a href="https://mind.sanathupadhya.com">Mind Palace</a><span>mind.sanathupadhya.com</span></div>
             <span class="state"><i class="dot" aria-hidden="true"></i><span class="word">Not checked</span></span>
           </li>
           <li data-check="self">
@@ -125,6 +135,16 @@
             <div class="bars" role="img" aria-label="Churn of Ages: loading the last 90 days."></div>
             <div class="hscale" aria-hidden="true"><span class="h-from">90 days ago</span><span>Today</span></div>
           </div>
+          <div class="happ" data-app="cricket">
+            <div class="hhead"><h3>Cricket Predictor</h3><p class="hpct">Loading…</p></div>
+            <div class="bars" role="img" aria-label="Cricket Predictor: loading the last 90 days."></div>
+            <div class="hscale" aria-hidden="true"><span class="h-from">90 days ago</span><span>Today</span></div>
+          </div>
+          <div class="happ" data-app="mind">
+            <div class="hhead"><h3>Mind Palace</h3><p class="hpct">Loading…</p></div>
+            <div class="bars" role="img" aria-label="Mind Palace: loading the last 90 days."></div>
+            <div class="hscale" aria-hidden="true"><span class="h-from">90 days ago</span><span>Today</span></div>
+          </div>
           <p class="hread" aria-hidden="true"></p>
           <ul class="hkey" aria-label="What the bars mean">
             <li><i class="ok" aria-hidden="true"></i>Every check passed</li>
@@ -136,7 +156,7 @@
             <div class="tw">
               <table>
                 <caption class="sr">Share of checks that passed each day (UTC), newest first</caption>
-                <thead><tr><th scope="col">Day</th><th scope="col">Texas Hold'em Poker</th><th scope="col">Churn of Ages</th></tr></thead>
+                <thead><tr><th scope="col">Day</th><th scope="col">Texas Hold'em Poker</th><th scope="col">Churn of Ages</th><th scope="col">Cricket Predictor</th><th scope="col">Mind Palace</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
