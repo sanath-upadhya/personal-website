@@ -3,36 +3,14 @@
   "profile": "https://github.com/sanath-upadhya",
   "repos": [
     {
-      "name": "texas-hold-em-poker",
-      "url": "https://github.com/sanath-upadhya/texas-hold-em-poker",
-      "description": "The repo which has the code to do a Texas hold em poker game",
-      "language": "Java",
-      "commit": {
-        "message": "fix(alerts): stop deploy evenings tripping the disk-full forecast",
-        "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/90686e9c18ee99a319e799b954a29fa10720f1ae",
-        "date": "2026-12-29T03:49:39Z"
-      }
-    },
-    {
-      "name": "mind-palace",
-      "url": "https://github.com/sanath-upadhya/mind-palace",
-      "description": "App which lets you know how I think",
-      "language": "TypeScript",
-      "commit": {
-        "message": "feat: Shortest-Path Finder (Connect A → B)",
-        "url": "https://github.com/sanath-upadhya/mind-palace/commit/ca781fd7a2d839d5cf0f833740ee7abaffb1d7a5",
-        "date": "2026-12-29T03:38:12Z"
-      }
-    },
-    {
       "name": "cricket-predictor",
       "url": "https://github.com/sanath-upadhya/cricket-predictor",
       "description": "App to give you what happens in a game even before it happens!",
       "language": "Python",
       "commit": {
-        "message": "Persist form state in sessionStorage and add Copy share link",
-        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/7b45e696a048d6b23246db26464f9ac5446d7847",
-        "date": "2026-12-29T02:37:31Z"
+        "message": "Pin bundle v6 (m13-t20-odi-test-v1) from release v1.0.0",
+        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/9446407ca3a284eb3a00861a177d13a0a394da17",
+        "date": "2026-12-30T13:31:57Z"
       }
     },
     {
@@ -41,9 +19,20 @@
       "description": "Personal website for sanathupadhya.com",
       "language": "HTML",
       "commit": {
-        "message": "fix(home): shorten Cricket Predictor & Mind Palace bullets and keep Mind Palace buttons o…",
-        "url": "https://github.com/sanath-upadhya/personal-website/commit/44048f1aab0f06ee868ad374fd9e8a8e0c51e9af",
-        "date": "2026-12-29T00:06:40Z"
+        "message": "App controls page and Offline app cards",
+        "url": "https://github.com/sanath-upadhya/personal-website/commit/3fea6acf3e64ff3b7e129c0c83b1901613439999",
+        "date": "2026-12-30T02:53:21Z"
+      }
+    },
+    {
+      "name": "texas-hold-em-poker",
+      "url": "https://github.com/sanath-upadhya/texas-hold-em-poker",
+      "description": "The repo which has the code to do a Texas hold em poker game",
+      "language": "Java",
+      "commit": {
+        "message": "Keep down alerts quiet for an app switched off on purpose",
+        "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/4fcdec439c0bc76d1b89c9d4b9fed9bc069c97b8",
+        "date": "2026-12-30T02:50:59Z"
       }
     },
     {
@@ -52,9 +41,20 @@
       "description": "Caddy (HTTPS) for every site on the VPS",
       "language": "Shell",
       "commit": {
-        "message": "Add mind.sanathupadhya.com site",
-        "url": "https://github.com/sanath-upadhya/server-edge/commit/b362220229b5321d9b893e9575804b17975ee53c",
-        "date": "2026-12-28T23:16:37Z"
+        "message": "App controls: switch the apps on and off from the website",
+        "url": "https://github.com/sanath-upadhya/server-edge/commit/907f2466caf84e0d4e6a65fc48f861783dd68874",
+        "date": "2026-12-30T02:45:18Z"
+      }
+    },
+    {
+      "name": "mind-palace",
+      "url": "https://github.com/sanath-upadhya/mind-palace",
+      "description": "App which lets you know how I think",
+      "language": "TypeScript",
+      "commit": {
+        "message": "Leave the app off while it's switched off in App controls",
+        "url": "https://github.com/sanath-upadhya/mind-palace/commit/9d03a4f41e4b66e69291e61c7a2d913f564465ab",
+        "date": "2026-12-30T02:43:40Z"
       }
     }
   ]
