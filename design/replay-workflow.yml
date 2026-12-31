@@ -1,0 +1,17 @@
+# Owner step: copy this file to .github/workflows/replay.yml (GitHub web UI:
+# Add file -> Create new file) so the replay scrub-check runs on every PR.
+# Muse cannot write workflow files, so this template lives in design/.
+name: Replay scrub-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay bundle has no leaks
+        run: python3 design/check-replay.py

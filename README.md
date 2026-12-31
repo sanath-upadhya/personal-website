@@ -431,3 +431,28 @@ the new folders and commits (its docstring has the command). The leaderboard, th
 swarm timings are plain HTML, so they work without JavaScript; the replays need it. Styles use the
 `ail-` prefix. Linked from the AI Agents card on the home page, the footer, the jump menu, the
 sitemap and the terminal (`ailab`).
+
+## Agent control plane page
+
+`/agent-control-plane/` (`public/agent-control-plane/index.html`, `replay.css`, `replay.js`)
+is the public, read-only showcase of the agent control plane in
+[ai-agents](https://github.com/sanath-upadhya/ai-agents/tree/main/control-plane): an
+architecture write-up plus a replay of one finished run — tree, spans, approvals, budget and
+audit events — rendered in the browser from `public/agent-control-plane/replay.json`. Nothing
+on the page executes an agent and there is no backend; execution stays on my Mac.
+
+The bundle is exported by the localhost console (`GET /api/runs/<id>/replay`, or "Export
+replay" in the run detail) by allowlist: no command, paths, logs, prompts, secret names or
+operator identity, and the exporter refuses to emit anything its scrub-check flags. The
+committed bundle is currently a **labelled sample** (`"sample": true`, generated through the
+real exporter from a fake swarm tree) so the page can be checked end to end; the page says so
+until a real bundle replaces it. To publish a real run: export it on the Mac, replace
+`public/agent-control-plane/replay.json`, run `python3 design/check-replay.py`, and open a PR.
+
+`design/check-replay.py` is the second, independent scrub-check on the committed bundle
+(schema, sample labelling, forbidden keys, secret/path/email/IP patterns). It runs by hand
+today; to run it in CI, copy `design/replay-workflow.yml` to `.github/workflows/replay.yml`
+through the GitHub web UI (Add file → Create new file, name it exactly that, paste the
+template, commit on a branch and open a PR, or commit to `main` if the ruleset allows the
+owner). Styles use the `acp-` prefix. Linked from the AI Agents card on the home page, the
+footer and the sitemap.
