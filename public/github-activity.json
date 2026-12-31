@@ -3,6 +3,28 @@
   "profile": "https://github.com/sanath-upadhya",
   "repos": [
     {
+      "name": "ai-agents",
+      "url": "https://github.com/sanath-upadhya/ai-agents",
+      "description": "AI agents I'm building, starting with a local PR reviewer",
+      "language": "Java",
+      "commit": {
+        "message": "Add control-plane M3: traces, metrics and eval gate",
+        "url": "https://github.com/sanath-upadhya/ai-agents/commit/ef3ee581e4fa5d441dd0e5dde60b108070d6791c",
+        "date": "2026-12-31T13:38:41Z"
+      }
+    },
+    {
+      "name": "texas-hold-em-poker",
+      "url": "https://github.com/sanath-upadhya/texas-hold-em-poker",
+      "description": "The repo which has the code to do a Texas hold em poker game",
+      "language": "Java",
+      "commit": {
+        "message": "Refuse to start production Grafana with local alert settings",
+        "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/ffe48425477caf69bf28fd68f272ddabf275d1a6",
+        "date": "2026-12-31T13:32:55Z"
+      }
+    },
+    {
       "name": "cricket-predictor",
       "url": "https://github.com/sanath-upadhya/cricket-predictor",
       "description": "App to give you what happens in a game even before it happens!",
@@ -25,17 +47,6 @@
       }
     },
     {
-      "name": "texas-hold-em-poker",
-      "url": "https://github.com/sanath-upadhya/texas-hold-em-poker",
-      "description": "The repo which has the code to do a Texas hold em poker game",
-      "language": "Java",
-      "commit": {
-        "message": "Keep down alerts quiet for an app switched off on purpose",
-        "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/4fcdec439c0bc76d1b89c9d4b9fed9bc069c97b8",
-        "date": "2026-12-30T02:50:59Z"
-      }
-    },
-    {
       "name": "server-edge",
       "url": "https://github.com/sanath-upadhya/server-edge",
       "description": "Caddy (HTTPS) for every site on the VPS",
@@ -44,17 +55,6 @@
         "message": "App controls: switch the apps on and off from the website",
         "url": "https://github.com/sanath-upadhya/server-edge/commit/907f2466caf84e0d4e6a65fc48f861783dd68874",
         "date": "2026-12-30T02:45:18Z"
-      }
-    },
-    {
-      "name": "mind-palace",
-      "url": "https://github.com/sanath-upadhya/mind-palace",
-      "description": "App which lets you know how I think",
-      "language": "TypeScript",
-      "commit": {
-        "message": "Leave the app off while it's switched off in App controls",
-        "url": "https://github.com/sanath-upadhya/mind-palace/commit/9d03a4f41e4b66e69291e61c7a2d913f564465ab",
-        "date": "2026-12-30T02:43:40Z"
       }
     }
   ]
