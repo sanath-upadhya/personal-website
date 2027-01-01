@@ -3,14 +3,47 @@
   "profile": "https://github.com/sanath-upadhya",
   "repos": [
     {
+      "name": "agent-stage",
+      "url": "https://github.com/sanath-upadhya/agent-stage",
+      "description": "Play with or against AIs in a social setting",
+      "language": "TypeScript",
+      "commit": {
+        "message": "feat(arena): Mode A engine runner & headless season CLI (Task 2.3)",
+        "url": "https://github.com/sanath-upadhya/agent-stage/commit/972de163822f4c7c2ce52c5b781d866b0d100686",
+        "date": "2027-01-01T16:43:20Z"
+      }
+    },
+    {
+      "name": "cricket-predictor",
+      "url": "https://github.com/sanath-upadhya/cricket-predictor",
+      "description": "App to give you what happens in a game even before it happens!",
+      "language": "Python",
+      "commit": {
+        "message": "Pin serving bundle v7 (m14) from release v1.1.0",
+        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/77d44251285b479eda9d0e70ee346ec04104403e",
+        "date": "2027-01-01T14:41:05Z"
+      }
+    },
+    {
+      "name": "personal-website",
+      "url": "https://github.com/sanath-upadhya/personal-website",
+      "description": "Personal website for sanathupadhya.com",
+      "language": "HTML",
+      "commit": {
+        "message": "Add agent control plane replay page",
+        "url": "https://github.com/sanath-upadhya/personal-website/commit/e8e8842760c647d17a05b52f26c6c5c55bb2f0e2",
+        "date": "2026-12-31T18:16:59Z"
+      }
+    },
+    {
       "name": "ai-agents",
       "url": "https://github.com/sanath-upadhya/ai-agents",
       "description": "AI agents I'm building, starting with a local PR reviewer",
       "language": "Java",
       "commit": {
-        "message": "Add control-plane M3: traces, metrics and eval gate",
-        "url": "https://github.com/sanath-upadhya/ai-agents/commit/ef3ee581e4fa5d441dd0e5dde60b108070d6791c",
-        "date": "2026-12-31T13:38:41Z"
+        "message": "Add control-plane M5: scrubbed replay export and VPS decision",
+        "url": "https://github.com/sanath-upadhya/ai-agents/commit/31bfd51ecb63bb7488eee0839db8bbb5d6b5351d",
+        "date": "2026-12-31T18:16:44Z"
       }
     },
     {
@@ -22,39 +55,6 @@
         "message": "Refuse to start production Grafana with local alert settings",
         "url": "https://github.com/sanath-upadhya/texas-hold-em-poker/commit/ffe48425477caf69bf28fd68f272ddabf275d1a6",
         "date": "2026-12-31T13:32:55Z"
-      }
-    },
-    {
-      "name": "cricket-predictor",
-      "url": "https://github.com/sanath-upadhya/cricket-predictor",
-      "description": "App to give you what happens in a game even before it happens!",
-      "language": "Python",
-      "commit": {
-        "message": "Pin bundle v6 (m13-t20-odi-test-v1) from release v1.0.0",
-        "url": "https://github.com/sanath-upadhya/cricket-predictor/commit/9446407ca3a284eb3a00861a177d13a0a394da17",
-        "date": "2026-12-30T13:31:57Z"
-      }
-    },
-    {
-      "name": "personal-website",
-      "url": "https://github.com/sanath-upadhya/personal-website",
-      "description": "Personal website for sanathupadhya.com",
-      "language": "HTML",
-      "commit": {
-        "message": "App controls page and Offline app cards",
-        "url": "https://github.com/sanath-upadhya/personal-website/commit/3fea6acf3e64ff3b7e129c0c83b1901613439999",
-        "date": "2026-12-30T02:53:21Z"
-      }
-    },
-    {
-      "name": "server-edge",
-      "url": "https://github.com/sanath-upadhya/server-edge",
-      "description": "Caddy (HTTPS) for every site on the VPS",
-      "language": "Shell",
-      "commit": {
-        "message": "App controls: switch the apps on and off from the website",
-        "url": "https://github.com/sanath-upadhya/server-edge/commit/907f2466caf84e0d4e6a65fc48f861783dd68874",
-        "date": "2026-12-30T02:45:18Z"
       }
     }
   ]
