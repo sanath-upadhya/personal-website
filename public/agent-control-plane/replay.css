@@ -1,0 +1,29 @@
+/* Agent control plane replay page. Prefix: acp-. Uses project.css tokens. */
+.acp-note{border:1.5px solid var(--pink);border-radius:12px;padding:14px 18px;color:var(--ink);max-width:68ch}
+.acp-note b{color:var(--pink)}
+.acp-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0 28px;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.acp-summary div{padding:14px 0;border-bottom:1px solid var(--line)}
+.acp-summary dt{color:var(--sky);font-size:15px;font-weight:600}
+.acp-summary dd{margin:2px 0 0;font-size:20px}
+.acp-tree{list-style:none;margin:0;padding:0}
+.acp-tree ul{list-style:none;margin:0 0 0 18px;padding:0 0 0 18px;border-left:1px solid var(--line)}
+.acp-run{padding:14px 0;border-bottom:1px solid var(--line)}
+.acp-run h3{font-size:20px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.acp-shape{font-size:13px;font-weight:600;color:var(--sea);background:var(--sky);border-radius:999px;padding:2px 10px}
+.acp-state{font-size:13px;font-weight:600;color:var(--deep);background:var(--pink);border-radius:999px;padding:2px 10px}
+.acp-meta{color:var(--soft);font-size:15px;margin:6px 0 0}
+.acp-meta b{color:var(--ink);font-weight:600}
+.acp-spans{list-style:none;margin:10px 0 0;padding:0}
+.acp-spans li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.acp-bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.acp-bar i{position:absolute;top:0;bottom:0;background:var(--sky);border-radius:3px}
+.acp-attrs{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.acp-events{list-style:none;margin:10px 0 0;padding:0;font-size:15px;color:var(--soft)}
+.acp-events li{padding:6px 0;border-top:1px dashed var(--line);overflow-wrap:anywhere}
+.acp-events b{color:var(--ink);font-weight:600}
+.acp-approval{border:1.5px solid var(--sky);border-radius:12px;padding:12px 16px;margin-top:10px;color:var(--soft)}
+.acp-approval b{color:var(--ink)}
+.acp-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;margin:0;padding:0;list-style:none}
+.acp-parts li{padding:16px 0;border-top:1px solid var(--line);color:var(--soft)}
+.acp-parts b{color:var(--ink);display:block;font-size:18px;margin-bottom:4px}
+@media(prefers-reduced-motion:no-preference){.acp-bar i{transition:width .4s ease}}
