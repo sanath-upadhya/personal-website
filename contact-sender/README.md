@@ -82,6 +82,55 @@ cd /opt/personal-website/contact-sender && sudo docker compose up -d --build
 
 After changing `/etc/contact-sender.env`, `sudo docker compose up -d` (no `--build`) picks it up.
 
+## Brevo key in OpenBao
+
+The Brevo key can live in the server's shared OpenBao (run by `sanath-upadhya/server-edge`, its
+README's "OpenBao") instead of in `/etc/contact-sender.env`. It's in `secret/contact-sender` as
+`brevo-api-key`, and the sender logs in with its own AppRole, `contact-sender-init`, which can
+read only that. Its login is in `/etc/contact-sender/openbao` (root only). Both were set up by the
+OpenBao root session. The other settings stay in `/etc/contact-sender.env`.
+
+With `docker-compose.openbao.yml` added, every `docker compose up` first runs the one-off
+`secrets-init` container, which writes the key into the Docker volume
+`contact-sender_openbao-secrets` (owner uid 10001, mode 400), and the sender reads it from there
+(`BREVO_API_KEY_FILE`, which wins over `BREVO_API_KEY`). To change the key, change it in OpenBao
+and run `sudo docker compose up -d`.
+
+Switching over, once, on the server, after this change is merged (the site's deploy pulls it):
+
+1. Turn it on for this folder. `.env` here is read by docker compose only and isn't in git:
+
+   ```bash
+   cd /opt/personal-website/contact-sender
+   ```
+   ```bash
+   echo 'COMPOSE_FILE=docker-compose.yml:docker-compose.openbao.yml' | sudo tee .env
+   ```
+
+2. Rebuild and start. The log shows "Wrote 1 secret file(s)":
+
+   ```bash
+   sudo docker compose up -d --build
+   ```
+   ```bash
+   sudo docker compose logs secrets-init
+   ```
+
+3. Send yourself a message from the form; `sudo docker compose logs --tail 5 contact-sender` shows
+   `sent`.
+4. Take the key out of the settings file, and restart once more to check it's not needed:
+
+   ```bash
+   sudo sed -i '/^BREVO_API_KEY=/d' /etc/contact-sender.env
+   ```
+   ```bash
+   sudo docker compose up -d
+   ```
+
+To go back: put the key back in `/etc/contact-sender.env` as `BREVO_API_KEY=...` (the volume still
+has it: `sudo docker run --rm -v contact-sender_openbao-secrets:/s:ro alpine cat /s/BREVO_API_KEY`),
+then `sudo rm .env` and `sudo docker compose up -d`.
+
 ## Locally
 
 ```bash

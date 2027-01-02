@@ -26,3 +26,6 @@ jobs:
       - name: Container builds
         # The same build the server runs; its tests run again inside it.
         run: docker build -t contact-sender:ci .
+      - name: Brevo key from OpenBao
+        # docker-compose.openbao.yml and openbao/openbao-secrets.sh against a throwaway OpenBao.
+        run: ./openbao/openbao-secrets-test.sh
