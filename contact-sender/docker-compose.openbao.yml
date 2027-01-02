@@ -1,0 +1,57 @@
+# The contact form sender's Brevo key from the server's shared OpenBao instead of
+# /etc/contact-sender.env.
+#
+# Used on top of docker-compose.yml when this folder on the server has a .env file (not in git)
+# with the line
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.openbao.yml
+# which docker compose reads by itself. Without it nothing here is used.
+#
+# OpenBao runs in the server-edge repo (its README, "OpenBao"), on the Docker network `openbao`.
+# On every `docker compose up`, the one-off service secrets-init first logs in with the
+# contact-sender-init AppRole (login in /etc/contact-sender/openbao, root only), reads
+# secret/contact-sender and writes the key to BREVO_API_KEY in the volume openbao-secrets, owned
+# by uid 10001 (the sender's user), mode 400. The sender reads it through BREVO_API_KEY_FILE;
+# the other settings stay in /etc/contact-sender.env. README.md, "Brevo key in OpenBao", has the
+# switch.
+#
+#   CONTACT_SENDER_OPENBAO_LOGIN_DIR   the AppRole login folder (default /etc/contact-sender/openbao)
+
+services:
+  secrets-init:
+    image: openbao/openbao:2.7.3
+    user: "0"   # to give the file to uid 10001
+    entrypoint: ["/bin/sh", "/init/openbao-secrets.sh"]
+    environment:
+      BAO_ADDR: http://openbao:8200
+      OPENBAO_ROLE: contact-sender-init
+      OPENBAO_SECRET_PATH: secret/contact-sender
+      OPENBAO_FILES: brevo-api-key=BREVO_API_KEY
+      OPENBAO_FILE_OWNER: "10001:10001"
+    volumes:
+      - ./openbao/openbao-secrets.sh:/init/openbao-secrets.sh:ro
+      - ${CONTACT_SENDER_OPENBAO_LOGIN_DIR:-/etc/contact-sender/openbao}:/login:ro
+      - openbao-secrets:/secrets
+    networks: [openbao]
+    restart: "no"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  contact-sender:
+    environment:
+      BREVO_API_KEY_FILE: /run/secrets/BREVO_API_KEY
+    volumes:
+      - openbao-secrets:/run/secrets:ro
+    depends_on:
+      secrets-init:
+        condition: service_completed_successfully
+
+networks:
+  openbao:
+    external: true
+    name: openbao
+
+volumes:
+  openbao-secrets:
